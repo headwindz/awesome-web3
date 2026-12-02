@@ -1,4 +1,6 @@
 'use client'
+
+import { Orbit } from '@/components/orbit'
 import { useEffect, useRef, useState } from 'react'
 import { Check, ArrowRight, BookOpen } from 'lucide-react'
 import {
@@ -185,37 +187,42 @@ export function LearnExperience() {
           </div>
         </div>
       ) : (
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
-          <header className="max-w-3xl">
-            <h1
-              ref={heading}
-              tabIndex={-1}
-              className="text-4xl font-semibold leading-[1.12] tracking-tight outline-none sm:text-6xl"
-            >
-              Learn Web3,
-              <br />
-              one idea at a time.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-              Understand the mechanisms, follow the assets, and learn to ask
-              better questions. A complete path for curious readers. No coding
-              required.
-            </p>
-            <a
-              href={lessonHref(progress.last ?? courseOrder[0].id)}
-              className={`${button} mt-7`}
-            >
-              {progress.last
-                ? 'Continue learning'
-                : 'Start with the big picture'}
-              <ArrowRight size={16} />
-            </a>
-            <p className="mt-5 text-sm text-muted-foreground">
-              8 chapters · 32 lessons · Interactive examples and understanding
-              checks
-            </p>
+        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:py-14 lg:px-10">
+          <header className="grid items-center gap-6 border-b border-border pb-10 lg:grid-cols-[1fr_380px]">
+            <div>
+              <h1
+                ref={heading}
+                tabIndex={-1}
+                className="text-4xl font-medium leading-[1.08] tracking-[-0.035em] outline-none sm:text-6xl"
+              >
+                Learn Web3,
+                <br />
+                <span className="text-primary">one idea at a time.</span>
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+                Understand the mechanisms, follow the assets, and learn to ask
+                better questions. A complete path for curious readers. No coding
+                required.
+              </p>
+              <a
+                href={lessonHref(progress.last ?? courseOrder[0].id)}
+                className={`${button} mt-7`}
+              >
+                {progress.last
+                  ? 'Continue learning'
+                  : 'Start with the big picture'}
+                <ArrowRight size={16} />
+              </a>
+              <p className="mt-5 text-sm text-muted-foreground">
+                8 chapters · 32 lessons · Interactive examples and understanding
+                checks
+              </p>
+            </div>
+            <div className="hidden lg:block">
+              <Orbit />
+            </div>
           </header>
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-y border-border py-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-border py-5">
             <div>
               <h2 className="text-xl font-semibold">Your learning path</h2>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -242,7 +249,7 @@ export function LearnExperience() {
               {courseChapters.map((chapter, i) => (
                 <details
                   key={chapter.title}
-                  className="group border-b border-border py-5"
+                  className="group border-b border-border py-6"
                   open={
                     i === 0 ||
                     chapter.lessons.some((l) => l.id === progress.last)
@@ -251,7 +258,7 @@ export function LearnExperience() {
                   }
                 >
                   <summary className="flex cursor-pointer list-none items-start gap-4 rounded-md focus-visible:outline-2 focus-visible:outline-ring">
-                    <span className="pt-0.5 text-sm tabular-nums text-primary">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border font-mono text-xs tabular-nums text-primary">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <div className="flex-1">
@@ -271,7 +278,7 @@ export function LearnExperience() {
                       /4
                     </span>
                   </summary>
-                  <ul className="mt-4 pl-8">
+                  <ul className="mt-4 pl-13">
                     {chapter.lessons.map((item) => (
                       <li key={item.id} className="border-t border-border/60">
                         <a

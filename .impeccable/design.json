@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T15:24:01.850281+00:00",
+  "title": "Design System: Awesome Web3",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(15% 0.1781 125.69)",
+          "oklch(25% 0.1781 125.69)",
+          "oklch(35% 0.1781 125.69)",
+          "oklch(45% 0.1781 125.69)",
+          "oklch(55% 0.1781 125.69)",
+          "oklch(65% 0.1781 125.69)",
+          "oklch(80% 0.1781 125.69)",
+          "oklch(95% 0.1781 125.69)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Primary Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.0406 127.55)",
+          "oklch(25% 0.0406 127.55)",
+          "oklch(35% 0.0406 127.55)",
+          "oklch(45% 0.0406 127.55)",
+          "oklch(55% 0.0406 127.55)",
+          "oklch(65% 0.0406 127.55)",
+          "oklch(80% 0.0406 127.55)",
+          "oklch(95% 0.0406 127.55)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Background",
+        "tonalRamp": [
+          "oklch(15% 0.0068 135.02)",
+          "oklch(25% 0.0068 135.02)",
+          "oklch(35% 0.0068 135.02)",
+          "oklch(45% 0.0068 135.02)",
+          "oklch(55% 0.0068 135.02)",
+          "oklch(65% 0.0068 135.02)",
+          "oklch(80% 0.0068 135.02)",
+          "oklch(95% 0.0068 135.02)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.0123 121.70)",
+          "oklch(25% 0.0123 121.70)",
+          "oklch(35% 0.0123 121.70)",
+          "oklch(45% 0.0123 121.70)",
+          "oklch(55% 0.0123 121.70)",
+          "oklch(65% 0.0123 121.70)",
+          "oklch(80% 0.0123 121.70)",
+          "oklch(95% 0.0123 121.70)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "tonalRamp": [
+          "oklch(15% 0.0106 132.73)",
+          "oklch(25% 0.0106 132.73)",
+          "oklch(35% 0.0106 132.73)",
+          "oklch(45% 0.0106 132.73)",
+          "oklch(55% 0.0106 132.73)",
+          "oklch(65% 0.0106 132.73)",
+          "oklch(80% 0.0106 132.73)",
+          "oklch(95% 0.0106 132.73)"
+        ]
+      },
+      "popover": {
+        "role": "neutral",
+        "displayName": "Popover",
+        "tonalRamp": [
+          "oklch(15% 0.0143 131.79)",
+          "oklch(25% 0.0143 131.79)",
+          "oklch(35% 0.0143 131.79)",
+          "oklch(45% 0.0143 131.79)",
+          "oklch(55% 0.0143 131.79)",
+          "oklch(65% 0.0143 131.79)",
+          "oklch(80% 0.0143 131.79)",
+          "oklch(95% 0.0143 131.79)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0264 129.52)",
+          "oklch(25% 0.0264 129.52)",
+          "oklch(35% 0.0264 129.52)",
+          "oklch(45% 0.0264 129.52)",
+          "oklch(55% 0.0264 129.52)",
+          "oklch(65% 0.0264 129.52)",
+          "oklch(80% 0.0264 129.52)",
+          "oklch(95% 0.0264 129.52)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0163 133.73)",
+          "oklch(25% 0.0163 133.73)",
+          "oklch(35% 0.0163 133.73)",
+          "oklch(45% 0.0163 133.73)",
+          "oklch(55% 0.0163 133.73)",
+          "oklch(65% 0.0163 133.73)",
+          "oklch(80% 0.0163 133.73)",
+          "oklch(95% 0.0163 133.73)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.0270 126.69)",
+          "oklch(25% 0.0270 126.69)",
+          "oklch(35% 0.0270 126.69)",
+          "oklch(45% 0.0270 126.69)",
+          "oklch(55% 0.0270 126.69)",
+          "oklch(65% 0.0270 126.69)",
+          "oklch(80% 0.0270 126.69)",
+          "oklch(95% 0.0270 126.69)"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0362 128.05)",
+          "oklch(25% 0.0362 128.05)",
+          "oklch(35% 0.0362 128.05)",
+          "oklch(45% 0.0362 128.05)",
+          "oklch(55% 0.0362 128.05)",
+          "oklch(65% 0.0362 128.05)",
+          "oklch(80% 0.0362 128.05)",
+          "oklch(95% 0.0362 128.05)"
+        ]
+      },
+      "accent-foreground": {
+        "role": "neutral",
+        "displayName": "Accent Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.1093 125.49)",
+          "oklch(25% 0.1093 125.49)",
+          "oklch(35% 0.1093 125.49)",
+          "oklch(45% 0.1093 125.49)",
+          "oklch(55% 0.1093 125.49)",
+          "oklch(65% 0.1093 125.49)",
+          "oklch(80% 0.1093 125.49)",
+          "oklch(95% 0.1093 125.49)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "oklch(15% 0.0222 129.26)",
+          "oklch(25% 0.0222 129.26)",
+          "oklch(35% 0.0222 129.26)",
+          "oklch(45% 0.0222 129.26)",
+          "oklch(55% 0.0222 129.26)",
+          "oklch(65% 0.0222 129.26)",
+          "oklch(80% 0.0222 129.26)",
+          "oklch(95% 0.0222 129.26)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Input",
+        "tonalRamp": [
+          "oklch(15% 0.0285 129.35)",
+          "oklch(25% 0.0285 129.35)",
+          "oklch(35% 0.0285 129.35)",
+          "oklch(45% 0.0285 129.35)",
+          "oklch(55% 0.0285 129.35)",
+          "oklch(65% 0.0285 129.35)",
+          "oklch(80% 0.0285 129.35)",
+          "oklch(95% 0.0285 129.35)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Destructive",
+        "tonalRamp": [
+          "oklch(15% 0.1268 13.84)",
+          "oklch(25% 0.1268 13.84)",
+          "oklch(35% 0.1268 13.84)",
+          "oklch(45% 0.1268 13.84)",
+          "oklch(55% 0.1268 13.84)",
+          "oklch(65% 0.1268 13.84)",
+          "oklch(80% 0.1268 13.84)",
+          "oklch(95% 0.1268 13.84)"
+        ]
+      },
+      "light-primary": {
+        "role": "primary",
+        "displayName": "Light Primary",
+        "tonalRamp": [
+          "oklch(15% 0.1239 131.89)",
+          "oklch(25% 0.1239 131.89)",
+          "oklch(35% 0.1239 131.89)",
+          "oklch(45% 0.1239 131.89)",
+          "oklch(55% 0.1239 131.89)",
+          "oklch(65% 0.1239 131.89)",
+          "oklch(80% 0.1239 131.89)",
+          "oklch(95% 0.1239 131.89)"
+        ]
+      },
+      "light-primary-foreground": {
+        "role": "neutral",
+        "displayName": "Light Primary Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(25% 0.0000 89.88)",
+          "oklch(35% 0.0000 89.88)",
+          "oklch(45% 0.0000 89.88)",
+          "oklch(55% 0.0000 89.88)",
+          "oklch(65% 0.0000 89.88)",
+          "oklch(80% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "light-background": {
+        "role": "neutral",
+        "displayName": "Light Background",
+        "tonalRamp": [
+          "oklch(15% 0.0095 119.58)",
+          "oklch(25% 0.0095 119.58)",
+          "oklch(35% 0.0095 119.58)",
+          "oklch(45% 0.0095 119.58)",
+          "oklch(55% 0.0095 119.58)",
+          "oklch(65% 0.0095 119.58)",
+          "oklch(80% 0.0095 119.58)",
+          "oklch(95% 0.0095 119.58)"
+        ]
+      },
+      "light-foreground": {
+        "role": "neutral",
+        "displayName": "Light Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.0173 155.64)",
+          "oklch(25% 0.0173 155.64)",
+          "oklch(35% 0.0173 155.64)",
+          "oklch(45% 0.0173 155.64)",
+          "oklch(55% 0.0173 155.64)",
+          "oklch(65% 0.0173 155.64)",
+          "oklch(80% 0.0173 155.64)",
+          "oklch(95% 0.0173 155.64)"
+        ]
+      },
+      "light-card": {
+        "role": "neutral",
+        "displayName": "Light Card",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(25% 0.0000 89.88)",
+          "oklch(35% 0.0000 89.88)",
+          "oklch(45% 0.0000 89.88)",
+          "oklch(55% 0.0000 89.88)",
+          "oklch(65% 0.0000 89.88)",
+          "oklch(80% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "light-secondary": {
+        "role": "neutral",
+        "displayName": "Light Secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0210 124.67)",
+          "oklch(25% 0.0210 124.67)",
+          "oklch(35% 0.0210 124.67)",
+          "oklch(45% 0.0210 124.67)",
+          "oklch(55% 0.0210 124.67)",
+          "oklch(65% 0.0210 124.67)",
+          "oklch(80% 0.0210 124.67)",
+          "oklch(95% 0.0210 124.67)"
+        ]
+      },
+      "light-secondary-foreground": {
+        "role": "neutral",
+        "displayName": "Light Secondary Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.0866 135.70)",
+          "oklch(25% 0.0866 135.70)",
+          "oklch(35% 0.0866 135.70)",
+          "oklch(45% 0.0866 135.70)",
+          "oklch(55% 0.0866 135.70)",
+          "oklch(65% 0.0866 135.70)",
+          "oklch(80% 0.0866 135.70)",
+          "oklch(95% 0.0866 135.70)"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Light Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0139 124.56)",
+          "oklch(25% 0.0139 124.56)",
+          "oklch(35% 0.0139 124.56)",
+          "oklch(45% 0.0139 124.56)",
+          "oklch(55% 0.0139 124.56)",
+          "oklch(65% 0.0139 124.56)",
+          "oklch(80% 0.0139 124.56)",
+          "oklch(95% 0.0139 124.56)"
+        ]
+      },
+      "light-muted-foreground": {
+        "role": "neutral",
+        "displayName": "Light Muted Foreground",
+        "tonalRamp": [
+          "oklch(15% 0.0257 138.99)",
+          "oklch(25% 0.0257 138.99)",
+          "oklch(35% 0.0257 138.99)",
+          "oklch(45% 0.0257 138.99)",
+          "oklch(55% 0.0257 138.99)",
+          "oklch(65% 0.0257 138.99)",
+          "oklch(80% 0.0257 138.99)",
+          "oklch(95% 0.0257 138.99)"
+        ]
+      },
+      "light-accent": {
+        "role": "neutral",
+        "displayName": "Light Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0345 123.22)",
+          "oklch(25% 0.0345 123.22)",
+          "oklch(35% 0.0345 123.22)",
+          "oklch(45% 0.0345 123.22)",
+          "oklch(55% 0.0345 123.22)",
+          "oklch(65% 0.0345 123.22)",
+          "oklch(80% 0.0345 123.22)",
+          "oklch(95% 0.0345 123.22)"
+        ]
+      },
+      "light-border": {
+        "role": "neutral",
+        "displayName": "Light Border",
+        "tonalRamp": [
+          "oklch(15% 0.0174 128.68)",
+          "oklch(25% 0.0174 128.68)",
+          "oklch(35% 0.0174 128.68)",
+          "oklch(45% 0.0174 128.68)",
+          "oklch(55% 0.0174 128.68)",
+          "oklch(65% 0.0174 128.68)",
+          "oklch(80% 0.0174 128.68)",
+          "oklch(95% 0.0174 128.68)"
+        ]
+      },
+      "light-destructive": {
+        "role": "neutral",
+        "displayName": "Light Destructive",
+        "tonalRamp": [
+          "oklch(15% 0.1727 15.84)",
+          "oklch(25% 0.1727 15.84)",
+          "oklch(35% 0.1727 15.84)",
+          "oklch(45% 0.1727 15.84)",
+          "oklch(55% 0.1727 15.84)",
+          "oklch(65% 0.1727 15.84)",
+          "oklch(80% 0.1727 15.84)",
+          "oklch(95% 0.1727 15.84)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Timeline Display",
+        "purpose": "Responsive timeline hero."
+      },
+      "lesson-body": {
+        "displayName": "Lesson Reading",
+        "purpose": "Quiet long form educational copy."
+      }
+    },
+    "shadows": [
+      {
+        "name": "primitive-xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Subtle outlined button and input depth."
+      }
+    ],
+    "motion": [
+      {
+        "name": "orbit-drift",
+        "value": "9s ease-in-out infinite; translateY(0 \u2192 -9px \u2192 0)",
+        "purpose": "Decorative orbital drift, only with safe motion preference."
+      },
+      {
+        "name": "orbit-turn",
+        "value": "30s linear infinite; rotate(360deg)",
+        "purpose": "Decorative orbit rotation, only with safe motion preference."
+      },
+      {
+        "name": "state-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Tailwind default color transitions on interactive controls."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lesson-mobile",
+        "value": "780px"
+      },
+      {
+        "name": "lesson-narrow",
+        "value": "1000px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shared action primitive with hover and keyboard focus.",
+      "html": "<button class=\"ds-button-primary\">Explore Web3 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-button-primary{font-family:var(--font-geist, sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 16px;border:1px solid transparent;border-radius:10px;background:var(--primary, #c4f566);color:var(--primary-foreground, #19220c);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .15s;}.ds-button-primary:hover{background:color-mix(in srgb, var(--primary, #c4f566) 90%, transparent);}.ds-button-primary:focus-visible{outline:2px solid var(--primary, #c4f566);outline-offset:3px;}.ds-button-primary:active{opacity:.9;}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Shared action primitive with hover and keyboard focus.",
+      "html": "<button class=\"ds-button-outline\">Explore Web3 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-button-outline{font-family:var(--font-geist, sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:8px 16px;border:1px solid var(--border, #30362a);border-radius:10px;background:var(--background, #10120f);color:var(--foreground, #eef1e8);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .15s;}.ds-button-outline:hover{background:var(--accent, #2b3420);}.ds-button-outline:focus-visible{outline:2px solid var(--primary, #c4f566);outline-offset:3px;}.ds-button-outline:active{opacity:.9;}"
+    },
+    {
+      "name": "Timeline Search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Search surface with an inline icon and focus within treatment.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input aria-label=\"Search timeline\" placeholder=\"Search the history\u2026\"/></label>",
+      "css": ".ds-search{font-family:var(--font-geist, sans-serif);display:flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid var(--border, #30362a);border-radius:12px;background:var(--card, #181b16);color:var(--muted-foreground, #a0a896);}.ds-search input{min-width:0;width:100%;border:0;background:transparent;color:var(--foreground, #eef1e8);font:inherit;font-size:14px;outline:none;}.ds-search input::placeholder{color:var(--muted-foreground, #a0a896);}.ds-search:hover{border-color:var(--input, #3c4434);}.ds-search:focus-within{border-color:var(--primary, #c4f566);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary, #c4f566) 40%,transparent);}"
+    },
+    {
+      "name": "Year Filter",
+      "kind": "chip",
+      "refersTo": "year-filter",
+      "description": "A selected multi-year timeline filter with its count.",
+      "html": "<button class=\"ds-year\" aria-pressed=\"true\">2024 <span>12</span></button>",
+      "css": ".ds-year{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:40px;border:0;border-radius:10px;padding:0 12px;font-family:var(--font-geist-mono,monospace);font-size:12px;background:transparent;color:var(--muted-foreground, #a0a896);cursor:pointer;}.ds-year span{font-size:10px;opacity:.7;}.ds-year:hover{background:var(--muted, #20251d);color:var(--foreground, #eef1e8);}.ds-year[aria-pressed=true]{background:color-mix(in srgb,var(--primary, #c4f566) 10%,transparent);color:var(--primary, #c4f566);}.ds-year:focus-visible{outline:2px solid var(--primary, #c4f566);outline-offset:3px;}"
+    },
+    {
+      "name": "Resource Card",
+      "kind": "card",
+      "refersTo": "resource-card",
+      "description": "A curated outbound resource with category and source domain.",
+      "html": "<a class=\"ds-resource\" href=\"https://ethereum.org\"><div class=\"ds-resource-top\">Learn <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></div><h2>Ethereum</h2><p>Explore the ideas behind the decentralized internet.</p><span class=\"ds-resource-source\">ethereum.org</span></a>",
+      "css": ".ds-resource{font-family:var(--font-geist, sans-serif);display:flex;flex-direction:column;max-width:360px;padding:24px;border:1px solid var(--border, #30362a);border-radius:12px;background:var(--card, #181b16);color:var(--foreground, #eef1e8);text-decoration:none;transition:border-color .15s;}.ds-resource-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:24px;color:var(--muted-foreground, #a0a896);font-size:11px;}.ds-resource h2{margin:0;font-size:18px;font-weight:500;letter-spacing:-.025em;}.ds-resource p{margin:12px 0 0;color:var(--muted-foreground, #a0a896);font-size:14px;line-height:28px;}.ds-resource-source{margin-top:24px;border-top:1px solid var(--border, #30362a);padding-top:16px;font-family:var(--font-geist-mono,monospace);font-size:10px;color:var(--muted-foreground, #a0a896);}.ds-resource:hover{border-color:color-mix(in srgb,var(--primary, #c4f566) 60%,transparent);}.ds-resource:hover h2,.ds-resource:hover svg{color:var(--primary, #c4f566);}.ds-resource:focus-visible{outline:2px solid var(--primary, #c4f566);outline-offset:3px;}"
+    },
+    {
+      "name": "Main Navigation",
+      "kind": "nav",
+      "description": "Desktop navigation with a current page marker.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#timeline\" aria-current=\"page\">Timeline</a><a href=\"#learn\">Learn</a><a href=\"#resources\">Resources</a></nav>",
+      "css": ".ds-nav{font-family:var(--font-geist, sans-serif);display:flex;gap:4px;height:64px;background:var(--background, #10120f);}.ds-nav a{display:flex;position:relative;align-items:center;padding:0 16px;color:var(--muted-foreground, #a0a896);text-decoration:none;font-size:13px;}.ds-nav a:hover{color:var(--foreground, #eef1e8);}.ds-nav a[aria-current=page]{color:var(--primary, #c4f566);}.ds-nav a[aria-current=page]::after{content:\"\";position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--primary, #c4f566);}.ds-nav a:focus-visible{outline:2px solid var(--primary, #c4f566);outline-offset:3px;}"
+    },
+    {
+      "name": "Expandable Story",
+      "kind": "custom",
+      "refersTo": "story-card",
+      "description": "Native preview of the timeline story expansion treatment.",
+      "html": "<details class=\"ds-story\"><summary>The first block <span>+</span></summary><p>A new chapter in decentralized systems begins.</p><a href=\"#sources\">Explore the source \u2192</a></details>",
+      "css": ".ds-story{font-family:var(--font-geist, sans-serif);max-width:560px;padding:20px;border:1px solid var(--border, #30362a);border-radius:12px;background:var(--card, #181b16);color:var(--foreground, #eef1e8);}.ds-story summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:20px;font-weight:500;cursor:pointer;list-style:none;}.ds-story summary span{color:var(--muted-foreground, #a0a896);font-size:24px;}.ds-story p{margin:20px 0 12px;border-top:1px solid var(--border, #30362a);padding-top:20px;font-size:14px;line-height:28px;color:var(--muted-foreground, #a0a896);}.ds-story a{color:var(--primary, #c4f566);font-size:12px;text-decoration:none;}.ds-story:hover{border-color:color-mix(in srgb,var(--primary, #c4f566) 50%,transparent);}.ds-story summary:focus-visible,.ds-story a:focus-visible{outline:2px solid var(--primary, #c4f566);outline-offset:3px;}.ds-story a:hover{text-decoration:underline;}"
+    },
+    {
+      "name": "Orbital Geometry",
+      "kind": "custom",
+      "description": "Geometric SVG signature with safe motion rotation.",
+      "html": "<svg class=\"ds-orbit\" viewBox=\"0 0 500 400\" fill=\"none\" role=\"img\" aria-label=\"Web3 orbital geometry\"><circle cx=\"250\" cy=\"200\" r=\"124\"/><ellipse cx=\"250\" cy=\"200\" rx=\"60\" ry=\"124\"/><ellipse cx=\"250\" cy=\"200\" rx=\"124\" ry=\"50\"/><ellipse cx=\"250\" cy=\"200\" rx=\"206\" ry=\"64\" transform=\"rotate(-28 250 200)\"/><g class=\"ds-orbit-turn\"><circle cx=\"250\" cy=\"200\" r=\"156\" stroke-dasharray=\"2 12\"/><circle cx=\"406\" cy=\"200\" r=\"5\" fill=\"currentColor\"/></g><path d=\"M242 184 259 174 276 184v21l-17 10-17-10zM242 184l17 10 17-10M259 194v21\"/></svg>",
+      "css": ".ds-orbit{display:block;width:100%;max-width:520px;color:var(--primary, #c4f566);stroke:currentColor;stroke-width:1;}.ds-orbit>circle,.ds-orbit>ellipse{opacity:.35;}.ds-orbit-turn{transform-origin:250px 200px;}@media(prefers-reduced-motion:no-preference){.ds-orbit-turn{animation:ds-orbit-turn 30s linear infinite;}}@keyframes ds-orbit-turn{to{transform:rotate(360deg);}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Orbital Explorer",
+    "overview": "Awesome Web3 is an immersive explorer for the decentralized internet. Graphite surfaces, acid green signals, geometric orbital diagrams, and precise typography give the interface a futuristic character while keeping history and educational content readable.\n\nThe default dark theme has a matching mineral light theme. Motion belongs to orbital geometry and explanatory diagrams. Reading surfaces remain quiet, with restrained borders, generous line height, and clear expansion controls.",
+    "keyCharacteristics": [
+      "Graphite foundations with acid green navigation and action signals.",
+      "Geometric SVG orbital motion with reduced motion support.",
+      "Generous headings paired with compact technical metadata.",
+      "Shared navigation, footer, and consistent reading surfaces across sections."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Use the primary accent for actions, active states, landmarks, and orbital geometry. Keep long passages in neutral text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Rule",
+        "body": "Keep story and lesson copy on quiet surfaces. Decorative motion must not compete with reading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal Depth Rule",
+        "body": "Separate major surfaces with background tone and thin borders before adding shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Tailwind utilities and keep reusable styling with its React component.",
+      "Do use semantic theme colors so dark and light themes change together.",
+      "Do preserve visible keyboard focus, meaningful active states, and reduced motion behavior.",
+      "Do reuse the orbital SVG signature and the shared header, hero, and footer.",
+      "Do keep timeline, resource, glossary, and lesson copy readable with controlled line lengths."
+    ],
+    "donts": [
+      "Don't introduce raster imagery to replace the established geometric SVG world.",
+      "Don't place continuous decorative animation behind reading copy.",
+      "Don't flatten the light theme into dark theme colors or hardcode dark text on semantic surfaces.",
+      "Don't add standalone styling sheets except for animation keyframes and SVG behavior that utilities cannot clearly express."
+    ]
+  }
+}

@@ -92,16 +92,17 @@ export default function Glossary() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search terms..."
+            aria-label="Search glossary"
+            placeholder="Search terms…"
             className="w-full bg-muted/50 border border-border rounded-xl text-base py-3.5 pl-12 pr-4 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
           />
         </div>
       </Hero>
 
-      <div className="container mx-auto px-6">
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="flex flex-col lg:flex-row">
           {/* Main Content */}
-          <main className="flex-1 lg:pr-16 py-8 lg:py-12 lg:border-r lg:border-border order-2 lg:order-1">
+          <div className="flex-1 lg:pr-16 py-8 lg:py-12 lg:border-r lg:border-border order-2 lg:order-1">
             {letters.length === 0 ? (
               <div className="text-center py-24">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-6">
@@ -122,7 +123,7 @@ export default function Glossary() {
                 query={query}
               />
             )}
-          </main>
+          </div>
 
           <Overview
             activeLetter={activeLetter}

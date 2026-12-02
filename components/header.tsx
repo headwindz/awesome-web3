@@ -1,191 +1,133 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
-import {
-  GitHubLogoIcon,
-  MoonIcon,
-  SunIcon,
-  HamburgerMenuIcon,
-  Cross1Icon,
-} from '@radix-ui/react-icons'
+import { ArrowUpRight, Box, Menu, Moon, Sun, X } from 'lucide-react'
+import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useTheme } from 'next-themes'
 import { usePathname } from 'next/navigation'
+
+const navItems = [
+  { href: '/', label: 'Timeline' },
+  { href: '/learn', label: 'Learn' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/glossary', label: 'Glossary' },
+  { href: '/components', label: 'Components' },
+]
+const iconButton =
+  'inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary'
 
 export function Header() {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
   const pathname = usePathname()
-
+  useEffect(() => setMounted(true), [])
+  useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
+    if (!open) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
     }
-    return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [mobileMenuOpen])
-
-  const handleThemeChange = () => {
-    // Add class to disable transitions
-    document.documentElement.classList.add('disable-transitions')
-
-    // Change theme
-    setTheme(resolvedTheme === 'light' ? 'dark' : 'light')
-
-    // Re-enable transitions after theme change completes
-    // Use double requestAnimationFrame to ensure theme has been applied
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.documentElement.classList.remove('disable-transitions')
-      })
-    })
-  }
-
-  const navItems = [
-    { href: '/', label: 'Timeline' },
-    { href: '/learn', label: 'Learn' },
-    { href: '/resources', label: 'Resources' },
-    { href: '/glossary', label: 'Glossary' },
-    { href: '/components', label: 'Components' },
-  ]
-
-  const handleNavClick = () => {
-    setMobileMenuOpen(false)
-  }
-
-  const getNavLinkClassName = (isActive: boolean) =>
-    `text-muted-foreground hover:text-primary transition-colors relative h-full flex items-center px-3 rounded-md ${
-      isActive
-        ? 'after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-gradient-to-r after:from-primary after:to-secondary'
-        : ''
-    }`
-
-  const getMobileNavLinkClassName = (isActive: boolean) =>
-    `block py-3 px-4 text-base rounded-md transition-colors ${
-      isActive
-        ? 'bg-primary text-primary-foreground font-medium'
-        : 'text-muted-foreground hover:text-primary hover:bg-primary/10'
-    }`
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [open])
 
   return (
-    <>
-      <header className="border-b border-border bg-background/80 top-0 z-50 sticky backdrop-blur-xl">
-        <div className="container flex mx-auto h-14 px-4 justify-between items-center">
-          {/* left content */}
-          <div className="flex h-full min-w-0 gap-2 items-center">
-            <Image
-              src="/icon.svg"
-              alt="Awesome web3"
-              width={24}
-              height={24}
-              className="flex-shrink-0"
-            />
-            <span className="bg-gradient-to-r bg-clip-text from-primary to-secondary font-semibold text-base text-transparent capitalize truncate md:text-lg">
-              Awesome web3
-            </span>
-            {/* Desktop Navigation */}
-            <nav className="h-full ml-3 gap-1 hidden items-center md:flex">
-              {navItems.map((item) => {
-                const { href, label } = item
-                const isActive = pathname === href
-                return (
-                  <div key={href} className={getNavLinkClassName(isActive)}>
-                    <Link href={href}>{label}</Link>
-                  </div>
-                )
-              })}
-            </nav>
-          </div>
-          {/* right content */}
-          <div className="flex gap-2 items-center">
-            <Button
-              variant="ghost"
-              size="icon"
-              asChild
-              className="hover:bg-primary/10"
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
+        <Link
+          href="/"
+          aria-label="Awesome Web3 home"
+          className="flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <Box size={21} strokeWidth={1.7} />
+          </span>
+          <span className="text-[17px] font-semibold tracking-tight">
+            awesome<span className="text-primary">web3</span>
+            <span className="text-primary">.</span>
+          </span>
+        </Link>
+        <nav
+          aria-label="Main navigation"
+          className="hidden h-full items-center gap-1 lg:flex"
+        >
+          {navItems.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? 'page' : undefined}
+              className="relative flex h-full items-center px-4 text-[13px] text-muted-foreground transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-transparent hover:text-foreground aria-[current=page]:text-primary aria-[current=page]:after:bg-primary"
             >
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <GitHubLogoIcon className="size-5" />
-              </a>
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleThemeChange}
-              className="cursor-pointer hover:bg-primary/10"
-            >
-              {mounted ? (
-                resolvedTheme === 'light' ? (
-                  <MoonIcon className="size-5" />
-                ) : (
-                  <SunIcon className="size-5" />
-                )
-              ) : (
-                <div className="size-5" />
-              )}
-            </Button>
-            {/* Hamburger Menu Button - Mobile Only */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden hover:bg-primary/10"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? (
-                <Cross1Icon className="size-5" />
-              ) : (
-                <HamburgerMenuIcon className="size-5" />
-              )}
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="bg-background/80 inset-0 z-40 fixed backdrop-blur-sm md:hidden"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
-
-      {/* Mobile Menu */}
-      <div
-        className={`fixed top-14 right-0 bottom-0 w-64 bg-background border-l border-border z-40 md:hidden transform transition-transform duration-300 ease-in-out ${
-          mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        <nav className="flex flex-col p-4 gap-2">
-          {navItems.map((item) => {
-            const { href, label } = item
-            const isActive = pathname === href
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={getMobileNavLinkClassName(isActive)}
-                onClick={handleNavClick}
-              >
-                {label}
-              </Link>
-            )
-          })}
+              {label}
+            </Link>
+          ))}
         </nav>
+        <div className="flex items-center gap-1">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open GitHub"
+            className={`${iconButton} hidden sm:inline-flex`}
+          >
+            <GitHubLogoIcon className="size-4" />
+          </a>
+          <button
+            aria-label={
+              mounted && resolvedTheme === 'dark'
+                ? 'Switch to light theme'
+                : 'Switch to dark theme'
+            }
+            onClick={() =>
+              setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+            }
+            className={iconButton}
+          >
+            {mounted && resolvedTheme === 'dark' ? (
+              <Sun size={17} />
+            ) : (
+              <Moon size={17} />
+            )}
+          </button>
+          <Link
+            href="/learn"
+            className="ml-3 hidden items-center gap-3 rounded-lg border border-border px-4 py-2.5 text-xs font-medium transition-colors hover:border-primary hover:text-primary xl:inline-flex"
+          >
+            Start exploring <ArrowUpRight size={14} />
+          </Link>
+          <button
+            className={`${iconButton} lg:hidden`}
+            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
       </div>
-    </>
+      {open && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="grid border-t border-border bg-background px-5 py-3 lg:hidden"
+        >
+          {navItems.map(({ href, label }) => (
+            <Link
+              onClick={() => setOpen(false)}
+              href={href}
+              key={href}
+              aria-current={pathname === href ? 'page' : undefined}
+              className="flex min-h-12 items-center justify-between rounded-lg px-3 text-sm text-muted-foreground hover:bg-muted aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary"
+            >
+              {label}
+              <ArrowUpRight size={15} />
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
   )
 }

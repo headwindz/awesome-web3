@@ -12,7 +12,8 @@ interface TermsProps {
 function highlightText(text: string, query: string) {
   if (!query.trim()) return text
 
-  const parts = text.split(new RegExp(`(${query})`, 'gi'))
+  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const parts = text.split(new RegExp(`(${escapedQuery})`, 'gi'))
   return (
     <>
       {parts.map((part, index) =>
@@ -35,10 +36,10 @@ export function Terms({ letters, groupedByLetter, query = '' }: TermsProps) {
   return (
     <div className="space-y-16">
       {letters.map((letter) => (
-        <section key={letter} id={`letter-${letter}`} className="scroll-mt-8">
+        <section key={letter} id={`letter-${letter}`} className="scroll-mt-24">
           {/* Letter Header */}
           <div className="flex items-center gap-4 mb-8">
-            <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-primary text-primary-foreground text-2xl font-bold">
+            <div className="flex items-center justify-center w-12 h-12 rounded-lg border border-primary/30 bg-primary/10 text-primary font-mono text-xl">
               {letter}
             </div>
             <div className="h-px flex-1 bg-border" />
@@ -49,18 +50,18 @@ export function Terms({ letters, groupedByLetter, query = '' }: TermsProps) {
           </div>
 
           {/* Terms Grid */}
-          <div className="grid gap-4">
+          <div className="grid">
             {groupedByLetter[letter].map((item) => (
               <div
                 key={item.term}
-                className="group relative p-6 rounded-2xl border border-border bg-card hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
+                className="group relative border-b border-border py-7 transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors mb-2">
+                    <h3 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors mb-2">
                       {highlightText(item.term, query)}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="max-w-[72ch] text-sm text-muted-foreground leading-7">
                       {highlightText(item.definition, query)}
                     </p>
                   </div>

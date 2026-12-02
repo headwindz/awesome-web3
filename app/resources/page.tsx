@@ -16,7 +16,7 @@ export default function ResourcesPage() {
       ([entry]) => {
         setIsSticky(!entry.isIntersecting)
       },
-      { threshold: [1], rootMargin: '-57px 0px 0px 0px' }
+      { threshold: [1], rootMargin: '-65px 0px 0px 0px' }
     )
 
     if (filterRef.current) {
@@ -44,14 +44,14 @@ export default function ResourcesPage() {
 
       {/* Filter Section */}
       <section
-        className={`sticky top-14 z-10 py-4 mb-4 transition-all ${
+        className={`sticky top-16 z-10 py-4 mb-4 transition-all ${
           isSticky
             ? 'bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b'
             : ''
         }`}
       >
-        <div className="container mx-auto px-4">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <div className="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap">
             {CATEGORIES_LIST.map((category) => {
               const Icon = category.icon
               return (
@@ -61,7 +61,8 @@ export default function ResourcesPage() {
                     selectedCategory === category.name ? 'default' : 'outline'
                   }
                   size="sm"
-                  className="h-7 text-xs px-2.5 gap-1.5 cursor-pointer"
+                  className="min-h-10 text-xs px-3 gap-2 cursor-pointer rounded-lg"
+                  aria-pressed={selectedCategory === category.name}
                   onClick={() => setSelectedCategory(category.name)}
                 >
                   {Icon && <Icon className="size-3" />}
@@ -74,8 +75,8 @@ export default function ResourcesPage() {
       </section>
 
       {/* Resources Grid */}
-      <section className="container mx-auto px-4 pb-8">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      <section className="mx-auto max-w-[1440px] px-5 lg:px-10 pb-16">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredResources.map((resource, index) => (
             <ResourceCard
               key={index}

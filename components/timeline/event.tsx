@@ -1,139 +1,80 @@
 'use client'
-
-import { useState, useRef, useEffect } from 'react'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowDownRight, ArrowUpRight, Plus, Minus } from 'lucide-react'
 import type { Event as EventType } from '@/lib/events'
-
-interface EventProps {
-  event: EventType
-}
-
-export function Event({ event }: EventProps) {
-  const { month, year, title, tags, mdxContent } = event
-  const [isExpanded, setIsExpanded] = useState(true)
-  const [isVisible, setIsVisible] = useState(false)
-  const cardRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true)
-            // Once visible, stop observing
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      {
-        rootMargin: '100px', // Start loading 100px before entering viewport
-        threshold: 0.01,
-      }
-    )
-
-    if (cardRef.current) {
-      observer.observe(cardRef.current)
-    }
-
-    return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current)
-      }
-    }
-  }, [])
-
+export function Event({ event }: { event: EventType }) {
+  const [expanded, setExpanded] = useState(false)
+  const excerpt = event.description
+    .split(/\n\s*\n/)[0]
+    .replace(/[*_`#]/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  const contentId = `event-${event.id}`
   return (
-    <div
-      ref={cardRef}
-      className="group grid gap-4 grid-cols-[auto_1fr] relative md:gap-6 lg:gap-10"
-    >
-      <div className="flex flex-col pt-6 pr-3 w-12 items-end md:pr-4 md:w-16 lg:pr-6 lg:w-20">
-        <div className="text-right">
-          <div className="font-bold text-[10px] text-primary md:text-xs">
-            {month}
-          </div>
-          <div className="bg-gradient-to-br bg-clip-text from-primary to-secondary font-bold text-transparent text-lg md:text-xl lg:text-2xl">
-            {year}
-          </div>
-        </div>
+    <article className="group relative border-l border-border pl-5 pb-7 sm:pl-7">
+      <span className="absolute -left-[4px] top-2 size-[7px] rounded-full border border-primary bg-background" />
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <time
+          dateTime={event.year}
+          className="font-mono text-[11px] tabular-nums text-muted-foreground"
+        >
+          {event.month} {event.year}
+        </time>
+        <span className="text-[10px] text-muted-foreground">
+          {event.tags[0]}
+        </span>
       </div>
-
-      <div className="top-6 left-14 -translate-x-1/2 absolute md:left-20 lg:left-28">
-        <div className="relative">
-          <div className="size-4 rounded-full bg-gradient-to-br from-primary to-secondary border-4 border-background shadow-lg" />
+      <div className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-xl font-medium leading-snug tracking-tight sm:text-2xl">
+            {event.title}
+          </h3>
+          <button
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            aria-controls={contentId}
+            aria-label={`${expanded ? 'Collapse' : 'Expand'} ${event.title}`}
+            className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-primary"
+          >
+            {expanded ? <Minus size={18} /> : <Plus size={18} />}
+          </button>
         </div>
-      </div>
-
-      <div className="pl-2 md:pl-3">
-        {isVisible ? (
-          <Card className="border transition-all group-hover:shadow-2xl group-hover:shadow-primary/20 group-hover:border-primary/50 gap-1">
-            <CardHeader className="px-3 md:px-4 flex flex-col gap-3 mb-1">
-              <div className="flex flex-row items-center justify-between space-y-0 w-full">
-                <CardTitle className="font-bold text-base md:text-lg lg:text-xl group-hover:bg-gradient-to-r group-hover:bg-clip-text group-hover:from-primary group-hover:to-secondary group-hover:text-transparent flex-1 pr-2">
-                  {title}
-                </CardTitle>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setIsExpanded(!isExpanded)}
-                  className="cursor-pointer h-8 w-8 text-muted-foreground hover:text-primary hover:bg-primary/10 flex-shrink-0 -mt-1"
-                  aria-label={isExpanded ? 'Collapse event' : 'Expand event'}
-                >
-                  {isExpanded ? (
-                    <ChevronUp className="h-5 w-5" />
-                  ) : (
-                    <ChevronDown className="h-5 w-5" />
-                  )}
-                </Button>
-              </div>
-              {tags && tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {tags.map((tag) => (
-                    <Badge
-                      key={tag}
-                      variant="secondary"
-                      className="text-[10px] px-2 py-0.5 md:text-xs"
-                    >
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </CardHeader>
-            <CardContent className="px-3 md:px-4 pb-3 md:pb-4">
-              <CardDescription
-                className={`text-xs md:text-sm leading-relaxed text-foreground/70 prose prose-sm prose-neutral max-w-none dark:prose-invert transition-all duration-300 ${
-                  isExpanded ? '' : 'line-clamp-8'
-                }`}
-              >
-                {mdxContent}
-              </CardDescription>
-            </CardContent>
-          </Card>
-        ) : (
-          <Card className="border gap-1 animate-pulse">
-            <CardHeader className="px-3 md:px-4">
-              <div className="h-6 bg-muted rounded w-3/4" />
-            </CardHeader>
-            <CardContent className="px-3 md:px-4 pb-3 md:pb-4">
-              <div className="space-y-2">
-                <div className="h-4 bg-muted rounded" />
-                <div className="h-4 bg-muted rounded w-5/6" />
-                <div className="h-4 bg-muted rounded w-4/6" />
-              </div>
-            </CardContent>
-          </Card>
+        <p className="mt-3 max-w-[70ch] text-sm leading-7 text-muted-foreground">
+          {excerpt}
+        </p>
+        {expanded && (
+          <div
+            id={contentId}
+            className="mt-5 border-t border-border pt-5 text-sm leading-7 text-muted-foreground [&_p]:my-3 [&_h2]:mt-6 [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-foreground [&_h3]:mt-5 [&_h3]:text-foreground [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+          >
+            {event.mdxContent}
+          </div>
         )}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2">
+            {(expanded ? event.tags : event.tags.slice(0, 3)).map((tag) => (
+              <span
+                key={tag}
+                className="rounded border border-border px-2 py-1 text-[10px] text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <button
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+            aria-controls={contentId}
+            className="flex min-h-8 items-center gap-2 text-xs font-medium text-primary hover:underline"
+          >
+            {expanded ? 'Close story' : 'Read story'}
+            {expanded ? (
+              <ArrowUpRight size={14} />
+            ) : (
+              <ArrowDownRight size={14} />
+            )}
+          </button>
+        </div>
       </div>
-    </div>
+    </article>
   )
 }

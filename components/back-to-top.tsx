@@ -17,7 +17,12 @@ export function BackToTop() {
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    })
   }
 
   if (!isVisible) return null
@@ -25,7 +30,7 @@ export function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="cursor-pointer fixed bottom-8 right-8 inline-flex items-center justify-center w-12 h-12 rounded-full bg-foreground text-background hover:bg-foreground/90 shadow-lg transition-all z-50"
+      className="cursor-pointer fixed bottom-5 right-5 inline-flex items-center justify-center w-12 h-12 rounded-lg border border-border bg-card text-primary hover:bg-muted transition-colors z-50"
       aria-label="Back to top"
     >
       <ArrowUp className="size-5" />
