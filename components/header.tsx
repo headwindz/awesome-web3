@@ -12,7 +12,6 @@ const navItems = [
   { href: '/learn', label: 'Learn' },
   { href: '/resources', label: 'Resources' },
   { href: '/glossary', label: 'Glossary' },
-  { href: '/components', label: 'Components' },
 ]
 const iconButton =
   'inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary'

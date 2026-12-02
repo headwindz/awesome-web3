@@ -16,7 +16,7 @@ Awesome Web3 provides blockchain history, terminology, and educational resources
 
 ## Capabilities and Constraints
 
-- Existing sections: Timeline, Resources, Glossary, and Components.
+- Existing sections: Timeline, Resources, and Glossary.
 - Learn belongs immediately after Timeline in desktop and mobile navigation.
 - Design precedes implementation. The React course is implemented at `/learn`, with 32 available lessons across eight chapters.
 - Existing implementation uses Next.js App Router, React, TypeScript, Tailwind CSS, and Radix primitives.
