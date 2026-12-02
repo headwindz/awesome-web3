@@ -4,6 +4,11 @@ A comprehensive web3 educational platform featuring a complete timeline of crypt
 
 ## 🌟 Features
 
+### Learn
+
+- 32 lessons for readers learning Web3 concepts, with interactive demonstrations, knowledge checks, and optional references
+- Open `/learn` to browse the course
+
 ### 📅 Interactive timeline
 
 - Comprehensive chronological timeline of web3 history
@@ -80,6 +85,12 @@ Contributions are welcome! Here's how you can help:
 2. **Expand the glossary:** Add new terms or improve existing definitions
 3. **Share resources:** Suggest valuable learning resources and tools
 4. **Improve documentation:** Help make the content more accessible
+
+### Editing a Learn lesson
+
+Edit the chapter module in `data/learn/lessons/` and add new lesson IDs to `data/learn/curriculum.ts` in teaching order. Keep existing IDs stable for `#lesson/<id>` links. Define references in `data/learn/sources.ts`. The original wallet lesson uses `data/learn/sections.json`, `data/learn/wallet.json`, and `data/learn/flows.ts`.
+
+Reusable lesson interfaces live in `components/learn/`. The wallet and demonstration calculations live in `lib/learn/`. Run `npm run test:learn` with Node.js 22.18 or later to validate routes, lesson data, and simulations.
 
 ### Adding a new event
 

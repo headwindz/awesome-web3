@@ -1,0 +1,218 @@
+'use client'
+import { learnClass } from './styles'
+
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { Expand, Minimize, Pause, Play, RotateCcw } from 'lucide-react'
+import type { FlowDefinition } from '@/data/learn/flows'
+import { StepStrip } from './step-strip'
+import { useReducedMotion } from './use-motion-preference'
+export interface CanvasPlayback {
+  reducedMotion: boolean
+}
+export function FlowPlayer({
+  definition,
+  step,
+  onStep,
+  labels,
+  hud,
+  children,
+  blocked = false,
+}: {
+  definition: FlowDefinition
+  step: number
+  onStep: (step: number) => void
+  labels?: string[]
+  hud: ReactNode
+  children: (playback: CanvasPlayback) => ReactNode
+  blocked?: boolean
+}) {
+  const [playing, setPlaying] = useState(false),
+    [paused, setPaused] = useState(false),
+    [zoom, setZoom] = useState(false),
+    [replay, setReplay] = useState(0),
+    [visible, setVisible] = useState(true)
+  const reducedMotion = useReducedMotion(),
+    svg = useRef<SVGSVGElement>(null),
+    root = useRef<HTMLElement>(null),
+    id = useId(),
+    last = definition.frames.length - 1,
+    frame = definition.frames[step]
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) setPlaying(false)
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting)
+    )
+    if (root.current) observer.observe(root.current)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!playing || !visible || blocked || step === last) {
+      if (blocked || step === last) setPlaying(false)
+      return
+    }
+    const timer = setTimeout(() => onStep(step + 1), 4200)
+    return () => clearTimeout(timer)
+  }, [playing, visible, blocked, step, last, onStep])
+  useEffect(() => {
+    if (paused || !visible) svg.current?.pauseAnimations()
+    else svg.current?.unpauseAnimations()
+  }, [paused, visible, step, replay])
+  const move = (next: number) => {
+    setPlaying(false)
+    onStep(next)
+  }
+  return (
+    <section
+      ref={root}
+      className={learnClass('flow-demo')}
+      aria-label={definition.title}
+    >
+      <div className={learnClass('flow-top')}>
+        <strong>{definition.title}</strong>
+        <span>
+          Step {step + 1} of {last + 1}
+        </span>
+      </div>
+      <div className={learnClass('scene-workspace')}>
+        <div className={learnClass('scene-visual')}>
+          <div
+            className={learnClass(
+              `compact-diagram ${paused || !visible ? 'motion-paused' : ''} ${zoom ? 'diagram-zoomed' : ''}`
+            )}
+          >
+            <div
+              className={learnClass('compact-hud')}
+              key={`hud-${step}-${replay}`}
+            >
+              {hud}
+            </div>
+            <div
+              className={learnClass('canvas-viewport')}
+              tabIndex={zoom ? 0 : undefined}
+              aria-label={
+                zoom
+                  ? 'Enlarged diagram. Scroll to inspect.'
+                  : 'Animated diagram. All components are visible.'
+              }
+            >
+              <svg
+                key={`${step}-${replay}-${reducedMotion}`}
+                ref={svg}
+                className={learnClass('compact-svg')}
+                viewBox="0 0 600 370"
+                role="img"
+                aria-labelledby={`${id}-title ${id}-description`}
+              >
+                <title id={`${id}-title`}>{frame.title}</title>
+                <desc id={`${id}-description`}>{frame.body}</desc>
+                {children({ reducedMotion })}
+              </svg>
+            </div>
+            <div className={learnClass('compact-toolbar')}>
+              <span>
+                <i />
+                Request <i />
+                Record
+              </span>
+              <div>
+                <button
+                  type="button"
+                  aria-label="Replay this animation"
+                  onClick={() => setReplay((v) => v + 1)}
+                >
+                  <RotateCcw size={17} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={
+                    paused ? 'Resume scene animation' : 'Pause scene animation'
+                  }
+                  aria-pressed={paused}
+                  onClick={() => setPaused((v) => !v)}
+                >
+                  {paused ? <Play size={17} /> : <Pause size={17} />}
+                </button>
+                <button
+                  type="button"
+                  aria-label={
+                    playing
+                      ? 'Pause automatic steps'
+                      : 'Play steps automatically'
+                  }
+                  aria-pressed={playing}
+                  onClick={() => {
+                    if (step === last) onStep(0)
+                    setPlaying((v) => !v)
+                  }}
+                >
+                  <span className={learnClass('auto-label')}>
+                    {playing ? 'Stop' : 'Auto'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label={zoom ? 'Fit whole diagram' : 'Enlarge diagram'}
+                  aria-expanded={zoom}
+                  onClick={() => setZoom((v) => !v)}
+                >
+                  {zoom ? <Minimize size={17} /> : <Expand size={17} />}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={learnClass('scene-guide')}>
+          <div className={learnClass('scene-active-caption')}>
+            <span>{definition.nodes[frame.active]?.[0]}</span>
+            <strong>{frame.payload}</strong>
+            <p>{frame.detail}</p>
+          </div>
+          <div
+            className={learnClass('flow-narration')}
+            role="status"
+            aria-live={playing ? 'off' : 'polite'}
+          >
+            <h4>{frame.title}</h4>
+            <p>{frame.body}</p>
+          </div>
+          <div
+            className={learnClass(
+              `flow-controls ${!visible ? 'max-[780px]:hidden' : ''}`
+            )}
+          >
+            <button
+              className={learnClass('secondary')}
+              type="button"
+              disabled={step === 0}
+              onClick={() => move(step - 1)}
+            >
+              ← Back
+            </button>
+            <button
+              className={learnClass('primary')}
+              type="button"
+              disabled={step === last}
+              onClick={() => move(step + 1)}
+            >
+              {step === last
+                ? 'End of flow'
+                : `Next: ${labels?.[step + 1] || 'step ' + (step + 2)} →`}
+            </button>
+          </div>
+        </div>
+      </div>
+      <StepStrip
+        labels={labels ?? definition.frames.map((f) => f.title)}
+        current={step}
+        onChange={move}
+      />
+      <p className={learnClass('flow-note')}>{definition.note}</p>
+    </section>
+  )
+}

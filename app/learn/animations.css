@@ -1,0 +1,62 @@
+@keyframes networkCheck {
+  0%,
+  100% {
+    fill: var(--diagram-tint);
+  }
+  50% {
+    fill: var(--diagram-blue);
+  }
+}
+
+@keyframes signArrives {
+  0%,
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes signStroke {
+  0%,
+  65% {
+    stroke-dashoffset: 30;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes priorRecord {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes recordCommitted {
+  0%,
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes commitHighlight {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}

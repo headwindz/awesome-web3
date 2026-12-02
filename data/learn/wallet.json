@@ -1,0 +1,246 @@
+{
+  "sectionNames": [
+    "The mental model",
+    "Keys and recovery",
+    "Follow a payment",
+    "Who is in control?",
+    "Inspect a permission",
+    "When things go wrong",
+    "Accounts across networks",
+    "Check and connect"
+  ],
+  "modelParts": [
+    {
+      "title": "The interface is replaceable.",
+      "body": "A wallet app asks the network for account information and helps prepare requests. Some wallets also store encrypted keys. Others ask a separate device or service to sign. A watch-only interface can show an address without being able to sign for it.",
+      "label": "Wallet app",
+      "description": "Displays and prepares requests",
+      "icon": "wallet"
+    },
+    {
+      "title": "Control is the ability to authorize.",
+      "body": "In a simple key-controlled Ethereum account, a valid signature demonstrates authority. The private key is kept secret; the network verifies a signature without receiving the key. Smart accounts can set different authorization rules.",
+      "label": "Signing authority",
+      "description": "Authorizes an action",
+      "icon": "key"
+    },
+    {
+      "title": "The network maintains the record.",
+      "body": "The native ETH balance is part of Ethereum\u2019s account state. Token balances are usually recorded inside token contracts. A wallet queries these records and presents them together as a portfolio.",
+      "label": "Shared record",
+      "description": "Tracks balances and ownership",
+      "icon": "ledger"
+    }
+  ],
+  "custodyModels": [
+    {
+      "name": "Software wallet",
+      "authority": "Your signing key",
+      "caption": "Key material on a general-purpose device",
+      "control": "You control the signing keys in this example.",
+      "recovery": "The configured recovery material, often a phrase, plus any extra settings.",
+      "dependency": "Device security, software integrity, and your backup.",
+      "limit": "Self-custody removes a custodian from signing. It does not remove phishing, key loss, or contract risk."
+    },
+    {
+      "name": "Hardware signer",
+      "authority": "A separate signing device",
+      "caption": "Wallet interface \u2192 device \u2192 signed request",
+      "control": "You approve actions on the device; the private key is designed to stay inside it.",
+      "recovery": "The device\u2019s supported backup or recovery scheme. A lost device and a lost backup are different problems.",
+      "dependency": "Device authenticity, firmware, physical handling, and careful review.",
+      "limit": "A hardware signer can protect key extraction. It can still authorize a harmful transaction if you approve it."
+    },
+    {
+      "name": "Smart account",
+      "authority": "Account authorization rules",
+      "caption": "Signers or recovery checks \u2192 account code",
+      "control": "Code decides which signatures or conditions authorize actions. There can be multiple signers or limits.",
+      "recovery": "Only the recovery path actually configured, such as guardians, a replacement signer, or a supported passkey flow.",
+      "dependency": "Account code, upgrade controls, signers, and any service providers.",
+      "limit": "\u201cSmart\u201d does not mean automatically recoverable. Understand who can change the rules and what happens if a service disappears."
+    },
+    {
+      "name": "Exchange account",
+      "authority": "The custodian",
+      "caption": "Your login \u2192 service policy \u2192 custodian signs",
+      "control": "You authenticate to a service. The custodian controls the onchain signing authority for withdrawals.",
+      "recovery": "The service\u2019s account-recovery process, subject to its rules and availability.",
+      "dependency": "The custodian\u2019s security, operations, withdrawal policy, and ability to meet obligations.",
+      "limit": "An exchange balance is an internal service record. It may differ from the balances at the custodian\u2019s onchain addresses."
+    }
+  ],
+  "permissions": [
+    {
+      "title": "Connect to a site",
+      "button": "Simulate connection",
+      "site": "gallery.example",
+      "request": "Share selected address",
+      "detail": "Public address: Alice (0xA1\u2026)",
+      "scope": "No token-spending permission",
+      "impact": "A basic connection lets the site learn the selected public address and request further actions. It does not itself create an ERC-20 spending allowance. The address can reveal public activity and link it to this browsing session.",
+      "after": "Address shared with the fictional site. Token balance and spending allowance are unchanged."
+    },
+    {
+      "title": "Sign a login message",
+      "button": "Sign the example message",
+      "site": "gallery.example",
+      "request": "Sign-in message",
+      "detail": "Domain: gallery.example \u00b7 Nonce: login-42",
+      "scope": "This example authenticates a session",
+      "impact": "This particular message proves control for a login. Signing a message does not necessarily mean sending a transaction. The content matters: other structured messages can authorize valuable actions.",
+      "after": "Login signature created for this example. No token allowance or balance changed."
+    },
+    {
+      "title": "Approve token spending",
+      "button": "Simulate approval confirmation",
+      "site": "swap.example",
+      "request": "ERC-20 approve",
+      "detail": "Token: DEMO \u00b7 Spender: Swap contract",
+      "scope": "Allowance: 100 DEMO",
+      "impact": "This onchain approval grants one spender permission to transfer up to 100 DEMO from Alice. Approval itself does not perform the swap. The spender can later use that permission, without another approval for each transfer within the allowance.",
+      "after": "Approval recorded. The spender can use up to 100 DEMO. Alice still holds her tokens until a transfer occurs."
+    },
+    {
+      "title": "Sign a spending permit",
+      "button": "Sign the example permit",
+      "site": "rewards.example",
+      "request": "ERC-2612 signed permit",
+      "detail": "Token: DEMO \u00b7 Spender: Rewards contract",
+      "scope": "Allowance: 100 DEMO \u00b7 Illustrative deadline",
+      "impact": "For a token that supports this permit scheme, a signature can authorize an allowance that another party submits later. Signing can be offchain and cost the signer no gas at that moment. That does not make the signature harmless.",
+      "after": "Permit signed but not submitted. Current onchain allowance is still zero. A party holding this valid permit can submit it before its deadline."
+    }
+  ],
+  "recoveryScenarios": [
+    {
+      "label": "Delete the app",
+      "title": "The interface is gone. The account still exists.",
+      "body": "Alice deleted the software wallet, but has the correct phrase and required recovery settings. The balance stays in the network record. She can recover access through a compatible interface.",
+      "record": "Unchanged: 2 ETH",
+      "access": "Recoverable from backup",
+      "security": "No new authority granted",
+      "outcome": "Recover the existing account. Creating a new wallet would create different keys and addresses."
+    },
+    {
+      "label": "Lose the backup",
+      "title": "Access now does not guarantee access later.",
+      "body": "Alice lost the phrase, but her original wallet is still accessible and can authorize transactions. Loss of the backup alone does not stop the current signer from working. Future recovery may fail if this device also becomes unavailable.",
+      "record": "Unchanged: 2 ETH",
+      "access": "Current device still works",
+      "security": "Backup protection is missing",
+      "outcome": "The remaining access matters. Secure a supported backup or establish a new, properly backed-up account while control is still available."
+    },
+    {
+      "label": "Lose device + backup",
+      "title": "The record survives, but control may be lost.",
+      "body": "For this simple account, Alice has no usable signer, backup, or alternative recovery arrangement. The balance remains visible onchain, but the public address cannot recreate the missing signing key.",
+      "record": "Unchanged: 2 ETH",
+      "access": "No known recovery path",
+      "security": "No attacker implied",
+      "outcome": "This is loss of access, not deletion of the balance. There is no universal password reset for this account model."
+    },
+    {
+      "label": "Expose the phrase",
+      "title": "Someone else may now have the same authority.",
+      "body": "The account still shows 2 ETH at this instant. But an attacker with the phrase can derive the same signing keys. They do not need Alice\u2019s local app password to authorize transactions elsewhere.",
+      "record": "Still 2 ETH, until an action occurs",
+      "access": "Alice and attacker may both sign",
+      "security": "Authority is compromised",
+      "outcome": "A password change or app reinstall does not rotate this key. The compromised account must be treated as unsafe."
+    },
+    {
+      "label": "Share the address",
+      "title": "Visibility is different from spending authority.",
+      "body": "Someone knows Alice\u2019s public address. This alone does not give them a signing key. They may inspect public balances and transactions, link activity, or send unsolicited tokens.",
+      "record": "Unchanged: 2 ETH",
+      "access": "Alice still controls signing",
+      "security": "Privacy may be reduced",
+      "outcome": "Never infer a signing permission from address visibility. Also do not mistake a public ledger for a private account statement."
+    },
+    {
+      "label": "Lose a hardware device",
+      "title": "The device and the account are separate.",
+      "body": "Assume Alice has the supported recovery backup for her hardware signer. Losing the device does not erase her balance. Recovery depends on that backup and the actual device/account setup, not just buying the same brand again.",
+      "record": "Unchanged: 2 ETH",
+      "access": "Recoverable under this setup",
+      "security": "Depends on device and backup exposure",
+      "outcome": "This example assumes the backup remains secret. A stolen unlocked device or an exposed backup changes the security situation."
+    }
+  ],
+  "networks": [
+    {
+      "name": "Ethereum",
+      "kind": "Mainnet",
+      "native": "2",
+      "token": "100",
+      "description": "Real network model"
+    },
+    {
+      "name": "Example rollup",
+      "kind": "Layer 2",
+      "native": "0.1",
+      "token": "15",
+      "description": "Independent L2 record"
+    },
+    {
+      "name": "Sepolia",
+      "kind": "Test network",
+      "native": "10",
+      "token": "250",
+      "description": "Test assets, not mainnet assets"
+    }
+  ],
+  "questions": [
+    {
+      "question": "You delete a phrase-based wallet app but retain the correct recovery material. What happened to the balance?",
+      "answers": [
+        "The balance was deleted with the app.",
+        "The network record remains; a compatible wallet can restore access.",
+        "The wallet company must issue replacement coins."
+      ],
+      "correct": 1,
+      "explanation": "The app was an interface and signer-management tool. The network record survived. Recovery still requires the right material and settings."
+    },
+    {
+      "question": "Alice has 2 ETH. Can this lesson\u2019s plain transfer send exactly 2 ETH while Alice pays a nonzero fee?",
+      "answers": [
+        "Yes, Bob pays Alice\u2019s fee.",
+        "Yes, if Alice signs twice.",
+        "No. The amount plus fee exceeds Alice\u2019s balance."
+      ],
+      "correct": 2,
+      "explanation": "In this simple transfer model Alice pays both the value and the gas fee. Fee sponsorship and smart-account arrangements would need a different model."
+    },
+    {
+      "question": "A site asks for a gas-free signed token permit. What is the best interpretation?",
+      "answers": [
+        "It may authorize spending that another party submits later.",
+        "It is safe because no gas is charged now.",
+        "It cannot affect tokens unless Alice later reconnects."
+      ],
+      "correct": 0,
+      "explanation": "A valid permit can authorize an allowance. The signing step can be offchain, while later submission and spending change onchain state. Its nonce prevents replay after it is used."
+    },
+    {
+      "question": "A recovery phrase is exposed. Does changing the local app password remove the attacker\u2019s signing authority?",
+      "answers": [
+        "Yes, the new password changes the network key.",
+        "No. The attacker may derive the same keys independently.",
+        "Yes, if the app is then uninstalled."
+      ],
+      "correct": 1,
+      "explanation": "The local password protects one installation. It does not rotate the compromised signing keys or invalidate a copy of the phrase."
+    },
+    {
+      "question": "The same EVM address shows different balances after switching networks. Which explanation fits?",
+      "answers": [
+        "The network switch automatically transferred the funds.",
+        "Matching addresses must have matching balances everywhere.",
+        "Each network has separate state; switching the view does not bridge funds."
+      ],
+      "correct": 2,
+      "explanation": "A balance belongs to a record on a particular network, and token balances also depend on the contract. An address alone is incomplete context."
+    }
+  ]
+}

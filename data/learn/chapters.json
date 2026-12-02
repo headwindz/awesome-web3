@@ -1,0 +1,34 @@
+[
+  {
+    "title": "The big picture",
+    "description": "Understand why shared ledgers exist, and when they help."
+  },
+  {
+    "title": "Wallets, ownership, and safety",
+    "description": "Understand what you control and what you authorize."
+  },
+  {
+    "title": "Follow a transaction",
+    "description": "Trace a payment from signing to settlement."
+  },
+  {
+    "title": "How networks agree",
+    "description": "See how independent participants agree on history."
+  },
+  {
+    "title": "Smart contracts and tokens",
+    "description": "Understand programmable rules and digital ownership."
+  },
+  {
+    "title": "DeFi mechanisms",
+    "description": "Follow the assets, incentives, and dependencies."
+  },
+  {
+    "title": "Scaling and moving between chains",
+    "description": "Understand what changes beyond the base layer."
+  },
+  {
+    "title": "Applications and critical judgment",
+    "description": "Ask better questions about an unfamiliar application."
+  }
+]

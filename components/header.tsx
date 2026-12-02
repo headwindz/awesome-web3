@@ -53,6 +53,7 @@ export function Header() {
 
   const navItems = [
     { href: '/', label: 'Timeline' },
+    { href: '/learn', label: 'Learn' },
     { href: '/resources', label: 'Resources' },
     { href: '/glossary', label: 'Glossary' },
     { href: '/components', label: 'Components' },

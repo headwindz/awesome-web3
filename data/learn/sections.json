@@ -1,0 +1,666 @@
+[
+  {
+    "id": 0,
+    "title": "1. Your wallet is a window and a way to act.",
+    "lead": "Start with three separate things: the interface you use, the authority to sign, and the record the network maintains.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "content": [
+          "Imagine Alice sees ",
+          {
+            "type": "strong",
+            "children": ["2 ETH"]
+          },
+          " in an app. That screen is a view of an account on a particular network. The coins are not files sitting inside her phone. To understand ownership, ask a second question: ",
+          {
+            "type": "strong",
+            "children": ["who can authorize a change to that account?"]
+          }
+        ],
+        "source": false
+      },
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "What you will be able to explain"
+      },
+      {
+        "type": "list",
+        "items": [
+          ["Why deleting an app does not delete an account\u2019s balance."],
+          ["Why knowing an address does not grant control."],
+          ["How a signed request becomes a recorded transaction."],
+          ["How custody and recovery arrangements change your options."],
+          ["Why connecting, signing, and spending are different actions."]
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "The example we will follow"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Alice controls a simple Ethereum account with a private key. She wants to send Bob 0.25 ETH. We will follow that request, then change the assumptions."
+        ],
+        "source": false
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Later sections introduce hardware signers, smart accounts, custodians, and other networks. Those differences matter."
+        ],
+        "source": false
+      },
+      {
+        "type": "callout",
+        "content": [
+          {
+            "type": "strong",
+            "children": ["The question to keep asking:"]
+          },
+          " What is just a view, what grants authority, and what actually changes the network\u2019s state?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Source notes: ",
+          {
+            "type": "link",
+            "children": ["Ethereum wallets \u2197"],
+            "href": "https://ethereum.org/wallets/"
+          },
+          {
+            "type": "link",
+            "children": ["Ethereum accounts \u2197"],
+            "href": "https://ethereum.org/developers/docs/accounts/"
+          },
+          {
+            "type": "break",
+            "children": []
+          },
+          "Examples are simplified and labeled for their account model. Sources checked December 1, 2026."
+        ],
+        "source": true
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "title": "2. An address, a password, and a recovery phrase do different jobs.",
+    "lead": "The word \u201cwallet\u201d hides several layers. Separating them makes recovery and security much easier to reason about.",
+    "blocks": [
+      {
+        "type": "table",
+        "rows": [
+          ["Item", "What it does", "What it does not do"],
+          [
+            "Public address",
+            "Identifies an account on a network. Lets others send assets or inspect public activity.",
+            "It does not, by itself, authorize spending. Public also means activity can be linked."
+          ],
+          [
+            "Private key",
+            "Creates signatures for a key-controlled account.",
+            "It is not a password a support agent can reset."
+          ],
+          [
+            "Recovery phrase",
+            "Can recreate derived signing keys in a compatible, phrase-based wallet setup.",
+            "It does not automatically cover separately imported accounts or every account model."
+          ],
+          [
+            "App password",
+            "In a local phrase-based setup, unlocks the app\u2019s encrypted key storage on that device.",
+            "It does not replace a lost recovery backup."
+          ]
+        ]
+      },
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "Why the wallet brand is not the account"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Two compatible interfaces can access the same account when they use the same required recovery material and derivation settings. An empty-looking portfolio after import can be a network or account-selection issue. Creating a brand-new wallet produces different control material and will not recover the old account."
+        ],
+        "source": false
+      },
+      {
+        "type": "details",
+        "title": "What can make \u201cthe same phrase\u201d insufficient?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              "An additional seed passphrase, a different derivation path, or a separately imported private key can change which account is recovered. Smart accounts may instead use passkeys, guardians, multiple signers, or a provider-specific recovery flow. Learn your actual setup rather than assuming every wallet uses twelve words."
+            ],
+            "source": false
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "content": [
+          {
+            "type": "strong",
+            "children": ["A practical distinction:"]
+          },
+          " Changing a local app password does not change the onchain signing key. If the key or recovery phrase is exposed, a new password alone does not remove that authority."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Source notes: ",
+          {
+            "type": "link",
+            "children": ["MetaMask recovery models \u2197"],
+            "href": "https://support.metamask.com/start/user-guide-secret-recovery-phrase-password-and-private-keys/"
+          },
+          {
+            "type": "link",
+            "children": ["Ethereum security \u2197"],
+            "href": "https://ethereum.org/security/"
+          },
+          {
+            "type": "break",
+            "children": []
+          },
+          "Examples are simplified and labeled for their account model. Sources checked December 1, 2026."
+        ],
+        "source": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Follow a payment",
+    "lead": "Watch one signed request become a recorded transfer. The key stays private.",
+    "blocks": [
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "What the fee pays for"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "For this plain transfer between simple accounts, assume 21,000 gas. The fee in the simulation is gas used multiplied by an illustrative effective price. On Ethereum, the base-fee part is burned and the priority-fee part goes to the block proposer. Bob receives only the amount Alice chose to transfer."
+        ],
+        "source": false
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Real wallets usually show a maximum fee budget. The amount actually paid depends on gas used and the effective gas price, within those limits. Contract calls can use much more gas than this example."
+        ],
+        "source": false
+      },
+      {
+        "type": "heading",
+        "text": "What if a transaction fails?"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "An invalid request can be rejected before inclusion. A contract call that is included but reverts can still consume gas even though its intended state changes are undone. \u201cFailed\u201d therefore does not always mean \u201cfree.\u201d Our insufficient-balance example is blocked before signing."
+        ],
+        "source": false
+      },
+      {
+        "type": "details",
+        "title": "Can a pending request be cancelled?",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "content": [
+              "Some wallets attempt a replacement using the same nonce and different fee settings. This is a race with inclusion, not a guaranteed undo. Once a transfer is successfully recorded and finalized, a replacement cannot reverse it."
+            ],
+            "source": false
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "content": [
+          {
+            "type": "strong",
+            "children": ["Explain it back:"]
+          },
+          " The signature authorizes the request. The network decides whether and when it is recorded. Finality is a later settlement milestone."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Source notes: ",
+          {
+            "type": "link",
+            "children": ["Ethereum transactions \u2197"],
+            "href": "https://ethereum.org/developers/docs/transactions/"
+          },
+          {
+            "type": "break",
+            "children": []
+          },
+          "Examples are simplified and labeled for their account model. Sources checked December 1, 2026."
+        ],
+        "source": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "4. \u201cWho can sign?\u201d is more useful than \u201cwhich wallet?\u201d",
+    "lead": "Compare four arrangements. A phone app, a hardware device, an account model, and a custody relationship describe different dimensions.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "content": [
+          "You might use a software interface with a hardware signer. A smart account might accept signatures from that same device. A custodian might also use hardware internally. These labels can overlap; the important questions are ",
+          {
+            "type": "strong",
+            "children": [
+              "who has authority, how it is recovered, and which dependencies remain."
+            ]
+          }
+        ],
+        "source": false
+      },
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "Ownership and recoverability are separate questions"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "A service may offer a familiar password reset because it controls access through its own systems. A basic self-custody account has no equivalent universal reset button. A smart account can add recovery conditions, but those conditions introduce their own trust and security assumptions."
+        ],
+        "source": false
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "When comparing options, identify who can initiate a withdrawal, who can change signers, and what happens if your device or a provider becomes unavailable."
+        ],
+        "source": false
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Source notes: ",
+          {
+            "type": "link",
+            "children": ["Ethereum wallets \u2197"],
+            "href": "https://ethereum.org/wallets/"
+          },
+          {
+            "type": "link",
+            "children": ["Ethereum accounts \u2197"],
+            "href": "https://ethereum.org/developers/docs/accounts/"
+          },
+          {
+            "type": "link",
+            "children": ["MetaMask recovery models \u2197"],
+            "href": "https://support.metamask.com/start/user-guide-secret-recovery-phrase-password-and-private-keys/"
+          },
+          {
+            "type": "break",
+            "children": []
+          },
+          "Examples are simplified and labeled for their account model. Sources checked December 1, 2026."
+        ],
+        "source": true
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "5. Read the permission, not just the button label.",
+    "lead": "\u201cConnect,\u201d \u201csign,\u201d and \u201capprove\u201d can have very different consequences. Inspect four requests and see what each one authorizes.",
+    "blocks": [
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "A signature can carry authority without a visible fee"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Gas is paid for onchain execution. A message can be signed away from the chain, then submitted by somebody else. Some signed messages simply authenticate a login; some grant a spending permission. \u201cNo gas\u201d describes a payment detail, not a safety guarantee."
+        ],
+        "source": false
+      },
+      {
+        "type": "heading",
+        "text": "Disconnecting is different from revoking"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Removing a site connection in the wallet does not automatically remove an allowance already recorded in a token contract. Revoking an allowance is a separate onchain state change. It cannot reverse a transfer that already happened. A previously signed, unexpired permit may also need separate handling; do not assume setting an existing allowance to zero invalidates every outstanding signature."
+        ],
+        "source": false
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Before authorizing, identify the origin, network, recipient or spender, asset, amount, and any expiry or spending cap. A friendly site name is not a description of the authority being granted."
+        ],
+        "source": false
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Source notes: ",
+          {
+            "type": "link",
+            "children": ["ERC-20 permissions \u2197"],
+            "href": "https://eips.ethereum.org/EIPS/eip-20"
+          },
+          {
+            "type": "link",
+            "children": ["Signed permits (ERC-2612) \u2197"],
+            "href": "https://eips.ethereum.org/EIPS/eip-2612"
+          },
+          {
+            "type": "link",
+            "children": ["Ethereum security \u2197"],
+            "href": "https://ethereum.org/security/"
+          },
+          {
+            "type": "break",
+            "children": []
+          },
+          "Examples are simplified and labeled for their account model. Sources checked December 1, 2026."
+        ],
+        "source": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "6. Change one assumption. See what survives.",
+    "lead": "Losing an interface, losing a secret, and revealing a secret are different failures. Predict the result, then select a scenario.",
+    "blocks": [
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "Recovery belongs to the account\u2019s control model"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "The scenarios above use a simple phrase-based self-custody model, with a hardware variant explicitly labeled. A custodial account can have a service-operated recovery process. A smart account can have guardians or another configured recovery rule. Neither arrangement should be assumed to behave like the others."
+        ],
+        "source": false
+      },
+      {
+        "type": "heading",
+        "text": "A scam often asks for a different power than it claims"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "\u201cVerify your wallet\u201d can disguise a request for recovery material or a spending authorization. The right question is what the requested information or signature enables. A site does not need your recovery phrase merely to display a public balance."
+        ],
+        "source": false
+      },
+      {
+        "type": "callout",
+        "content": [
+          {
+            "type": "strong",
+            "children": ["Separate three outcomes:"]
+          },
+          " the asset record can remain unchanged while access is lost, while recovery is possible, or while signing authority is compromised."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Source notes: ",
+          {
+            "type": "link",
+            "children": ["MetaMask recovery models \u2197"],
+            "href": "https://support.metamask.com/start/user-guide-secret-recovery-phrase-password-and-private-keys/"
+          },
+          {
+            "type": "link",
+            "children": ["Ethereum security \u2197"],
+            "href": "https://ethereum.org/security/"
+          },
+          {
+            "type": "break",
+            "children": []
+          },
+          "Examples are simplified and labeled for their account model. Sources checked December 1, 2026."
+        ],
+        "source": true
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "7. An address is not the whole context.",
+    "lead": "The network and the asset contract determine which record you are reading. Switching a dropdown does not move assets between chains.",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "content": [
+          "A simple Ethereum-style key can identify the same address on several EVM networks. Those networks still maintain different state. Alice can see 2 ETH on one network and 0.1 ETH on another without anything disappearing."
+        ],
+        "source": false
+      },
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "Native coins and tokens are recorded differently"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "ETH is the network\u2019s native asset in this example. An ERC-20 token keeps its own balance records in a smart contract. A wallet combines information from these sources. Hiding a token in the interface changes the display, not its contract\u2019s balance record."
+        ],
+        "source": false
+      },
+      {
+        "type": "heading",
+        "text": "What a network switch cannot do"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Changing which network an app queries does not bridge assets. Bridging or withdrawing between layers is a separate process with its own rules and risks. Testnet balances are separate from mainnet balances; a test amount does not become spendable mainnet ETH by switching the network."
+        ],
+        "source": false
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "This matching-address example is specific to compatible EVM-style accounts. Other chains can use different address and account models. Even on EVM chains, a smart account\u2019s deployment and control configuration may differ by network."
+        ],
+        "source": false
+      },
+      {
+        "type": "callout",
+        "content": [
+          {
+            "type": "strong",
+            "children": ["When a portfolio looks wrong:"]
+          },
+          " distinguish the interface, selected account, selected network, and token contract before concluding that the underlying record changed."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Source notes: ",
+          {
+            "type": "link",
+            "children": ["Ethereum accounts \u2197"],
+            "href": "https://ethereum.org/developers/docs/accounts/"
+          },
+          {
+            "type": "link",
+            "children": ["ERC-20 permissions \u2197"],
+            "href": "https://eips.ethereum.org/EIPS/eip-20"
+          },
+          {
+            "type": "link",
+            "children": ["Ethereum wallets \u2197"],
+            "href": "https://ethereum.org/wallets/"
+          },
+          {
+            "type": "break",
+            "children": []
+          },
+          "Examples are simplified and labeled for their account model. Sources checked December 1, 2026."
+        ],
+        "source": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "8. Can you apply the model somewhere new?",
+    "lead": "Use the checks to find gaps. You can retry every question, revisit a section, and explain why the tempting answers are wrong.",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Explain this in your own words"
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "A friend says: \u201cMy wallet is my money. If I lose the app, the company can reset it.\u201d How would you separate the interface, the network record, signing authority, and recovery model?"
+        ],
+        "source": false
+      },
+      {
+        "type": "experiment"
+      },
+      {
+        "type": "heading",
+        "text": "Your mental checklist"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            {
+              "type": "strong",
+              "children": ["Record:"]
+            },
+            " Which network and asset contract show the balance?"
+          ],
+          [
+            {
+              "type": "strong",
+              "children": ["Authority:"]
+            },
+            " Which key, signer, custodian, or rule can authorize changes?"
+          ],
+          [
+            {
+              "type": "strong",
+              "children": ["Permission:"]
+            },
+            " What exactly does this request allow, for whom, and for how long?"
+          ],
+          [
+            {
+              "type": "strong",
+              "children": ["Recovery:"]
+            },
+            " Which configured path survives losing this device?"
+          ],
+          [
+            {
+              "type": "strong",
+              "children": ["Settlement:"]
+            },
+            " Is the action only signed, pending, included, or finalized?"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Continue with primary sources"
+      },
+      {
+        "type": "list",
+        "items": [
+          [
+            {
+              "type": "link",
+              "children": ["Ethereum wallets \u2197"],
+              "href": "https://ethereum.org/wallets/"
+            },
+            {
+              "type": "span",
+              "children": [
+                "Beginner reading. Revisit the difference between a wallet interface and an account."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "link",
+              "children": [
+                "Recovery phrases and local passwords \u00b7 MetaMask \u2197"
+              ],
+              "href": "https://support.metamask.com/start/user-guide-secret-recovery-phrase-password-and-private-keys/"
+            },
+            {
+              "type": "span",
+              "children": [
+                "Product-specific reading. Compare recovery arrangements for the setup you actually use."
+              ]
+            }
+          ],
+          [
+            {
+              "type": "link",
+              "children": ["Ethereum transactions \u2197"],
+              "href": "https://ethereum.org/developers/docs/transactions/"
+            },
+            {
+              "type": "span",
+              "children": [
+                "Optional deeper reading. Inspect transaction fields, gas, and how network state changes. No coding exercise required."
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          "Topic boundary: this lesson establishes wallet control and permissions. Detailed consensus, rollup security, DeFi mechanics, and wallet-specific setup instructions belong in their own lessons."
+        ],
+        "source": true
+      }
+    ]
+  }
+]
