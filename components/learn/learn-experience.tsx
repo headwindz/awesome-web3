@@ -188,7 +188,7 @@ export function LearnExperience() {
         </div>
       ) : (
         <div className="mx-auto max-w-[1440px] px-5 py-10 sm:py-14 lg:px-10">
-          <header className="grid items-center gap-6 border-b border-border pb-10 lg:grid-cols-[1fr_380px]">
+          <header className="grid items-center gap-6 border-b border-border pb-6 lg:grid-cols-[1fr_380px]">
             <div>
               <h1
                 ref={heading}
@@ -222,7 +222,7 @@ export function LearnExperience() {
               <SectionMark kind="learn" />
             </div>
           </header>
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-border py-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
             <div>
               <h2 className="text-xl font-semibold">Your learning path</h2>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -244,7 +244,7 @@ export function LearnExperience() {
               />
             </div>
           </div>
-          <div className="mt-8 grid gap-12 min-[900px]:grid-cols-[minmax(0,1fr)_250px]">
+          <div className="grid gap-12 min-[900px]:grid-cols-[minmax(0,1fr)_250px]">
             <section aria-label="Course syllabus" className="min-w-0">
               {courseChapters.map((chapter, i) => (
                 <details

@@ -1,7 +1,6 @@
 import type React from 'react'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from 'next-themes'
-import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
 import { BackToTop } from '@/components/back-to-top'
 import './globals.css'
@@ -47,7 +46,6 @@ export default function RootLayout({
             Skip to content
           </a>
           <div id="main-content" tabIndex={-1}>{children}</div>
-          <Footer />
           <BackToTop />
         </ThemeProvider>
         <Analytics />

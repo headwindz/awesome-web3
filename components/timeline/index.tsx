@@ -1,28 +1,14 @@
-'use client'
-import { useState, useMemo } from 'react'
-import { ArrowDown, ArrowUpRight, Search, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react'
 import Link from 'next/link'
-import { Event } from './event'
+import type { Event as TimelineEvent } from '@/lib/events'
 import { Orbit } from '../orbit'
-import type { Event as EventType } from '@/lib/events'
-export default function TimelineClient({ events }: { events: EventType[] }) {
-  const [selectedYears, setSelectedYears] = useState<string[]>([])
-  const [query, setQuery] = useState('')
-  const years = useMemo(
-    () => [...new Set(events.map((e) => e.year))].sort(),
-    [events]
-  )
-  const filtered = useMemo(
-    () =>
-      events.filter(
-        (e) =>
-          (!selectedYears.length || selectedYears.includes(e.year)) &&
-          `${e.title} ${e.description} ${e.tags.join(' ')}`
-            .toLowerCase()
-            .includes(query.toLowerCase())
-      ),
-    [events, selectedYears, query]
-  )
+import { Event } from './event'
+import { eras } from './reading-guide'
+import { RecapOrder } from './recap-order'
+
+export default function Timeline({ events }: { events: TimelineEvent[] }) {
+  const eventsBySlug = new Map(events.map((event) => [event.slug.split('/').pop(), event]))
+
   return (
     <main className="mx-auto max-w-[1440px] px-5 lg:px-10">
       <section className="grid items-center gap-2 border-b border-border py-9 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:py-10">
@@ -32,15 +18,15 @@ export default function TimelineClient({ events }: { events: EventType[] }) {
             <br />a <span className="text-primary">history.</span>
           </h1>
           <p className="mt-6 max-w-md text-[15px] leading-7 text-muted-foreground">
-            From the first block to a decentralized world. Explore the ideas,
-            breakthroughs, and turning points that shaped Web3.
+            From Bitcoin’s first block to decentralized finance. Follow the
+            turning points that shaped Web3 in one quick read.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <a
               href="#timeline"
               className="inline-flex min-h-11 items-center gap-6 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
             >
-              Explore the timeline <ArrowDown size={16} />
+              Read the recap <ArrowDown size={16} />
             </a>
             <Link
               href="/learn"
@@ -52,135 +38,33 @@ export default function TimelineClient({ events }: { events: EventType[] }) {
         </div>
         <Orbit />
       </section>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4 text-xs text-muted-foreground">
-        <p className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-primary" /> An open guide to
-          the decentralized internet
-        </p>
-        <span className="font-mono text-[11px] tabular-nums">
-          {years[0]} — {years[years.length - 1]} / {events.length} EVENTS
-        </span>
-      </div>
-      <section id="timeline" className="scroll-mt-20 py-8 lg:py-10">
-        <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-          <div className="flex items-baseline gap-3">
-            <h2 className="text-2xl font-medium tracking-tight">
-              Web3 Timeline
-            </h2>
-            <span className="font-mono text-xs text-muted-foreground">
-              [{String(filtered.length).padStart(2, '0')}]
-            </span>
-          </div>
-          <label className="flex min-h-11 items-center gap-3 rounded-lg border border-border bg-card px-4 text-muted-foreground focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/40 sm:w-72">
-            <Search size={16} />
-            <input
-              aria-label="Search timeline"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search the history…"
-              className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
-            />
-            {query && (
-              <button
-                aria-label="Clear search"
-                onClick={() => setQuery('')}
-                className="p-1 hover:text-primary"
-              >
-                <X size={15} />
-              </button>
-            )}
-          </label>
-        </div>
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[160px_minmax(0,1fr)_220px] lg:gap-10">
-          <aside className="min-w-0 self-start lg:sticky lg:top-24">
-            <h3 className="mb-3 text-xs text-muted-foreground">
-              Filter by year
-            </h3>
-            <nav
-              aria-label="Timeline years"
-              className="flex gap-1 overflow-x-auto pb-2 lg:grid lg:max-h-[65vh] lg:overflow-y-auto lg:pr-4"
-            >
-              {['all', ...years].map((y) => (
-                <button
-                  key={y}
-                  onClick={() =>
-                    setSelectedYears(
-                      y === 'all'
-                        ? []
-                        : selectedYears.includes(y)
-                          ? selectedYears.filter((value) => value !== y)
-                          : [...selectedYears, y]
-                    )
-                  }
-                  aria-pressed={
-                    y === 'all'
-                      ? !selectedYears.length
-                      : selectedYears.includes(y)
-                  }
-                  className="flex min-h-10 shrink-0 items-center justify-between gap-5 rounded-md px-3 text-left font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary"
-                >
-                  {y === 'all' ? 'All years' : y}
-                  <span className="text-[10px] opacity-70">
-                    {y === 'all'
-                      ? events.length
-                      : events.filter((e) => e.year === y).length}
-                  </span>
-                </button>
-              ))}
-            </nav>
-          </aside>
-          <div className="min-w-0">
-            {filtered.length ? (
-              <div>
-                {filtered.map((e) => (
-                  <Event key={e.id} event={e} />
-                ))}
+      <section id="timeline" aria-labelledby="timeline-heading" className="mx-auto max-w-4xl scroll-mt-20 py-9 sm:py-12">
+        <RecapOrder>
+          {eras.map((era) => (
+            <li key={era.years} className="relative grid gap-2 pl-5 pb-9 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4 sm:pl-7 sm:pb-12">
+              <span aria-hidden="true" className="absolute -left-[4px] top-2.5 size-[7px] rounded-full bg-primary ring-4 ring-background" />
+              <p className="pt-1 font-mono text-xs text-primary">{era.years}</p>
+              <div className="min-w-0">
+                <h3 className="text-balance text-xl font-medium leading-snug tracking-tight sm:text-2xl">{era.title}</h3>
+                <p className="mt-2 max-w-prose text-[15px] leading-7 text-muted-foreground">{era.summary}</p>
+                {era.milestones.some(({ slug }) => eventsBySlug.has(slug)) && (
+                  <details className="group/era mt-1">
+                    <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 text-sm text-primary underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                      Explore milestones
+                      <ChevronDown size={15} aria-hidden="true" className="group-open/era:rotate-180" />
+                    </summary>
+                    <ul>
+                      {era.milestones.map(({ slug, label }) => {
+                        const event = eventsBySlug.get(slug)
+                        return event ? <li key={slug}><Event event={event} label={label} /></li> : null
+                      })}
+                    </ul>
+                  </details>
+                )}
               </div>
-            ) : (
-              <div className="rounded-xl border border-dashed border-border px-5 py-16 text-center">
-                <h3 className="text-lg">No events found</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Try another search or explore all years.
-                </p>
-                <button
-                  className="mt-5 text-sm text-primary hover:underline"
-                  onClick={() => {
-                    setQuery('')
-                    setSelectedYears([])
-                  }}
-                >
-                  Reset filters
-                </button>
-              </div>
-            )}
-          </div>
-          <aside className="hidden self-start border-t border-primary pt-5 lg:sticky lg:top-24 lg:block">
-            <h3 className="text-lg font-medium leading-snug">
-              Understand the
-              <br />
-              ideas behind the events.
-            </h3>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Build your knowledge with a connected path through Web3.
-            </p>
-            <Link
-              href="/learn"
-              className="mt-5 flex items-center justify-between text-sm text-primary"
-            >
-              Explore the course <ArrowUpRight size={16} />
-            </Link>
-            <div className="mt-8 border-t border-border pt-5">
-              <p className="font-mono text-xs text-muted-foreground">
-                8 chapters / 32 lessons
-              </p>
-              <p className="mt-2 text-xs leading-6 text-muted-foreground">
-                No coding. No wallet.
-                <br />
-                Just curiosity.
-              </p>
-            </div>
-          </aside>
-        </div>
+            </li>
+          ))}
+        </RecapOrder>
       </section>
     </main>
   )
