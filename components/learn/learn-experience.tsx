@@ -30,22 +30,22 @@ export function LearnExperience() {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   useEffect(() => {
-    if (selected) setLast(selected)
-  }, [selected, setLast])
+    if (ready && selected) setLast(selected)
+  }, [ready, selected, setLast])
   useEffect(() => {
-    if (selected !== 'wallet-lesson') {
+    if (ready && selected !== 'wallet-lesson') {
       document.title = selected
         ? `${lessonById[selected].title} · Learn`
         : 'Learn Web3 · Awesome Web3'
       window.scrollTo(0, 0)
       heading.current?.focus({ preventScroll: true })
     }
-  }, [selected])
+  }, [ready, selected])
   const complete = courseOrder.filter(
     (lesson) => progress.quizzes[lesson.id]?.completed
   ).length
   const index = courseOrder.findIndex((lesson) => lesson.id === selected)
-  if (selected === 'wallet-lesson' && !ready)
+  if (selected && !ready)
     return (
       <main className="p-8 text-sm text-muted-foreground" aria-busy="true">
         Loading saved course progress…

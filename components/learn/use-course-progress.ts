@@ -1,75 +1,61 @@
 'use client'
-import { useCallback, useEffect, useState } from 'react'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { courseOrder } from '@/data/learn/curriculum'
-import type { QuizState } from './knowledge-check'
-export interface CourseProgress {
-  quizzes: Record<string, QuizState>
-  last: string | null
-}
-const empty: CourseProgress = { quizzes: {}, last: null }
-const key = 'awesome-web3-learn-v1'
-const ids = new Set(courseOrder.map((lesson) => lesson.id))
-export function useCourseProgress() {
-  const [progress, setProgress] = useState<CourseProgress>(empty),
-    [ready, setReady] = useState(false),
-    [persistent, setPersistent] = useState(true)
+import {
+  applyProgressUpdate,
+  createLocalCourseProgressStore,
+  emptyProgress,
+  type CourseProgressStore,
+  type CourseProgressUpdate,
+  type QuizState,
+} from '@/lib/learn/progress-store'
+
+const localStore = createLocalCourseProgressStore(
+  new Set(courseOrder.map((lesson) => lesson.id))
+)
+
+// Mount this hook anew when switching to another account's store.
+export function useCourseProgress(store: CourseProgressStore = localStore) {
+  const [progress, setProgress] = useState(emptyProgress)
+  const [ready, setReady] = useState(false)
+  const [persistent, setPersistent] = useState(true)
+  const pendingWrite = useRef(Promise.resolve())
+
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(key)
-      if (raw) {
-        const saved = JSON.parse(raw)
-        const quizzes: Record<string, QuizState> = {}
-        if (saved.quizzes && typeof saved.quizzes === 'object')
-          for (const [id, value] of Object.entries(saved.quizzes)) {
-            const q = value as QuizState
-            if (
-              ids.has(id) &&
-              q &&
-              typeof q === 'object' &&
-              q.answers &&
-              typeof q.answers === 'object'
-            )
-              quizzes[id] = {
-                answers: Object.fromEntries(
-                  Object.entries(q.answers).filter(
-                    ([n, a]) =>
-                      /^\d+$/.test(n) &&
-                      Number.isInteger(a) &&
-                      Number(a) >= 0 &&
-                      Number(a) < 3
-                  )
-                ),
-                checked: q.checked === true,
-                completed: q.completed === true,
-              }
-          }
-        setProgress({ quizzes, last: ids.has(saved.last) ? saved.last : null })
-      }
-    } catch {
-      setPersistent(false)
-    }
-    setReady(true)
-  }, [])
-  useEffect(() => {
-    if (ready)
+    let active = true
+    async function load() {
       try {
-        localStorage.setItem(key, JSON.stringify(progress))
+        const saved = await store.load()
+        if (active) setProgress(saved)
       } catch {
-        setPersistent(false)
+        if (active) setPersistent(false)
+      } finally {
+        if (active) setReady(true)
       }
-  }, [progress, ready])
-  const setQuiz = useCallback(
-    (id: string, value: QuizState) =>
-      setProgress((p) => ({ ...p, quizzes: { ...p.quizzes, [id]: value } })),
-    []
+    }
+    void load()
+    return () => {
+      active = false
+    }
+  }, [store])
+
+  const update = useCallback(
+    (change: CourseProgressUpdate) => {
+      setProgress((current) => applyProgressUpdate(current, change))
+      pendingWrite.current = pendingWrite.current
+        .then(() => store.update(change))
+        .catch(() => setPersistent(false))
+    },
+    [store]
   )
-  const setLast = useCallback(
-    (last: string) =>
-      setProgress((p) => (p.last === last ? p : { ...p, last })),
-    []
-  )
+
+  const setLast = useCallback((last: string) => update({ last }), [update])
+  const setQuiz = (lessonId: string, quiz: QuizState) => update({ lessonId, quiz })
+
   return { progress, ready, persistent, setQuiz, setLast }
 }
+
 export const blankQuiz: QuizState = {
   answers: {},
   checked: false,

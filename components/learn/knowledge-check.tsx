@@ -2,11 +2,8 @@
 import { learnClass } from './styles'
 
 import { questions as walletQuestions } from '@/data/learn/course'
-export interface QuizState {
-  answers: Record<number, number>
-  checked: boolean
-  completed: boolean
-}
+import type { QuizState } from '@/lib/learn/progress-store'
+export type { QuizState } from '@/lib/learn/progress-store'
 export function KnowledgeCheck({
   value,
   onChange,
