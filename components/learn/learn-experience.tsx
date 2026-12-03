@@ -1,6 +1,6 @@
 'use client'
 
-import { Orbit } from '@/components/orbit'
+import { SectionMark } from '@/components/section-mark'
 import { useEffect, useRef, useState } from 'react'
 import { Check, ArrowRight, BookOpen } from 'lucide-react'
 import {
@@ -219,7 +219,7 @@ export function LearnExperience() {
               </p>
             </div>
             <div className="hidden lg:block">
-              <Orbit />
+              <SectionMark kind="learn" />
             </div>
           </header>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-border py-5">

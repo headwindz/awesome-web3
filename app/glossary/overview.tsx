@@ -1,53 +1,41 @@
-'use client'
-
 import { ALPHABET } from './constant'
 
 interface OverviewProps {
-  activeLetter: string
-  availableLetters: Set<string>
-  onLetterClick: (letter: string) => void
+  activeLetter?: string
+  availableLetters: string[]
+  count: number
+  isSearching: boolean
 }
 
-export function Overview({
-  activeLetter,
-  availableLetters,
-  onLetterClick,
-}: OverviewProps) {
+export function Overview({ activeLetter, availableLetters, count, isSearching }: OverviewProps) {
   return (
-    <aside className="lg:w-30 lg:shrink-0 py-4 order-1 lg:order-2">
-      <div className="lg:sticky lg:top-24 lg:pl-8">
-        {/* Alphabet Navigation */}
-        <nav className="space-y-1">
-          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-4 block">
-            Overview
-          </span>
-          <div className="flex flex-wrap lg:flex-col gap-1">
-            {ALPHABET.filter((letter) => availableLetters.has(letter)).map(
-              (letter) => {
-                const isActive = activeLetter === letter
-                return (
-                  <button
-                    key={letter}
-                    onClick={() => onLetterClick(letter)}
-                    className={`
-                        cursor-pointer relative min-h-10 min-w-10 px-2 py-2 text-sm font-medium rounded-lg transition-all text-left
-                        ${
-                          isActive
-                            ? 'bg-foreground text-background'
-                            : 'text-foreground hover:bg-muted'
-                        }
-                      `}
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className="w-6 text-center">{letter}</span>
-                    </span>
-                  </button>
-                )
-              }
-            )}
-          </div>
-        </nav>
+    <aside className="rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-24">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3">
+        <h2 className="text-sm font-medium">Alphabetical index</h2>
+        <p role="status" className="text-xs tabular-nums text-muted-foreground">
+          {count} {isSearching ? (count === 1 ? 'match' : 'matches') : (count === 1 ? 'term' : 'terms')}
+        </p>
       </div>
+      <nav aria-label="Glossary alphabet" className="grid grid-cols-[repeat(auto-fit,minmax(2.5rem,1fr))] gap-1 lg:grid-cols-4">
+        {ALPHABET.map((letter) => {
+          const keyClass = 'grid min-h-10 place-items-center rounded-md text-sm font-medium'
+          if (!availableLetters.includes(letter)) {
+            return <span aria-hidden="true" key={letter} className={`${keyClass} text-muted-foreground/50`}>{letter}</span>
+          }
+
+          const isActive = letter === activeLetter
+          return (
+            <a
+              key={letter}
+              href={`#letter-${encodeURIComponent(letter)}`}
+              aria-current={isActive ? 'location' : undefined}
+              className={`${keyClass} focus-visible:outline-2 focus-visible:outline-primary ${isActive ? 'bg-primary text-primary-foreground' : 'bg-muted/50 hover:bg-accent hover:text-accent-foreground'}`}
+            >
+              {letter}
+            </a>
+          )
+        })}
+      </nav>
     </aside>
   )
 }

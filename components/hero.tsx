@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import { Orbit } from './orbit'
 interface HeroProps {
   title: string
   description: string
+  mark: ReactNode
   children?: ReactNode
 }
-export function Hero({ title, description, children }: HeroProps) {
+export function Hero({ title, description, mark, children }: HeroProps) {
   return (
     <section className="mx-auto grid max-w-[1440px] items-center gap-6 border-b border-border px-5 py-10 sm:py-14 lg:grid-cols-[1fr_340px] lg:px-10">
       <div>
@@ -19,7 +19,7 @@ export function Hero({ title, description, children }: HeroProps) {
         {children && <div className="mt-7">{children}</div>}
       </div>
       <div className="hidden lg:block">
-        <Orbit compact />
+        {mark}
       </div>
     </section>
   )

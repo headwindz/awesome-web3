@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { ArrowUpRight, Box, Menu, Moon, Sun, X } from 'lucide-react'
 import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import Link from 'next/link'
@@ -31,6 +32,23 @@ export function Header() {
     window.addEventListener('keydown', close)
     return () => window.removeEventListener('keydown', close)
   }, [open])
+
+  function toggleTheme() {
+    const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
+    const page = document as Document & {
+      startViewTransition?: (update: () => void) => unknown
+    }
+
+    if (!page.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTheme(nextTheme)
+      return
+    }
+
+    page.startViewTransition(() => {
+      // Apply the new theme before the browser captures the second frame.
+      flushSync(() => setTheme(nextTheme))
+    })
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
@@ -79,10 +97,8 @@ export function Header() {
                 ? 'Switch to light theme'
                 : 'Switch to dark theme'
             }
-            onClick={() =>
-              setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
-            }
-            className={iconButton}
+            onClick={toggleTheme}
+            className={`${iconButton} cursor-pointer`}
           >
             {mounted && resolvedTheme === 'dark' ? (
               <Sun size={17} />
@@ -90,12 +106,6 @@ export function Header() {
               <Moon size={17} />
             )}
           </button>
-          <Link
-            href="/learn"
-            className="ml-3 hidden items-center gap-3 rounded-lg border border-border px-4 py-2.5 text-xs font-medium transition-colors hover:border-primary hover:text-primary xl:inline-flex"
-          >
-            Start exploring <ArrowUpRight size={14} />
-          </Link>
           <button
             className={`${iconButton} lg:hidden`}
             aria-label={open ? 'Close navigation' : 'Open navigation'}

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { ResourceCard } from '@/app/resources/resource-card'
 import { CATEGORIES_LIST, RESOURCES, Category } from './constants'
+import { SectionMark } from '@/components/section-mark'
 import { Hero } from '../../components/hero'
 
 export default function ResourcesPage() {
@@ -36,6 +37,7 @@ export default function ResourcesPage() {
       {/* Hero Section */}
       <Hero
         title="Resources"
+        mark={<SectionMark kind="resources" />}
         description="Curated links to help you learn more about Web3, blockchain, and decentralized technology"
       />
 

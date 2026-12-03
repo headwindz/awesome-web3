@@ -34,41 +34,24 @@ function highlightText(text: string, query: string) {
 
 export function Terms({ letters, groupedByLetter, query = '' }: TermsProps) {
   return (
-    <div className="space-y-16">
+    <div className="min-w-0 space-y-8">
       {letters.map((letter) => (
-        <section key={letter} id={`letter-${letter}`} className="scroll-mt-24">
-          {/* Letter Header */}
-          <div className="flex items-center gap-4 mb-8">
-            <div className="flex items-center justify-center w-12 h-12 rounded-lg border border-primary/30 bg-primary/10 text-primary font-mono text-xl">
-              {letter}
-            </div>
-            <div className="h-px flex-1 bg-border" />
-            <span className="text-sm text-muted-foreground">
+        <section key={letter} id={`letter-${letter}`} className="scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card">
+          <header className="flex items-center justify-between gap-4 border-b border-border bg-accent/55 px-5 py-3 sm:px-7">
+            <h2 className="text-4xl font-medium leading-none tracking-tight text-primary">{letter}</h2>
+            <span className="text-xs tabular-nums text-muted-foreground">
               {groupedByLetter[letter].length}{' '}
               {groupedByLetter[letter].length === 1 ? 'term' : 'terms'}
             </span>
-          </div>
-
-          {/* Terms Grid */}
-          <div className="grid">
+          </header>
+          <dl className="divide-y divide-border px-5 sm:px-7">
             {groupedByLetter[letter].map((item) => (
-              <div
-                key={item.term}
-                className="group relative border-b border-border py-7 transition-colors"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-xl font-medium text-foreground group-hover:text-primary transition-colors mb-2">
-                      {highlightText(item.term, query)}
-                    </h3>
-                    <p className="max-w-[72ch] text-sm text-muted-foreground leading-7">
-                      {highlightText(item.definition, query)}
-                    </p>
-                  </div>
-                </div>
+              <div key={item.term} className="grid gap-2 py-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8">
+                <dt className="text-lg font-medium leading-7">{highlightText(item.term, query)}</dt>
+                <dd className="max-w-[68ch] text-sm leading-7 text-muted-foreground">{highlightText(item.definition, query)}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       ))}
     </div>

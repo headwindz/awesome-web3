@@ -1,136 +1,106 @@
 'use client'
 
-import { useMemo, useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { Search, X } from 'lucide-react'
 import glossary from '../../data/glossary.json'
-import { Search, ArrowUpRight } from 'lucide-react'
-import { Hero } from '../../components/hero'
-import { ALPHABET } from './constant'
+import { SectionMark } from '@/components/section-mark'
 import { Terms } from './terms'
 import { Overview } from './overview'
 
+const sortedTerms = [...glossary].sort((a, b) => a.term.localeCompare(b.term))
+
 export default function Glossary() {
   const [query, setQuery] = useState('')
-  const [activeLetter, setActiveLetter] = useState<string>('#')
+  const [activeLetter, setActiveLetter] = useState('#')
+  const normalizedQuery = query.trim().toLowerCase()
+  const matchingTerms = sortedTerms.filter(({ term, definition }) =>
+    [term, definition].some((text) => text.toLowerCase().includes(normalizedQuery))
+  )
+  const groupedByLetter: Record<string, typeof sortedTerms> = {}
 
-  const { groupedByLetter, letters, availableLetters } = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase()
-
-    const filtered = (glossary as any[]).filter((item) => {
-      if (!normalizedQuery) return true
-      const term = (item.term ?? '').toLowerCase()
-      const definition = (item.definition ?? '').toLowerCase()
-      return (
-        term.includes(normalizedQuery) || definition.includes(normalizedQuery)
-      )
-    })
-
-    const sorted = [...filtered].sort((a, b) => a.term.localeCompare(b.term))
-
-    const grouped = sorted.reduce((acc: Record<string, any[]>, item: any) => {
-      const letter = (item.term?.[0] || '').toUpperCase()
-      const key = /[A-Z]/.test(letter) ? letter : '#'
-      if (!acc[key]) acc[key] = []
-      acc[key].push(item)
-      return acc
-    }, {})
-
-    const letterKeys = Object.keys(grouped).sort((a, b) => {
-      if (a === '#') return -1
-      if (b === '#') return 1
-      return a.localeCompare(b)
-    })
-
-    return {
-      groupedByLetter: grouped,
-      letters: letterKeys,
-      availableLetters: new Set(letterKeys),
-    }
-  }, [query])
-
-  // Track active section on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = letters
-        .map((letter) => ({
-          letter,
-          element: document.getElementById(`letter-${letter}`),
-        }))
-        .filter((s) => s.element)
-
-      for (const section of sections) {
-        if (section.element) {
-          const rect = section.element.getBoundingClientRect()
-          if (rect.top <= 150 && rect.bottom >= 150) {
-            setActiveLetter(section.letter)
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [letters])
-
-  const scrollToLetter = (letter: string) => {
-    const element = document.getElementById(`letter-${letter}`)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+  for (const item of matchingTerms) {
+    const initial = item.term.charAt(0).toUpperCase()
+    const letter = /^[A-Z]$/.test(initial) ? initial : '#'
+    ;(groupedByLetter[letter] ??= []).push(item)
   }
 
+  const letters = Object.keys(groupedByLetter).sort()
+  const letterKey = letters.join('')
+
+  useEffect(() => {
+    const sections = Array.from(letterKey, (letter) =>
+      document.getElementById(`letter-${letter}`)
+    )
+
+    function updateActiveLetter() {
+      const current = sections.findLast(
+        (section) => section && section.getBoundingClientRect().top <= 112
+      )
+      setActiveLetter(current?.id.slice('letter-'.length) ?? letterKey.charAt(0))
+    }
+
+    updateActiveLetter()
+    window.addEventListener('scroll', updateActiveLetter, { passive: true })
+    return () => window.removeEventListener('scroll', updateActiveLetter)
+  }, [letterKey])
+
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero Section with Search */}
-      <Hero
-        title="Web3 Glossary"
-        description="Your comprehensive guide to understanding blockchain, cryptocurrency, and decentralized technology terminology."
-      >
-        <div className="relative max-w-xl">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-muted-foreground" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search glossary"
-            placeholder="Search terms…"
-            className="w-full bg-muted/50 border border-border rounded-xl text-base py-3.5 pl-12 pr-4 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
-          />
-        </div>
-      </Hero>
-
-      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-        <div className="flex flex-col lg:flex-row">
-          {/* Main Content */}
-          <div className="flex-1 lg:pr-16 py-8 lg:py-12 lg:border-r lg:border-border order-2 lg:order-1">
-            {letters.length === 0 ? (
-              <div className="text-center py-24">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted mb-6">
-                  <Search className="size-8 text-muted-foreground" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">
-                  No results found
-                </h3>
-                <p className="text-muted-foreground">
-                  Try adjusting your search to find what you&apos;re looking
-                  for.
-                </p>
-              </div>
-            ) : (
-              <Terms
-                letters={letters}
-                groupedByLetter={groupedByLetter}
-                query={query}
+    <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground">
+      <div className="border-b border-border bg-[radial-gradient(ellipse_at_top_right,var(--color-accent),transparent_65%)]">
+        <header className="mx-auto grid max-w-[1440px] items-center gap-4 px-5 py-10 sm:py-14 md:grid-cols-[1fr_minmax(250px,35%)] lg:px-10">
+          <div>
+            <h1 className="text-4xl font-medium leading-none tracking-[-0.04em] sm:text-6xl xl:text-7xl">
+              Web3 Glossary<span className="text-primary">.</span>
+            </h1>
+            <p className="mt-5 max-w-[48ch] text-base leading-7 text-muted-foreground">
+              Look up terms from blockchain, cryptocurrency, and decentralized technology.
+            </p>
+            <div role="search" className="relative mt-7 max-w-xl">
+              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-primary" />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                aria-label="Search glossary"
+                placeholder="Search terms or definitions"
+                className="min-h-14 w-full rounded-xl border border-input bg-card py-3 pl-12 pr-12 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-search-cancel-button]:hidden"
               />
-            )}
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={(event) => {
+                    event.currentTarget.parentElement?.querySelector('input')?.focus()
+                    setQuery('')
+                  }}
+                  className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </button>
+              )}
+            </div>
           </div>
+          <div className="hidden md:block">
+            <SectionMark kind="glossary" />
+          </div>
+        </header>
+      </div>
 
-          <Overview
-            activeLetter={activeLetter}
-            availableLetters={availableLetters}
-            onLetterClick={scrollToLetter}
-          />
-        </div>
+      <div className="mx-auto grid max-w-[1440px] items-start gap-8 px-5 py-8 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12 lg:px-10 lg:py-10">
+        <Overview
+          activeLetter={letters.includes(activeLetter) ? activeLetter : letters[0]}
+          availableLetters={letters}
+          count={matchingTerms.length}
+          isSearching={Boolean(normalizedQuery)}
+        />
+        {letters.length ? (
+          <Terms letters={letters} groupedByLetter={groupedByLetter} query={query.trim()} />
+        ) : (
+          <section className="rounded-2xl border border-dashed border-border px-6 py-14 text-center">
+            <h2 className="text-xl font-medium">No matching terms</h2>
+            <p className="mt-2 text-muted-foreground">Try a shorter phrase or a different keyword.</p>
+          </section>
+        )}
       </div>
     </main>
   )
