@@ -171,7 +171,7 @@ The shared shell has a (1440px) maximum width, (20px) horizontal padding, and (4
 
 The timeline becomes a three column layout at (1024px): a (160px) year rail, fluid stories, and a (220px) learning aside with (40px) gaps. The year rail is sticky on desktop and becomes horizontally scrollable on smaller screens. Search and multi-year selection combine without replacing one another. Story expansion stays in the timeline flow.
 
-Resources use one column, two from (640px), and three from (1024px), with (16px) gaps. Glossary entries use quiet divider rows and a responsive alphabet rail. Shared page heroes use two columns on desktop with compact orbital geometry alongside the title.
+Resources use one column, two from (640px), and three from (1024px), with (16px) gaps. The glossary index uses topic groups with divider rows, a sticky desktop topic rail, and a collapsible mobile picker. Individual term pages use a single reading column with links to adjacent terms in the same topic. Shared page heroes use two columns on desktop with compact orbital geometry alongside the title.
 
 Lesson layouts cap at (1280px), with a (210px) sidebar that narrows to (180px) below (1000px). Below (780px) the reading layout becomes one column, its section navigation moves above the content, and simulation controls use a bottom dock with safe area padding. Reading content reserves space beneath that dock. Do not impose desktop minimum widths on mobile diagrams; tables may scroll locally.
 

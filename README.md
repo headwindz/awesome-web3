@@ -18,9 +18,10 @@ A comprehensive web3 educational platform featuring a complete timeline of crypt
 ### 📖 Web3 glossary
 
 - Extensive dictionary of web3, blockchain, and cryptocurrency terms
-- Alphabetically organized with search functionality
+- Search across term names, aliases, and definitions
 - Clear, concise definitions for beginners and experts alike
-- Quick navigation with letter-based filtering
+- Topic navigation and shareable pages for individual terms
+- Examples, related terms, and further reading on each entry page, with diagrams for selected workflows
 
 ### 🔗 Curated resources
 
@@ -102,12 +103,21 @@ data/events/YYYY/MM/event-name.mdx
 
 ### Adding a new glossary term
 
-Add a new entry in the `data/glossary.json` file:
+Add an entry to `data/glossary.json` using one of the topic IDs in `app/glossary/constant.ts`. The term name generates the entry URL, so changing the name can change its URL.
+
+Keep the definition short for the index and use `detail` for an example, mechanism, or caveat. Give each entry at least two relevant further-reading links. List related entries by their exact term names. Use optional `aliases` for alternate search terms and optional `flow` steps for a process diagram.
 
 ```json
 {
   "term": "New Term",
-  "definition": "Definition of the new term."
+  "topic": "blockchain-basics",
+  "definition": "Definition of the new term.",
+  "detail": "An example that shows how the term is used.",
+  "sources": [
+    { "title": "Primary reference", "url": "https://example.com/specification" },
+    { "title": "Further explanation", "url": "https://example.com/guide" }
+  ],
+  "related": ["Blockchain"]
 }
 ```
 

@@ -1,59 +1,54 @@
-interface GlossaryItem {
-  term: string
-  definition: string
-}
-
-interface TermsProps {
-  letters: string[]
-  groupedByLetter: Record<string, GlossaryItem[]>
-  query?: string
-}
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import type { GlossaryTerm } from './constant'
 
 function highlightText(text: string, query: string) {
-  if (!query.trim()) return text
+  if (!query) return text
 
   const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const parts = text.split(new RegExp(`(${escapedQuery})`, 'gi'))
-  return (
-    <>
-      {parts.map((part, index) =>
-        part.toLowerCase() === query.toLowerCase() ? (
-          <mark
-            key={index}
-            className="bg-primary/40 text-foreground font-medium rounded px-0.5"
-          >
-            {part}
-          </mark>
-        ) : (
-          part
-        )
-      )}
-    </>
+  return text.split(new RegExp(`(${escapedQuery})`, 'gi')).map((part, index) =>
+    index % 2 === 1 ? (
+      <mark key={index} className="rounded-sm bg-primary/25 text-foreground">{part}</mark>
+    ) : part
   )
 }
 
-export function Terms({ letters, groupedByLetter, query = '' }: TermsProps) {
+export function TermRow({
+  item,
+  query = '',
+  topicTitle,
+}: {
+  item: GlossaryTerm
+  query?: string
+  topicTitle?: string
+}) {
+  const firstSentence = item.definition.split(/(?<=[.!?])\s/, 1)[0]
+  const definition = query && item.definition.toLowerCase().includes(query)
+    ? item.definition
+    : firstSentence
+  const matchedAlias = query && !item.term.toLowerCase().includes(query)
+    ? item.aliases.find((alias) => alias.toLowerCase().includes(query))
+    : undefined
+
   return (
-    <div className="min-w-0 space-y-8">
-      {letters.map((letter) => (
-        <section key={letter} id={`letter-${letter}`} className="scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card">
-          <header className="flex items-center justify-between gap-4 border-b border-border bg-accent/55 px-5 py-3 sm:px-7">
-            <h2 className="text-4xl font-medium leading-none tracking-tight text-primary">{letter}</h2>
-            <span className="text-xs tabular-nums text-muted-foreground">
-              {groupedByLetter[letter].length}{' '}
-              {groupedByLetter[letter].length === 1 ? 'term' : 'terms'}
-            </span>
-          </header>
-          <dl className="divide-y divide-border px-5 sm:px-7">
-            {groupedByLetter[letter].map((item) => (
-              <div key={item.term} className="grid gap-2 py-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-8">
-                <dt className="text-lg font-medium leading-7">{highlightText(item.term, query)}</dt>
-                <dd className="max-w-[68ch] text-sm leading-7 text-muted-foreground">{highlightText(item.definition, query)}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      ))}
-    </div>
+    <li className="group relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-3.5 sm:py-4">
+      <div className="min-w-0">
+        <Link
+          href={`/glossary/${item.slug}`}
+          prefetch={false}
+          className="wrap-break-word font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-sm group-hover:text-primary group-hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary"
+        >
+          {highlightText(item.term, query)}
+        </Link>
+        {matchedAlias && (
+          <p className="mt-1 text-xs text-muted-foreground">{highlightText(matchedAlias, query)}</p>
+        )}
+        {topicTitle && <p className="mt-1 text-xs text-primary">{topicTitle}</p>}
+        <p className="mt-1.5 max-w-[72ch] text-sm leading-relaxed text-muted-foreground">
+          {highlightText(definition, query)}
+        </p>
+      </div>
+      <ArrowRight aria-hidden="true" className="mt-1 size-4 text-muted-foreground group-hover:text-primary group-focus-within:text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
+    </li>
   )
 }
