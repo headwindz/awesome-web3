@@ -6,6 +6,21 @@ import { dictionaryTerms, dictionaryTopics } from '../constant'
 
 type PageProps = { params: Promise<{ slug: string }> }
 
+function ArticleParagraph({ children }: { children: string }) {
+  return (
+    <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground/85">
+      {children.split(/(\[[^\]]+\]\([a-z0-9-]+\))/g).map((part, index) => {
+        const link = /^\[([^\]]+)\]\(([a-z0-9-]+)\)$/.exec(part)
+        return link ? (
+          <Link key={index} href={`/dictionary/${link[2]}`} className="rounded-sm text-primary underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-primary">
+            {link[1]}
+          </Link>
+        ) : part
+      })}
+    </p>
+  )
+}
+
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -51,16 +66,13 @@ export default async function DictionaryEntry({ params }: PageProps) {
             </p>
           </section>
           {item.explanation.map((paragraph) => (
-            <p key={paragraph} className="mt-4 max-w-[65ch] leading-relaxed text-foreground/85">
-              {paragraph.split(/(\[[^\]]+\]\([a-z0-9-]+\))/g).map((part, index) => {
-                const link = /^\[([^\]]+)\]\(([a-z0-9-]+)\)$/.exec(part)
-                return link ? (
-                  <Link key={index} href={`/dictionary/${link[2]}`} className="rounded-sm text-primary underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-primary">
-                    {link[1]}
-                  </Link>
-                ) : part
-              })}
-            </p>
+            <ArticleParagraph key={paragraph}>{paragraph}</ArticleParagraph>
+          ))}
+          {item.sections?.map(({ heading, paragraphs }) => (
+            <section key={heading} className="mt-7">
+              <h2 className="text-xl font-medium">{heading}</h2>
+              {paragraphs.map((paragraph) => <ArticleParagraph key={paragraph}>{paragraph}</ArticleParagraph>)}
+            </section>
           ))}
           {item.flow && (
             <figure className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-5">

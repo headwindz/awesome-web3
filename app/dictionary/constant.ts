@@ -1,42 +1,42 @@
 import dictionary from '@/data/dictionary.json'
+import { DictionaryTopic } from './topic'
 
-const topics = [
-  { id: 'blockchain-basics', title: 'Blockchain Basics' },
-  { id: 'wallets-transactions', title: 'Wallets & Transactions' },
-  { id: 'smart-contracts', title: 'Smart Contracts' },
-  { id: 'networks-scaling', title: 'Networks & Scaling' },
-  { id: 'tokens-nfts', title: 'Tokens & NFTs' },
-  { id: 'defi', title: 'DeFi' },
-  { id: 'governance', title: 'Governance' },
-  { id: 'security', title: 'Security' },
-  { id: 'crypto-culture', title: 'Crypto Culture' },
-] as const
+const topicTitles = {
+  [DictionaryTopic.BlockchainBasics]: 'Blockchain Basics',
+  [DictionaryTopic.WalletsTransactions]: 'Wallets & Transactions',
+  [DictionaryTopic.SmartContracts]: 'Smart Contracts',
+  [DictionaryTopic.NetworksScaling]: 'Networks & Scaling',
+  [DictionaryTopic.TokensNfts]: 'Tokens & NFTs',
+  [DictionaryTopic.DeFi]: 'DeFi',
+  [DictionaryTopic.Governance]: 'Governance',
+  [DictionaryTopic.Security]: 'Security',
+  [DictionaryTopic.CryptoCulture]: 'Crypto Culture',
+} satisfies Record<DictionaryTopic, string>
 
-type DictionaryEntry = {
-  term: string
-  topic: (typeof topics)[number]['id']
-  definition: string
-  explanation: string[]
-  sources: { title: string; url: string }[]
-  aliases?: string[]
-  flow?: { label: string; description: string }[]
-}
+const topicIds = Object.values(DictionaryTopic)
 
-export const dictionaryTerms = (dictionary as DictionaryEntry[]).map((entry) => ({
-  ...entry,
-  aliases: entry.aliases ?? [],
-  slug: entry.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-})).sort((a, b) => a.term.localeCompare(b.term))
+export const dictionaryTerms = dictionary.map((entry) => {
+  const topic = topicIds.find((id) => id === entry.topic)
+  if (!topic) throw new Error(`Unknown dictionary topic "${entry.topic}" for "${entry.term}"`)
 
-export const dictionaryTopics = topics.map((topic) => ({
-  ...topic,
-  terms: dictionaryTerms.filter((term) => term.topic === topic.id),
+  return {
+    ...entry,
+    topic,
+    aliases: entry.aliases ?? [],
+    slug: entry.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  }
+}).sort((a, b) => a.term.localeCompare(b.term))
+
+export const dictionaryTopics = topicIds.map((id) => ({
+  id,
+  title: topicTitles[id],
+  terms: dictionaryTerms.filter((term) => term.topic === id),
 }))
 
 export type DictionaryTerm = Pick<(typeof dictionaryTerms)[number], 'term' | 'topic' | 'slug' | 'definition' | 'aliases'>
 
 export type DictionaryIndexTopic = {
-  id: DictionaryTerm['topic']
+  id: DictionaryTopic
   title: string
   terms: DictionaryTerm[]
 }
