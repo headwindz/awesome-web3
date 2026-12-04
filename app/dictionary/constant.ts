@@ -1,4 +1,4 @@
-import glossary from '@/data/glossary.json'
+import dictionary from '@/data/dictionary.json'
 
 const topics = [
   { id: 'blockchain-basics', title: 'Blockchain Basics' },
@@ -12,33 +12,31 @@ const topics = [
   { id: 'crypto-culture', title: 'Crypto Culture' },
 ] as const
 
-type GlossaryEntry = {
+type DictionaryEntry = {
   term: string
   topic: (typeof topics)[number]['id']
   definition: string
-  detail: string
+  explanation: string[]
   sources: { title: string; url: string }[]
-  related?: string[]
   aliases?: string[]
   flow?: { label: string; description: string }[]
 }
 
-export const glossaryTerms = (glossary as GlossaryEntry[]).map((entry) => ({
+export const dictionaryTerms = (dictionary as DictionaryEntry[]).map((entry) => ({
   ...entry,
   aliases: entry.aliases ?? [],
-  related: entry.related ?? [],
   slug: entry.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
 })).sort((a, b) => a.term.localeCompare(b.term))
 
-export const glossaryTopics = topics.map((topic) => ({
+export const dictionaryTopics = topics.map((topic) => ({
   ...topic,
-  terms: glossaryTerms.filter((term) => term.topic === topic.id),
+  terms: dictionaryTerms.filter((term) => term.topic === topic.id),
 }))
 
-export type GlossaryTerm = Pick<(typeof glossaryTerms)[number], 'term' | 'topic' | 'slug' | 'definition' | 'aliases'>
+export type DictionaryTerm = Pick<(typeof dictionaryTerms)[number], 'term' | 'topic' | 'slug' | 'definition' | 'aliases'>
 
-export type GlossaryIndexTopic = {
-  id: GlossaryTerm['topic']
+export type DictionaryIndexTopic = {
+  id: DictionaryTerm['topic']
   title: string
-  terms: GlossaryTerm[]
+  terms: DictionaryTerm[]
 }

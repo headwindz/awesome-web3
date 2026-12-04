@@ -159,7 +159,7 @@ Next font loads both families as `--font-geist` and `--font-geist-mono`; the Tai
 - **Display:** The timeline hero uses the responsive frontmatter display role.
 - **Headline:** Shared page heroes start at the frontmatter headline size and grow to (60px) at the small breakpoint. The accent period is a recurring landmark.
 - **Title:** Section headings use (24px); story headings range from (20px) to (24px).
-- **Body:** Resource descriptions, glossary definitions, and story copy use the body role with approximately (70–72ch) maximum reading width where applicable.
+- **Body:** Resource descriptions, dictionary definitions, and story copy use the body role with approximately (70–72ch) maximum reading width where applicable.
 - **Lesson body:** Lessons use the dedicated role with (32px) line height and (72ch) maximum width.
 - **Label:** Dates, counts, source domains, and data identifiers use mono. Ordinary control labels remain sans serif.
 
@@ -171,7 +171,7 @@ The shared shell has a (1440px) maximum width, (20px) horizontal padding, and (4
 
 The timeline becomes a three column layout at (1024px): a (160px) year rail, fluid stories, and a (220px) learning aside with (40px) gaps. The year rail is sticky on desktop and becomes horizontally scrollable on smaller screens. Search and multi-year selection combine without replacing one another. Story expansion stays in the timeline flow.
 
-Resources use one column, two from (640px), and three from (1024px), with (16px) gaps. The glossary index uses topic groups with divider rows, a sticky desktop topic rail, and a collapsible mobile picker. Individual term pages use a single reading column with links to adjacent terms in the same topic. Shared page heroes use two columns on desktop with compact orbital geometry alongside the title.
+Resources use one column, two from (640px), and three from (1024px), with (16px) gaps. The dictionary index uses topic groups with divider rows, a sticky desktop topic rail, and a collapsible mobile picker. Individual term pages use a single reading column with links to adjacent terms in the same topic. Shared page heroes use two columns on desktop with compact orbital geometry alongside the title.
 
 Lesson layouts cap at (1280px), with a (210px) sidebar that narrows to (180px) below (1000px). Below (780px) the reading layout becomes one column, its section navigation moves above the content, and simulation controls use a bottom dock with safe area padding. Reading content reserves space beneath that dock. Do not impose desktop minimum widths on mobile diagrams; tables may scroll locally.
 
@@ -201,7 +201,7 @@ Timeline tags are compact outlined labels. Year filters are mono buttons with co
 
 ### Cards / Containers
 
-Story and resource cards use a card surface, thin semantic border, and large radius. Story padding grows from (20px) to (24px) at (640px); resource cards use (24px). Hover highlights the border and relevant title or arrow. Glossary definitions use divider rows rather than an enclosing card for every term.
+Story and resource cards use a card surface, thin semantic border, and large radius. Story padding grows from (20px) to (24px) at (640px); resource cards use (24px). Hover highlights the border and relevant title or arrow. Dictionary definitions use divider rows rather than an enclosing card for every term.
 
 ### Navigation
 
@@ -227,7 +227,7 @@ Keep the shared palette while reducing decorative density. Diagrams use semantic
 - **Do** use semantic theme colors so dark and light themes change together.
 - **Do** preserve visible keyboard focus, meaningful active states, and reduced motion behavior.
 - **Do** reuse the orbital SVG signature and the shared header, hero, and footer.
-- **Do** keep timeline, resource, glossary, and lesson copy readable with controlled line lengths.
+- **Do** keep timeline, resource, dictionary, and lesson copy readable with controlled line lengths.
 
 ### Don't:
 

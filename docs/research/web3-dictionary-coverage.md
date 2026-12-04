@@ -1,12 +1,12 @@
-# Web3 glossary coverage research
+# Web3 dictionary coverage research
 
-Reviewed December 4, 2026. The baseline is the 160-entry [glossary](../../data/glossary.json) available at the start of review. A gap is a missing standalone lookup term, including concepts that appear inside another definition. The priority order reflects the steps a learner takes when sending an asset, reading a block explorer, granting a permission, using a DeFi app, or comparing Layer 2s. The [Learn curriculum](../../data/learn/curriculum.ts) supplied local context for those workflows.
+Reviewed December 4, 2026. The baseline is the 160-entry [dictionary](../../data/dictionary.json) available at the start of review. A gap is a missing standalone lookup term, including concepts that appear inside another definition. The priority order reflects the steps a learner takes when sending an asset, reading a block explorer, granting a permission, using a DeFi app, or comparing Layer 2s. The [Learn curriculum](../../data/learn/curriculum.ts) supplied local context for those workflows.
 
 ## Add first
 
 | Entry | What it should explain | Primary source |
 | --- | --- | --- |
-| Bitcoin (BTC) | Bitcoin is both the name of a peer-to-peer network and a common name for its native asset. BTC identifies the asset. The current Satoshi and Satoshi Nakamoto entries cover a denomination and a person. | [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf), [Bitcoin developer glossary](https://developer.bitcoin.org/glossary.html) |
+| Bitcoin (BTC) | Bitcoin is both the name of a peer-to-peer network and a common name for its native asset. BTC identifies the asset. The current Satoshi and Satoshi Nakamoto entries cover a denomination and a person. | [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf), [Bitcoin developer dictionary](https://developer.bitcoin.org/dictionary.html) |
 | Ether (ETH) | Ethereum's native asset, used to pay network fees and stake on Ethereum. Cross-link Ethereum and Gas. | [Ethereum documentation](https://ethereum.org/what-is-ether/) |
 | Native Coin (Native Asset) | A blockchain tracks its native coin in the protocol itself. A contract-issued token such as an ERC-20 has balances tracked by its contract. | [Ethereum accounts](https://ethereum.org/developers/docs/accounts/), [ERC-20](https://eips.ethereum.org/EIPS/eip-20) |
 | Block | A unit of blockchain history that groups transactions with metadata linking it to the prior block. | [Bitcoin blockchain guide](https://developer.bitcoin.org/devguide/block_chain.html), [Ethereum blocks](https://ethereum.org/developers/docs/blocks/) |

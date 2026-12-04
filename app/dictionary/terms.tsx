@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import type { GlossaryTerm } from './constant'
+import type { DictionaryTerm } from './constant'
 
 function highlightText(text: string, query: string) {
   if (!query) return text
@@ -18,7 +18,7 @@ export function TermRow({
   query = '',
   topicTitle,
 }: {
-  item: GlossaryTerm
+  item: DictionaryTerm
   query?: string
   topicTitle?: string
 }) {
@@ -34,7 +34,7 @@ export function TermRow({
     <li className="group relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-3.5 sm:py-4">
       <div className="min-w-0">
         <Link
-          href={`/glossary/${item.slug}`}
+          href={`/dictionary/${item.slug}`}
           prefetch={false}
           className="wrap-break-word font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-sm group-hover:text-primary group-hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary"
         >

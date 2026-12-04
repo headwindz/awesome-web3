@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import type { GlossaryIndexTopic } from './constant'
+import type { DictionaryIndexTopic } from './constant'
 import { TopicIcon } from './topic-icon'
 
-export function Overview({ topics }: { topics: GlossaryIndexTopic[] }) {
+export function Overview({ topics }: { topics: DictionaryIndexTopic[] }) {
   const [activeTopic, setActiveTopic] = useState(topics[0].id)
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export function Overview({ topics }: { topics: GlossaryIndexTopic[] }) {
   }, [topics])
 
   return (
-    <nav aria-label="Glossary topics" className="lg:sticky lg:top-24 lg:self-start">
+    <nav aria-label="Dictionary topics" className="lg:sticky lg:top-24 lg:self-start">
       <details className="group rounded-xl border border-border bg-card lg:hidden">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
           Browse by topic

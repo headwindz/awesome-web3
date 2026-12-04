@@ -2,12 +2,12 @@
 
 import { useRef, useState } from 'react'
 import { Link2, Search, X } from 'lucide-react'
-import type { GlossaryIndexTopic } from './constant'
+import type { DictionaryIndexTopic } from './constant'
 import { Overview } from './overview'
 import { TermRow } from './terms'
 import { TopicIcon } from './topic-icon'
 
-export function GlossaryIndex({ topics }: { topics: GlossaryIndexTopic[] }) {
+export function DictionaryIndex({ topics }: { topics: DictionaryIndexTopic[] }) {
   const [query, setQuery] = useState('')
   const searchInput = useRef<HTMLInputElement>(null)
   const normalizedQuery = query.trim().toLowerCase()
@@ -25,7 +25,7 @@ export function GlossaryIndex({ topics }: { topics: GlossaryIndexTopic[] }) {
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:pt-11 lg:px-10">
         <header className="border-b border-border pb-6 sm:pb-8">
           <h1 className="text-4xl font-medium tracking-tight sm:text-6xl">
-            Web3 Glossary<span className="text-primary">.</span>
+            Web3 Dictionary<span className="text-primary">.</span>
           </h1>
           <p className="mt-3 max-w-[52ch] leading-relaxed text-muted-foreground">
             Explore Web3 terms by topic or search for a definition.
@@ -36,7 +36,7 @@ export function GlossaryIndex({ topics }: { topics: GlossaryIndexTopic[] }) {
               ref={searchInput}
               type="search"
               value={query}
-              aria-label="Search glossary"
+              aria-label="Search dictionary"
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search terms or definitions"
               className="min-h-12 w-full rounded-xl border border-input bg-card py-2 pl-12 pr-12 caret-primary placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-search-cancel-button]:hidden"
@@ -58,7 +58,7 @@ export function GlossaryIndex({ topics }: { topics: GlossaryIndexTopic[] }) {
         </header>
 
         {normalizedQuery ? (
-          <section className="max-w-3xl pt-7" aria-label="Glossary search results">
+          <section className="max-w-3xl pt-7" aria-label="Dictionary search results">
             <p role="status" className="border-b border-border pb-3 text-sm tabular-nums text-muted-foreground">
               {results.length} {results.length === 1 ? 'match' : 'matches'}
             </p>

@@ -1,6 +1,6 @@
 # Awesome web3 📚
 
-A comprehensive web3 educational platform featuring a complete timeline of cryptocurrency and blockchain history, an extensive glossary of web3 terms, and curated learning resources.
+A comprehensive web3 educational platform featuring a complete timeline of cryptocurrency and blockchain history, an extensive dictionary of web3 terms, and curated learning resources.
 
 ## 🌟 Features
 
@@ -15,7 +15,7 @@ A comprehensive web3 educational platform featuring a complete timeline of crypt
 - Filter events by year with an intuitive interface
 - Detailed descriptions with links to primary sources
 
-### 📖 Web3 glossary
+### 📖 Web3 dictionary
 
 - Extensive dictionary of web3, blockchain, and cryptocurrency terms
 - Search across term names, aliases, and definitions
@@ -68,12 +68,12 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 awesome-web3/
 ├── app/                   # Next.js app directory
 │   ├── page.tsx           # Timeline homepage
-│   ├── glossary/          # Glossary feature
+│   ├── dictionary/          # Dictionary feature
 │   └── resources/         # Resources section
 ├── components/            # Reusable React components
 ├── data/                  # Data files
 │   ├── events/            # MDX files for timeline events
-│   └── glossary.json      # Glossary definitions
+│   └── dictionary.json      # Dictionary definitions
 ├── lib/                   # Utility functions and helpers
 └── public/                # Static assets
 ```
@@ -83,7 +83,7 @@ awesome-web3/
 Contributions are welcome! Here's how you can help:
 
 1. **Add historical events:** Submit new significant web3 events with proper documentation
-2. **Expand the glossary:** Add new terms or improve existing definitions
+2. **Expand the dictionary:** Add new terms or improve existing definitions
 3. **Share resources:** Suggest valuable learning resources and tools
 4. **Improve documentation:** Help make the content more accessible
 
@@ -101,23 +101,22 @@ Create a new MDX file in the appropriate year/month directory:
 data/events/YYYY/MM/event-name.mdx
 ```
 
-### Adding a new glossary term
+### Adding a new dictionary term
 
-Add an entry to `data/glossary.json` using one of the topic IDs in `app/glossary/constant.ts`. The term name generates the entry URL, so changing the name can change its URL.
+Add an entry to `data/dictionary.json` using one of the topic IDs in `app/dictionary/constant.ts`. The term name generates the entry URL, so changing the name can change its URL.
 
-Keep the definition short for the index and use `detail` for an example, mechanism, or caveat. Give each entry at least two relevant further-reading links. List related entries by their exact term names. Use optional `aliases` for alternate search terms and optional `flow` steps for a process diagram.
+Keep the definition short for the index and use `explanation` for the paragraphs that cover the mechanism, an example, or a caveat. Link related entries in the prose using `[link label](entry-slug)`. Give each entry at least two relevant further-reading links. Use optional `aliases` for alternate search terms and optional `flow` steps for a process diagram.
 
 ```json
 {
   "term": "New Term",
   "topic": "blockchain-basics",
   "definition": "Definition of the new term.",
-  "detail": "An example that shows how the term is used.",
+  "explanation": ["An example of how the term applies to a [blockchain](blockchain)."],
   "sources": [
     { "title": "Primary reference", "url": "https://example.com/specification" },
     { "title": "Further explanation", "url": "https://example.com/guide" }
-  ],
-  "related": ["Blockchain"]
+  ]
 }
 ```
 

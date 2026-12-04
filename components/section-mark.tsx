@@ -1,4 +1,4 @@
-type SectionMarkKind = 'learn' | 'resources' | 'glossary'
+type SectionMarkKind = 'learn' | 'resources' | 'dictionary'
 
 export function SectionMark({ kind }: { kind: SectionMarkKind }) {
   return (
@@ -51,7 +51,7 @@ export function SectionMark({ kind }: { kind: SectionMarkKind }) {
           <path d="M186 122l25-25m-13 0h13v13" strokeWidth="3.5" />
         </g>
       )}
-      {kind === 'glossary' && (
+      {kind === 'dictionary' && (
         <>
           <path d="M46 51h248M46 171h248M71 36v148M269 36v148" stroke="currentColor" strokeDasharray="2 5" opacity=".36" />
           <rect x="83" y="63" width="174" height="111" rx="5" className="fill-secondary" stroke="currentColor" opacity=".65" />
