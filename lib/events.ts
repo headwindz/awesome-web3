@@ -16,6 +16,7 @@ export type Event = {
   category: string
   slug: string
   tags: string[]
+  contentLocale: Locale
   mdxContent: React.JSX.Element
 }
 
@@ -69,19 +70,20 @@ export async function getAllEvents(locale: Locale = 'en'): Promise<Event[]> {
 
     for (const month of months) {
       const monthPath = path.join(yearPath, month)
-      const files = (await fs.readdir(monthPath)).filter((file) =>
-        file.endsWith('.mdx')
-      )
+      const slugs = (await fs.readdir(monthPath, { withFileTypes: true }))
+        .filter((dirent) => dirent.isDirectory())
+        .map((dirent) => dirent.name)
 
-      for (const file of files) {
-        const filePath = path.join(monthPath, file)
-        const fileContents = locale === 'en'
-          ? await fs.readFile(filePath, 'utf8')
-          : await fs.readFile(path.join(eventsDirectory, '..', 'events-zh', year, month, file), 'utf8')
+      for (const slug of slugs) {
+        const eventPath = path.join(monthPath, slug)
+        const translated = locale === 'zh-CN'
+          ? await fs.readFile(path.join(eventPath, 'zh.mdx'), 'utf8')
             .catch((error: NodeJS.ErrnoException) => {
               if (error.code !== 'ENOENT') throw error
-              return fs.readFile(filePath, 'utf8')
+              return undefined
             })
+          : undefined
+        const fileContents = translated ?? await fs.readFile(path.join(eventPath, 'en.mdx'), 'utf8')
         const { data, content } = matter(fileContents)
 
         const { content: mdxContent } = await evaluate({
@@ -93,13 +95,12 @@ export async function getAllEvents(locale: Locale = 'en'): Promise<Event[]> {
           components: mdxComponents,
         })
 
-        const slug = file.replace(/\.mdx$/, '')
         const yearNum = parseInt(year)
         const monthNum = parseInt(month)
 
         events.push({
           id: `${year}-${month}-${slug}`,
-          date: `${getMonthName(monthNum)} ${yearNum}`,
+          date: locale === 'zh-CN' ? `${yearNum}年${monthNum}月` : `${getMonthName(monthNum)} ${yearNum}`,
           month: getMonthName(monthNum),
           year: year,
           title: data.title || slug,
@@ -107,6 +108,7 @@ export async function getAllEvents(locale: Locale = 'en'): Promise<Event[]> {
           category: getCategoryFromYear(yearNum),
           slug: `${year}/${month}/${slug}`,
           tags: Array.isArray(data.tags) ? data.tags : [],
+          contentLocale: translated === undefined ? 'en' : 'zh-CN',
           mdxContent,
         })
       }
