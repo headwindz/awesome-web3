@@ -83,10 +83,10 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-1">
           <a
-            href="https://github.com"
+            href="https://github.com/headwindz/awesome-web3"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open GitHub"
+            aria-label="Open Awesome Web3 on GitHub"
             className={`${iconButton} hidden sm:inline-flex`}
           >
             <GitHubLogoIcon className="size-4" />

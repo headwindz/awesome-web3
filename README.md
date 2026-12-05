@@ -40,7 +40,7 @@ A comprehensive web3 educational platform featuring a complete timeline of crypt
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/awesome-web3.git
+git clone https://github.com/headwindz/awesome-web3.git
 
 # Navigate to the project directory
 cd awesome-web3
