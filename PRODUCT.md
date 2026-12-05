@@ -31,6 +31,6 @@ Awesome Web3 provides blockchain history, terminology, and educational resources
 ## Evidence on Hand
 
 - Historical event articles under `data/events/`.
-- Dictionary definitions in `data/dictionary.json`.
+- Dictionary definitions in `data/dictionary/`.
 - Existing resource collection in `app/resources/constants.tsx`.
 - Lesson content, simulation definitions, understanding checks, and primary references live under `data/learn/`.

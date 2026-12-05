@@ -1,0 +1,26 @@
+---
+term: "Sidechain"
+topic: "networks-scaling"
+definition: "A separate blockchain with its own consensus, connected to another chain through a bridge."
+---
+
+A sidechain’s own validators typically determine its chain history. A bridge can connect the sidechain to Ethereum, while the safety of state transitions still depends on the sidechain’s consensus design.
+
+A sidechain validates its own blocks and can connect to another chain through a [bridge](./bridge.md). Moving assets to it can introduce reliance on its own validators and bridge rules even when it supports the same wallet or contract tooling as the base chain.
+
+## Separating consensus from connectivity
+
+A sidechain runs its own consensus and can connect to another chain through a bridge. Bridge contracts move or represent claims across the boundary. If the sidechain's validators accept a disputed history, the main chain does not automatically recalculate the sidechain's transactions.
+
+## What compatibility does and does not cover
+
+An EVM-compatible sidechain can run familiar contract code and wallet interfaces. Its validator set, assets, and exit assumptions still need separate review. Check the bridge's verification path if your ability to withdraw depends on the state of the sidechain.
+
+## Where a bridged token's claim lives
+
+Suppose a bridge holds assets on a base chain and issues a representation on a sidechain. The holder can move that representation within the sidechain under its own rules. Retrieving the original asset depends on the base-chain bridge accepting the evidence required for release.
+
+## Further reading
+
+- [Ethereum sidechains](https://ethereum.org/developers/docs/scaling/sidechains/)
+- [Ethereum blockchain bridges](https://ethereum.org/developers/docs/bridges/)

@@ -1,0 +1,26 @@
+---
+term: "Yield Farming"
+topic: "defi"
+definition: "The practice of maximizing returns by moving crypto assets across DeFi protocols to earn the highest yields. Yield farmers provide liquidity, stake tokens, and leverage various strategies to optimize returns, though with increased risk."
+---
+
+A strategy can combine borrowing, trading fees, and rewards from different protocols. Track which activity funds the return and whether token emissions or leverage make it temporary or volatile.
+
+A user might supply assets to a [liquidity pool](./liquidity-pool.md) and receive trading fees and incentive tokens. The realized yield depends on trading activity, reward prices, and how the deposited asset mix changes.
+
+## Where the yield comes from
+
+An app might combine swap fees with token incentives to attract deposits. A farmer can deposit into a pool, receive a position, and use that position to qualify for additional rewards. Each step introduces its own conditions for claiming or withdrawing.
+
+## What can change while funds are deposited
+
+The reward rate can fall when more deposits share the same emissions. The reward token's price and the value of the deposited assets can also move independently. Trace the full route from the initial deposit to a withdrawal before interpreting a headline rate.
+
+## Compare net position changes
+
+A position might earn reward tokens while its deposited assets lose value relative to holding them separately. Claiming, converting, and withdrawing can also incur costs. Compare the value you can actually withdraw with the value of the initial assets under a defined benchmark and time period.
+
+## Further reading
+
+- [Aave supply mechanics](https://aave.com/help/supplying/supply-tokens)
+- [Uniswap liquidity provision risks](https://support.uniswap.org/hc/en-us/articles/37113550065549-What-are-the-risks-when-providing-liquidity)

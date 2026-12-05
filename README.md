@@ -73,7 +73,7 @@ awesome-web3/
 ├── components/            # Reusable React components
 ├── data/                  # Data files
 │   ├── events/            # MDX files for timeline events
-│   └── dictionary.json      # Dictionary definitions
+│   └── dictionary/          # Markdown terms grouped by topic
 ├── lib/                   # Utility functions and helpers
 └── public/                # Static assets
 ```
@@ -103,21 +103,29 @@ data/events/YYYY/MM/event-name.mdx
 
 ### Adding a new dictionary term
 
-Add an entry to `data/dictionary.json` using one of the topic IDs in `app/dictionary/constant.ts`. The term name generates the entry URL, so changing the name can change its URL.
+Create `data/dictionary/<topic>/new-term.md` using an ID from `app/dictionary/topic.ts`. The frontmatter topic must match the folder. The filename sets the URL. Keep it stable when editing a term’s display name.
 
-Keep the definition short for the index and use `explanation` for the paragraphs that cover the mechanism, an example, or a caveat. Link related entries in the prose using `[link label](entry-slug)`. Give each entry at least two relevant further-reading links. Use optional `aliases` for alternate search terms and optional `flow` steps for a process diagram.
+Keep the frontmatter definition short for the index. Add one or more explanation paragraphs before the first heading and use optional level-two headings for detail. Separate paragraphs, headings, and lists with blank lines. Use `./entry-slug.md` for links within the same topic and `../other-topic/entry-slug.md` for links across topics. Use optional `aliases` for alternate search terms. The optional **How it works** section uses a numbered list with bold step labels. **Further reading** requires at least two HTTP(S) links.
 
-```json
-{
-  "term": "New Term",
-  "topic": "blockchain-basics",
-  "definition": "Definition of the new term.",
-  "explanation": ["An example of how the term applies to a [blockchain](blockchain)."],
-  "sources": [
-    { "title": "Primary reference", "url": "https://example.com/specification" },
-    { "title": "Further explanation", "url": "https://example.com/guide" }
-  ]
-}
+```markdown
+---
+term: "New Term"
+topic: "blockchain-basics"
+definition: "Definition of the new term."
+aliases: ["Alternate name"]
+---
+
+Explain how the term applies to a [blockchain](./blockchain.md).
+
+## How it works
+
+1. **First step**: Describe what happens.
+2. **Second step**: Explain the result.
+
+## Further reading
+
+- [Primary reference](https://example.com/specification)
+- [Further explanation](https://example.com/guide)
 ```
 
 ### Adding a new resource

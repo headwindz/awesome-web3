@@ -6,17 +6,23 @@ import { dictionaryTerms, dictionaryTopics } from '../constant'
 
 type PageProps = { params: Promise<{ slug: string }> }
 
+function renderArticleText(text: string) {
+  return text.split(/(\[[^\]]+\]\((?:\.\/[a-z0-9-]+\.md|https?:\/\/[^\s)]+)\))/g).map((part, index) => {
+    const link = /^\[([^\]]+)\]\((?:\.\/([a-z0-9-]+)\.md|(https?:\/\/[^\s)]+))\)$/.exec(part)
+    if (!link) return part
+    const className = 'rounded-sm text-primary underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-primary'
+    return link[2] ? (
+      <Link key={index} href={`/dictionary/${link[2]}`} className={className}>{link[1]}</Link>
+    ) : (
+      <a key={index} href={link[3]} className={className}>{link[1]}</a>
+    )
+  })
+}
+
 function ArticleParagraph({ children }: { children: string }) {
   return (
     <p className="mt-4 max-w-[65ch] leading-relaxed text-foreground/85">
-      {children.split(/(\[[^\]]+\]\([a-z0-9-]+\))/g).map((part, index) => {
-        const link = /^\[([^\]]+)\]\(([a-z0-9-]+)\)$/.exec(part)
-        return link ? (
-          <Link key={index} href={`/dictionary/${link[2]}`} className="rounded-sm text-primary underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-primary">
-            {link[1]}
-          </Link>
-        ) : part
-      })}
+      {renderArticleText(children)}
     </p>
   )
 }
@@ -83,7 +89,7 @@ export default async function DictionaryEntry({ params }: PageProps) {
                     {step > 0 && <ArrowDown aria-hidden="true" className="mx-auto mb-2 size-4 text-primary sm:absolute sm:-left-4 sm:top-1/2 sm:mb-0 sm:-translate-y-1/2 sm:-rotate-90" />}
                     <div className="flex-1 rounded-lg border border-border bg-background px-3 py-3">
                       <p className="font-medium">{label}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{renderArticleText(description)}</p>
                     </div>
                   </li>
                 ))}

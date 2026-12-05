@@ -1,0 +1,26 @@
+---
+term: "DeFi (Decentralized Finance)"
+topic: "defi"
+definition: "Financial services such as trading and lending implemented with blockchain protocols and smart contracts."
+---
+
+Smart contracts can hold balances, quote exchanges, or enforce lending rules. Users still depend on the contracts and may also rely on governance, price feeds, or a front end.
+
+In a DeFi loan, contracts can accept [collateral](./collateral.md), track debt, and apply liquidation rules. The user can inspect onchain activity, but still relies on the contract code and any price feeds it uses.
+
+## Tracing an exchange from wallet to contract
+
+A user can sign a swap request that an onchain contract executes against a pool. Other participants can inspect the contract address and the execution result. A hosted interface may quote prices or route trades, while the contracts hold assets and enforce the settlement rules.
+
+## Where control still lives
+
+A financial app can depend on oracle operators, upgrade administrators, front-end services, and governance. Those dependencies differ by implementation. Ask who can change the rules and what users can do if the usual interface stops working.
+
+## A lending example
+
+A deposit transaction can transfer collateral to a lending contract and create a position. A price feed helps determine how much the position can borrow, and anyone eligible under the rules can liquidate it after a threshold breach. The contracts, oracle, and governance each govern a different part of that result.
+
+## Further reading
+
+- [Ethereum DeFi overview](https://ethereum.org/defi/)
+- [Aave lending mechanics](https://aave.com/help/borrowing/borrow-tokens)

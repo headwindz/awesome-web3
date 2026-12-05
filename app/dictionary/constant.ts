@@ -1,4 +1,4 @@
-import dictionary from '@/data/dictionary.json'
+import { loadDictionary } from '@/lib/dictionary'
 import { DictionaryTopic } from './topic'
 
 const topicTitles = {
@@ -15,17 +15,7 @@ const topicTitles = {
 
 const topicIds = Object.values(DictionaryTopic)
 
-export const dictionaryTerms = dictionary.map((entry) => {
-  const topic = topicIds.find((id) => id === entry.topic)
-  if (!topic) throw new Error(`Unknown dictionary topic "${entry.topic}" for "${entry.term}"`)
-
-  return {
-    ...entry,
-    topic,
-    aliases: entry.aliases ?? [],
-    slug: entry.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
-  }
-}).sort((a, b) => a.term.localeCompare(b.term))
+export const dictionaryTerms = loadDictionary()
 
 export const dictionaryTopics = topicIds.map((id) => ({
   id,

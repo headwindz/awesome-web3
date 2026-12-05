@@ -1,0 +1,22 @@
+---
+term: "Pump and Dump"
+topic: "security"
+definition: "A market manipulation scheme where the price is artificially inflated then sold off for profit. Coordinated buying creates hype and FOMO, driving prices up before orchestrators sell, leaving late buyers with losses."
+---
+
+A sudden rally in a thinly traded token may look like broad demand even while promoters are selling their holdings. Limited liquidity amplifies both the rise and the fall.
+
+Organizers can buy first, publicize a token to attract later buyers, and then sell into the new demand. Thin [liquidity](../defi/liquidity.md) can amplify both moves, particularly when buyers try to exit after the organizers have sold.
+
+## How promotion can distort a thin market
+
+A sudden burst of publicity can bring buyers into a market with limited sell-side depth. Prices can rise quickly as orders consume the available supply. When earlier holders sell, buyers may find that depth has disappeared and that the last reported price is unavailable for a meaningful sale.
+
+## Reading evidence beyond the chart
+
+A sharp move can have many causes. Look for the distribution of holdings, the timing and incentives behind promotions, and whether trading depth supports the claims. Those facts can help explain the market while leaving questions of intent or coordination to stronger evidence.
+
+## Further reading
+
+- [CFTC advisory on crypto pump-and-dump schemes](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/beware_virtual_currency_pump_dump.html)
+- [CFTC guide to digital asset fraud](https://www.cftc.gov/LearnAndProtect/digitalassetfrauds)

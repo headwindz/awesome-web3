@@ -1,6 +1,6 @@
 # Web3 dictionary coverage research
 
-Reviewed December 4, 2026. The baseline is the 160-entry [dictionary](../../data/dictionary.json) available at the start of review. A gap is a missing standalone lookup term, including concepts that appear inside another definition. The priority order reflects the steps a learner takes when sending an asset, reading a block explorer, granting a permission, using a DeFi app, or comparing Layer 2s. The [Learn curriculum](../../data/learn/curriculum.ts) supplied local context for those workflows.
+Reviewed December 4, 2026. The baseline is the 160-entry dictionary available at the start of review. A gap is a missing standalone lookup term, including concepts that appear inside another definition. The priority order reflects the steps a learner takes when sending an asset, reading a block explorer, granting a permission, using a DeFi app, or comparing Layer 2s. The [Learn curriculum](../../data/learn/curriculum.ts) supplied local context for those workflows.
 
 ## Add first
 
