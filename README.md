@@ -1,109 +1,46 @@
-# Awesome web3 📚
+# Awesome Web3
 
-A comprehensive web3 educational platform featuring a complete timeline of cryptocurrency and blockchain history, an extensive dictionary of web3 terms, and curated learning resources.
+Explore blockchain history, learn how Web3 works, look up unfamiliar terms, and find resources for further study.
 
-## 🌟 Features
+| Section | What you can do |
+| --- | --- |
+| Timeline (`/`) | Browse Web3 history by year and follow sources for individual events. |
+| Learn (`/learn`) | Work through a beginner course with interactive demonstrations, knowledge checks, and optional references. Progress is saved in your browser. |
+| Dictionary (`/dictionary`) | Browse by topic or search by term, alias, or definition. Each term has a shareable page at `/dictionary/<slug>`. |
+| Resources (`/resources`) | Filter curated courses, documentation, tools, and other learning materials by category. |
 
-### Learn
+## Local development
 
-- 32 lessons for readers learning Web3 concepts, with interactive demonstrations, knowledge checks, and optional references
-- Open `/learn` to browse the course
-
-### 📅 Interactive timeline
-
-- Comprehensive chronological timeline of web3 history
-- Filter events by year with an intuitive interface
-- Detailed descriptions with links to primary sources
-
-### 📖 Web3 dictionary
-
-- Extensive dictionary of web3, blockchain, and cryptocurrency terms
-- Search across term names, aliases, and definitions
-- Clear, concise definitions for beginners and experts alike
-- Topic navigation and shareable pages for individual terms
-- Examples, related terms, and further reading on each entry page, with diagrams for selected workflows
-
-### 🔗 Curated resources
-
-- Categorized collection of web3 learning materials
-- Links to tools, documentation, tutorials, and educational content
-- Filter resources by category for easy discovery
-
-## 🚀 Getting started - Local development
-
-### Prerequisites
-
-- Node.js 18+
-- pnpm
-
-### Installation
+Install pnpm and Node.js 22.18 or later. This Node.js version also supports the Learn test script.
 
 ```bash
-# Clone the repository
 git clone https://github.com/headwindz/awesome-web3.git
-
-# Navigate to the project directory
 cd awesome-web3
-
-# Install dependencies
 pnpm install
-
-# Run the development server
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+Open [the local site](http://localhost:3000).
 
-## 🛠️ Tech stack
+The site uses Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and Radix UI primitives. Timeline articles use MDX, and dictionary entries use Markdown.
 
-- **Framework:** Next.js 15 with App Router
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **UI Components:** Radix UI primitives
-- **Content:** MDX for event descriptions
+## Contributing
 
-## 📁 Project structure
-
-```
-awesome-web3/
-├── app/                   # Next.js app directory
-│   ├── page.tsx           # Timeline homepage
-│   ├── dictionary/          # Dictionary feature
-│   └── resources/         # Resources section
-├── components/            # Reusable React components
-├── data/                  # Data files
-│   ├── events/            # MDX files for timeline events
-│   └── dictionary/          # Markdown terms grouped by topic
-├── lib/                   # Utility functions and helpers
-└── public/                # Static assets
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Add historical events:** Submit new significant web3 events with proper documentation
-2. **Expand the dictionary:** Add new terms or improve existing definitions
-3. **Share resources:** Suggest valuable learning resources and tools
-4. **Improve documentation:** Help make the content more accessible
+Run `pnpm build` to verify the production build and `pnpm test:learn` after changing Learn content or logic.
 
 ### Editing a Learn lesson
 
-Edit the chapter module in `data/learn/lessons/` and add new lesson IDs to `data/learn/curriculum.ts` in teaching order. Keep existing IDs stable for `#lesson/<id>` links. Define references in `data/learn/sources.ts`. The original wallet lesson uses `data/learn/sections.json`, `data/learn/wallet.json`, and `data/learn/flows.ts`.
+Edit the chapter module in [data/learn/lessons](data/learn/lessons). Add new lesson IDs to `data/learn/curriculum.ts` in teaching order and keep existing IDs stable for `#lesson/<id>` links. Define references in `data/learn/sources.ts`. The original wallet lesson uses `data/learn/sections.json`, `data/learn/wallet.json`, and `data/learn/flows.ts`.
 
-Reusable lesson interfaces live in `components/learn/`. The wallet and demonstration calculations live in `lib/learn/`. Run `npm run test:learn` with Node.js 22.18 or later to validate routes, lesson data, and simulations.
+Reusable lesson UI lives in `components/learn/`. Wallet simulation, demonstration calculations, and progress storage live in `lib/learn/`.
 
 ### Adding a new event
 
-Create a new MDX file in the appropriate year/month directory:
-
-```bash
-data/events/YYYY/MM/event-name.mdx
-```
+Create an MDX file at `data/events/YYYY/MM/event-name.mdx`. Follow an existing event’s frontmatter and include links to primary sources.
 
 ### Adding a new dictionary term
 
-Create `data/dictionary/<topic>/new-term.md` using an ID from `app/dictionary/topic.ts`. The frontmatter topic must match the folder. The filename sets the URL. Keep it stable when editing a term’s display name.
+Follow the [dictionary authoring guide](docs/dictionary-authoring.md) to choose a topic and slug, then use this Markdown format.
 
 Keep the frontmatter definition short for the index. Add one or more explanation paragraphs before the first heading and use optional level-two headings for detail. Separate paragraphs, headings, and lists with blank lines. Use `./entry-slug.md` for links within the same topic and `../other-topic/entry-slug.md` for links across topics. Use optional `aliases` for alternate search terms. The optional **How it works** section uses a numbered list with bold step labels. **Further reading** requires at least two HTTP(S) links.
 
@@ -130,19 +67,8 @@ Explain how the term applies to a [blockchain](./blockchain.md).
 
 ### Adding a new resource
 
-Add a new entry in the `data/resources.json` file:
+Add an entry to `RESOURCES` with a title, description, URL, and a resource category from the `Category` enum. See [app/resources/constants.tsx](app/resources/constants.tsx).
 
-```json
-{
-  "title": "Resource Title",
-  "url": "https://resource-link.com",
-  "category": "Category Name",
-  "description": "Brief description of the resource."
-}
-```
+## License
 
-## 📝 License
-
-This project is open source and available under the MIT License.
-
-Built with ❤️ for the Web3 community
+This project is available under the MIT License.
