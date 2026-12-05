@@ -1,4 +1,5 @@
 'use client'
+import { useLearnLocale } from './learn-locale'
 import { learnClass } from './styles'
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
@@ -26,6 +27,7 @@ export function FlowPlayer({
   children: (playback: CanvasPlayback) => ReactNode
   blocked?: boolean
 }) {
+  const { t } = useLearnLocale()
   const [playing, setPlaying] = useState(false),
     [paused, setPaused] = useState(false),
     [zoom, setZoom] = useState(false),
@@ -75,9 +77,7 @@ export function FlowPlayer({
     >
       <div className={learnClass('flow-top')}>
         <strong>{definition.title}</strong>
-        <span>
-          Step {step + 1} of {last + 1}
-        </span>
+        <span>{t('flow.stepCount', step + 1, last + 1)}</span>
       </div>
       <div className={learnClass('scene-workspace')}>
         <div className={learnClass('scene-visual')}>
@@ -97,8 +97,8 @@ export function FlowPlayer({
               tabIndex={zoom ? 0 : undefined}
               aria-label={
                 zoom
-                  ? 'Enlarged diagram. Scroll to inspect.'
-                  : 'Animated diagram. All components are visible.'
+                  ? t('flow.enlargedDiagramScrollInspect')
+                  : t('flow.animatedDiagramAllComponentsVisible')
               }
             >
               <svg
@@ -117,13 +117,14 @@ export function FlowPlayer({
             <div className={learnClass('compact-toolbar')}>
               <span>
                 <i />
-                Request <i />
-                Record
+                {t('flow.request')}
+                <i />
+                {t('flow.record')}
               </span>
               <div>
                 <button
                   type="button"
-                  aria-label="Replay this animation"
+                  aria-label={t('flow.replayAnimation')}
                   onClick={() => setReplay((v) => v + 1)}
                 >
                   <RotateCcw size={17} />
@@ -131,7 +132,9 @@ export function FlowPlayer({
                 <button
                   type="button"
                   aria-label={
-                    paused ? 'Resume scene animation' : 'Pause scene animation'
+                    paused
+                      ? t('flow.resumeAnimation')
+                      : t('flow.pauseAnimation')
                   }
                   aria-pressed={paused}
                   onClick={() => setPaused((v) => !v)}
@@ -142,8 +145,8 @@ export function FlowPlayer({
                   type="button"
                   aria-label={
                     playing
-                      ? 'Pause automatic steps'
-                      : 'Play steps automatically'
+                      ? t('flow.pauseAutomaticSteps')
+                      : t('flow.autoplay')
                   }
                   aria-pressed={playing}
                   onClick={() => {
@@ -152,12 +155,14 @@ export function FlowPlayer({
                   }}
                 >
                   <span className={learnClass('auto-label')}>
-                    {playing ? 'Stop' : 'Auto'}
+                    {playing ? t('flow.stop') : t('flow.auto')}
                   </span>
                 </button>
                 <button
                   type="button"
-                  aria-label={zoom ? 'Fit whole diagram' : 'Enlarge diagram'}
+                  aria-label={
+                    zoom ? t('flow.fitWholeDiagram') : t('flow.enlargeDiagram')
+                  }
                   aria-expanded={zoom}
                   onClick={() => setZoom((v) => !v)}
                 >
@@ -192,7 +197,7 @@ export function FlowPlayer({
               disabled={step === 0}
               onClick={() => move(step - 1)}
             >
-              ← Back
+              {t('flow.back')}
             </button>
             <button
               className={learnClass('primary')}
@@ -201,8 +206,11 @@ export function FlowPlayer({
               onClick={() => move(step + 1)}
             >
               {step === last
-                ? 'End of flow'
-                : `Next: ${labels?.[step + 1] || 'step ' + (step + 2)} →`}
+                ? t('flow.endFlow')
+                : t(
+                    'flow.nextNamedStep',
+                    labels?.[step + 1] || t('flow.currentStep', step + 2)
+                  )}
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { useLearnLocale } from '../learn-locale'
 import { learnClass } from '../styles'
 import { permissionStatus, type Simulation } from '@/lib/learn/simulation'
 import {
@@ -14,6 +15,7 @@ export function PermissionDiagram({
   state: Simulation
   reducedMotion?: boolean
 }) {
+  const { t } = useLearnLocale()
   const type = state.permission,
     step = state.permissionStep,
     token = type >= 2,
@@ -25,10 +27,10 @@ export function PermissionDiagram({
   return (
     <>
       <Text x={31} y={31} className={learnClass('diagram-zone')}>
-        REQUESTED AUTHORITY
+        {t('authorityDiagram.requestedAuthority')}
       </Text>
       <Text x={334} y={31} className={learnClass('diagram-zone')}>
-        TOKEN CONTRACT RECORD
+        {t('authorityDiagram.tokenContractRecord')}
       </Text>
       <path className={learnClass('private-boundary')} d="M280 50V335" />
       <Route path={path} active={recorded} />
@@ -40,16 +42,16 @@ export function PermissionDiagram({
         />
         <Icon name="ledger" x={51} y={83} size={22} />
         <Text x={82} y={102} className={learnClass('diagram-heading')}>
-          {['Address', 'Sign in', 'Approval', 'Permit'][type]}
+          {[t('authorityDiagram.address'), t('shared.signIn'), t('authorityDiagram.approval'), t('shared.permit')][type]}
         </Text>
         <Text x={52} y={152} className={learnClass('diagram-label')}>
           Alice · 0xA1…
         </Text>
         <Text x={52} y={187} className={learnClass('diagram-small')}>
-          {token ? 'Spender contract' : 'Selected site'}
+          {token ? t('authorityDiagram.spenderContract') : t('authorityDiagram.selectedSite')}
         </Text>
         <Text x={52} y={214} className={learnClass('diagram-label')}>
-          {token ? 'Up to 100 DEMO' : 'No spending power'}
+          {token ? t('authorityDiagram.up100Demo') : t('authorityDiagram.noSpendingPower')}
         </Text>
         <Text
           x={52}
@@ -58,7 +60,7 @@ export function PermissionDiagram({
             `diagram-small ${signed ? 'diagram-green' : ''}`
           )}
         >
-          {signed ? 'Authorized' : 'Not yet authorized'}
+          {signed ? t('authorityDiagram.authorized') : t('authorityDiagram.notYetAuthorized')}
         </Text>
         {permit && signed && !recorded && (
           <Text
@@ -66,21 +68,21 @@ export function PermissionDiagram({
             y={280}
             className={learnClass('diagram-small diagram-amber')}
           >
-            Offchain signature
+            {t('authorityDiagram.offchainSignature')}
           </Text>
         )}
       </g>
       <g className={learnClass('diagram-ledger')}>
         <rect x="333" y="86" width="239" height="230" rx="12" />
         <Text x={351} y={119} className={learnClass('diagram-heading')}>
-          DEMO register
+          {t('authorityDiagram.demoRegister')}
         </Text>
         <path
           className={learnClass('diagram-divider')}
           d="M333 140H572M348 221H557"
         />
         <Text x={351} y={170} className={learnClass('diagram-label')}>
-          Alice’s tokens
+          {t('shared.aliceTokens')}
         </Text>
         <Text
           x={550}
@@ -91,7 +93,7 @@ export function PermissionDiagram({
           {balance}
         </Text>
         <Text x={351} y={252} className={learnClass('diagram-label')}>
-          Allowance
+          {t('shared.allowance')}
         </Text>
         {recording ? (
           <ChangingValue x={550} y={288} before="0" after={String(allowance)} />
@@ -125,7 +127,7 @@ export function PermissionDiagram({
             className={learnClass('diagram-small')}
             anchor="middle"
           >
-            Later transfer: 10 DEMO
+            {t('authorityDiagram.laterTransfer10Demo')}
           </Text>
         </g>
       ) : (
@@ -136,7 +138,7 @@ export function PermissionDiagram({
             className={learnClass('diagram-small')}
             anchor="middle"
           >
-            {recorded ? 'Allowance recorded' : 'No onchain allowance'}
+            {recorded ? t('shared.allowanceRecorded') : t('authorityDiagram.noOnchainAllowance')}
           </Text>
           <Text
             x={450}
@@ -144,7 +146,7 @@ export function PermissionDiagram({
             className={learnClass('diagram-small')}
             anchor="middle"
           >
-            Tokens have not moved
+            {t('authorityDiagram.tokensHaveNotMoved')}
           </Text>
         </>
       )}
@@ -158,6 +160,7 @@ export function CustodyDiagram({
   state: Simulation
   reducedMotion?: boolean
 }) {
+  const { t } = useLearnLocale()
   const type = state.custody,
     step = state.custodyStep,
     path = 'M177 160H286',
@@ -165,10 +168,10 @@ export function CustodyDiagram({
   return (
     <>
       <Text x={29} y={30} className={learnClass('diagram-zone')}>
-        REQUEST AN ACTION
+        {t('authorityDiagram.requestAction')}
       </Text>
       <Text x={292} y={30} className={learnClass('diagram-zone')}>
-        WHO CAN AUTHORIZE?
+        {t('authorityDiagram.whoCanAuthorize')}
       </Text>
       <g className={learnClass('diagram-wallet')}>
         <rect x="31" y="90" width="146" height="143" rx="12" />
@@ -187,7 +190,7 @@ export function CustodyDiagram({
           className={learnClass('diagram-small')}
           anchor="middle"
         >
-          Request / intent
+          {t('authorityDiagram.requestIntent')}
         </Text>
       </g>
       <Route path={path} active={step >= 1} />
@@ -210,10 +213,10 @@ export function CustodyDiagram({
       >
         {
           [
-            'Alice’s key',
-            'Hardware signer',
-            'Account rules',
-            'Service operator',
+            t('authorityDiagram.aliceKey'),
+            t('shared.hardwareSigner'),
+            t('shared.accountRules'),
+            t('authorityDiagram.serviceOperator'),
           ][type]
         }
       </Text>
@@ -225,7 +228,7 @@ export function CustodyDiagram({
         )}
         anchor="middle"
       >
-        {step >= 2 ? 'Authorization obtained' : 'Not yet authorized'}
+        {step >= 2 ? t('authorityDiagram.authorizationObtained') : t('authorityDiagram.notYetAuthorized')}
       </Text>
       <Text
         x={430}
@@ -234,20 +237,20 @@ export function CustodyDiagram({
         anchor="middle"
       >
         {type === 3
-          ? 'Custodian holds the signing authority'
-          : 'Configured control boundary'}
+          ? t('authorityDiagram.custodianHoldsSigningAuthority')
+          : t('authorityDiagram.configuredControlBoundary')}
       </Text>
       <Route path={out} active={step >= 3} />
       <g className={learnClass('diagram-ledger')}>
         <rect x="301" y="260" width="270" height="71" rx="10" />
         <Icon name="ledger" x={317} y={280} />
         <Text x={355} y={290} className={learnClass('diagram-label')}>
-          {step >= 4 ? 'Execution recorded' : 'Network verification'}
+          {step >= 4 ? t('authorityDiagram.executionRecorded') : t('authorityDiagram.networkVerification')}
         </Text>
         <Text x={355} y={314} className={learnClass('diagram-small')}>
           {step >= 4
-            ? 'Assumed successful inclusion'
-            : 'Authorization is not settlement'}
+            ? t('authorityDiagram.assumedSuccessfulInclusion')
+            : t('authorityDiagram.authorizationNotSettlement')}
         </Text>
       </g>
       {step === 1 && (

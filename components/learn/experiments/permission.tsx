@@ -1,21 +1,23 @@
 'use client'
+import { useLearnLocale, useWalletCourse } from '../learn-locale'
 import { learnClass } from '../styles'
 
 import { scenarioChoice, type ExperimentProps } from './types'
-import { permissions } from '@/data/learn/course'
 import { permissionStatus } from '@/lib/learn/simulation'
 import { ChoiceGroup } from '../choice-group'
 
 import { FlowExperiment } from '../flow-experiment'
 
 export function PermissionExperiment({ state, dispatch }: ExperimentProps) {
+  const { t } = useLearnLocale()
+  const { permissions } = useWalletCourse()
   const choose = scenarioChoice(dispatch)
   const p = permissions[state.permission],
     status = permissionStatus(state)
   return (
     <>
       <ChoiceGroup
-        labels={['Connect', 'Sign in', 'Approve', 'Permit']}
+        labels={[t('permission.connect'), t('shared.signIn'), t('permission.approve'), t('shared.permit')]}
         current={state.permission}
         onChange={(i) => choose('permission', i)}
       />
@@ -23,13 +25,13 @@ export function PermissionExperiment({ state, dispatch }: ExperimentProps) {
       <div className={learnClass('permission-prompt')}>
         <div className={learnClass('request-sheet')}>
           <h3>{p.title}</h3>
-          <p>Read what the site is requesting.</p>
+          <p>{t('permission.readWhatSiteRequesting')}</p>
           <dl>
             {[
-              ['Origin', p.site],
-              ['Requested action', p.request],
-              ['Details', p.detail],
-              ['Scope', p.scope],
+              [t('permission.origin'), p.site],
+              [t('permission.requestedAction'), p.request],
+              [t('permission.details'), p.detail],
+              [t('permission.scope'), p.scope],
             ].map(([key, value]) => (
               <div key={key}>
                 <dt>{key}</dt>
@@ -49,35 +51,39 @@ export function PermissionExperiment({ state, dispatch }: ExperimentProps) {
               })
             }
           >
-            {status.signed ? 'Request simulated' : p.button}
+            {status.signed ? t('permission.requestSimulated') : p.button}
           </button>
         </div>
         <div className={learnClass('permission-impact')}>
-          <h3>What can this actually change?</h3>
+          <h3>{t('permission.whatCanActuallyChange')}</h3>
           <p>{p.impact}</p>
           <div className={learnClass('permission-state')} role="status">
             <p>
-              Alice’s tokens: <strong>{status.balance} DEMO</strong>
+              {t('permission.aliceTokens')}{' '}
+              <strong>{status.balance} DEMO</strong>
             </p>
             <p>
-              Onchain allowance: <strong>{status.allowance} DEMO</strong>
+              {t('permission.onchainAllowance')}{' '}
+              <strong>{status.allowance} DEMO</strong>
             </p>
             <p>
-              Signature held by site:{' '}
+              {t('permission.signatureHeldSite')}{' '}
               {state.permission === 3 && status.signed
                 ? status.submitted
-                  ? 'Consumed permit; its nonce prevents replay'
-                  : 'Permit authorizing up to 100 DEMO'
+                  ? t('permission.consumedPermitNoncePreventsReplay')
+                  : t('permission.permitAuthorizingUp100Demo')
                 : state.permission === 1 && status.signed
-                  ? 'Login message only'
-                  : 'None in this example'}
+                  ? t('permission.loginMessageOnly')
+                  : t('permission.noneInExample')}
             </p>
             {status.signed && (
               <p>
                 {status.spent
-                  ? 'The spender transferred 10 DEMO. Alice has 90 left.'
+                  ? t('permission.spenderTransferred10DemoAlice')
                   : status.submitted
-                    ? 'Permit accepted onchain. The nonce is consumed, the allowance is 100 DEMO, and no tokens have moved yet.'
+                    ? t(
+                        'permission.permitAcceptedOnchainNonceConsumed'
+                      )
                     : p.after}
               </p>
             )}
@@ -96,18 +102,18 @@ export function PermissionExperiment({ state, dispatch }: ExperimentProps) {
               }
             >
               {status.spent
-                ? '10 DEMO transferred'
+                ? t('permission.transferComplete')
                 : state.permission === 3
-                  ? 'Submit permit, then spend 10 DEMO'
-                  : 'Use allowance: spend 10 DEMO'}
+                  ? t('permission.submitPermitThenSpend10')
+                  : t('permission.useAllowanceSpend10Demo')}
             </button>
           )}
         </div>
       </div>
       <p className={learnClass('model-context')}>
-        Each request starts an independent example with 100 DEMO and no
-        allowance. This simplified token reduces a finite allowance after
-        spending.
+        {t(
+          'permission.eachRequestStartsIndependentExample'
+        )}
       </p>
     </>
   )

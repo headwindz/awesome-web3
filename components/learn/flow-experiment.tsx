@@ -1,4 +1,5 @@
 'use client'
+import { useLearnLocale, useWalletCourse } from './learn-locale'
 import { useCallback, type Dispatch } from 'react'
 import { getFlowDefinition } from '@/data/learn/flows'
 import {
@@ -20,6 +21,8 @@ export function FlowExperiment({
   state: Simulation
   dispatch: Dispatch<SimulationAction>
 }) {
+  const { t, locale } = useLearnLocale()
+  const wallet = useWalletCourse()
   const onStep = useCallback(
     (step: number) => dispatch({ type: 'step', kind, step }),
     [dispatch, kind]
@@ -35,19 +38,19 @@ export function FlowExperiment({
   return (
     <FlowPlayer
       key={`${kind}-${variant}`}
-      definition={getFlowDefinition(kind, state)}
+      definition={getFlowDefinition(kind, state, locale, wallet)}
       step={getStep(kind, state)}
       onStep={onStep}
       blocked={!!state.txError && kind === 'payment'}
       labels={
         kind === 'payment'
           ? [
-              'Prepare',
-              'Sign',
-              'Broadcast',
-              'Include',
-              'Finalize',
-              'Read result',
+              t('flow.prepare'),
+              t('flow.sign'),
+              t('flow.broadcast'),
+              t('flow.include'),
+              t('flow.finalize'),
+              t('flow.readResult'),
             ]
           : undefined
       }

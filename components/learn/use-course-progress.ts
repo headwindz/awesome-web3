@@ -1,7 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { courseOrder } from '@/data/learn/curriculum'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   applyProgressUpdate,
   createLocalCourseProgressStore,
@@ -11,12 +10,16 @@ import {
   type QuizState,
 } from '@/lib/learn/progress-store'
 
-const localStore = createLocalCourseProgressStore(
-  new Set(courseOrder.map((lesson) => lesson.id))
-)
-
 // Mount this hook anew when switching to another account's store.
-export function useCourseProgress(store: CourseProgressStore = localStore) {
+export function useCourseProgress(
+  courseOrder: readonly { id: string }[],
+  customStore?: CourseProgressStore
+) {
+  const localStore = useMemo(
+    () => createLocalCourseProgressStore(new Set(courseOrder.map(({ id }) => id))),
+    [courseOrder]
+  )
+  const store = customStore ?? localStore
   const [progress, setProgress] = useState(emptyProgress)
   const [ready, setReady] = useState(false)
   const [persistent, setPersistent] = useState(true)

@@ -1,4 +1,5 @@
 'use client'
+import { useLearnLocale } from './learn-locale'
 import { useEffect, useState } from 'react'
 import type { Demonstration } from '@/data/learn/lesson-types'
 import { demonstrationAt } from '@/lib/learn/demonstration'
@@ -6,7 +7,7 @@ import { FlowPlayer } from './flow-player'
 import { MechanismDiagram } from './diagrams/mechanism-diagram'
 const controls = {
   swap: {
-    label: 'Sell X into the pool',
+    label: 'demo.swapAmount',
     min: 1,
     max: 100,
     step: 1,
@@ -14,7 +15,7 @@ const controls = {
     unit: 'X',
   },
   collateral: {
-    label: 'Collateral market value',
+    label: 'demo.collateralValue',
     min: 400,
     max: 1500,
     step: 25,
@@ -22,7 +23,7 @@ const controls = {
     unit: 'USD',
   },
   gas: {
-    label: 'Illustrative effective gas price',
+    label: 'demo.gasPrice',
     min: 1,
     max: 50,
     step: 1,
@@ -30,20 +31,21 @@ const controls = {
     unit: 'gwei',
   },
   vote: {
-    label: 'Yes voting weight (No stays 100)',
+    label: 'demo.yesVotingWeight',
     min: 0,
     max: 500,
     step: 10,
     initial: 150,
     unit: 'weight',
   },
-}
+} as const
 export function CourseDemonstration({ demo }: { demo: Demonstration }) {
+  const { t } = useLearnLocale()
   const control =
     demo.control && demo.control !== 'hash' ? controls[demo.control] : null
-  const [input, setInput] = useState(control?.initial ?? 10)
+  const [input, setInput] = useState<number>(control?.initial ?? 10)
   const [step, setStep] = useState(0)
-  const [message, setMessage] = useState('Send Bob 1')
+  const [message, setMessage] = useState(() => t('demo.hashExample'))
   const [digest, setDigest] = useState('')
   useEffect(() => {
     if (demo.control !== 'hash') return
@@ -60,25 +62,25 @@ export function CourseDemonstration({ demo }: { demo: Demonstration }) {
       })
       .catch(() => {
         if (current)
-          setDigest('SHA-256 is unavailable in this browser context.')
+          setDigest(t('demo.hashUnavailable'))
       })
     return () => {
       current = false
     }
-  }, [message, demo.control])
-  const adjusted = demonstrationAt(demo, input),
+  }, [message, demo.control, t])
+  const adjusted = demonstrationAt(demo, input, t),
     frame = adjusted.stages[step]
   return (
     <section
       className="my-8 rounded-2xl border border-border bg-card p-3 sm:p-5"
-      aria-label="Interactive mechanism"
+      aria-label={t('demo.interactiveMechanism')}
     >
       {control && (
         <label className="mb-5 grid gap-2 text-sm font-medium">
           <span className="flex justify-between gap-4">
-            {control.label}
+            {t(control.label)}
             <output className="text-primary tabular-nums">
-              {input} {control.unit}
+              {input} {control.unit === 'weight' ? t('demo.weight') : control.unit}
             </output>
           </span>
           <input
@@ -95,7 +97,7 @@ export function CourseDemonstration({ demo }: { demo: Demonstration }) {
       {demo.control === 'hash' && (
         <div className="mb-5 grid gap-2 text-sm">
           <label htmlFor="hash-message" className="font-medium">
-            Exact text to fingerprint
+            {t('demo.exactTextFingerprint')}
           </label>
           <input
             id="hash-message"
@@ -105,13 +107,13 @@ export function CourseDemonstration({ demo }: { demo: Demonstration }) {
             className="rounded-lg border border-input bg-background px-3 py-2 focus-visible:outline-2 focus-visible:outline-ring"
           />
           <span className="text-xs text-muted-foreground">
-            SHA-256 · computed locally · changes with the exact bytes
+            {t('demo.sha256ComputedLocallyChanges')}
           </span>
           <output
             className="break-all rounded-lg bg-muted p-3 font-mono text-xs leading-6"
-            aria-label="SHA-256 digest"
+            aria-label={t('demo.sha256Digest')}
           >
-            {digest || 'Calculating…'}
+            {digest || t('demo.calculating')}
           </output>
         </div>
       )}
@@ -134,7 +136,7 @@ export function CourseDemonstration({ demo }: { demo: Demonstration }) {
         hud={
           <>
             <div>
-              <span>Example state</span>
+              <span>{t('demo.exampleState')}</span>
               <strong>{frame.status}</strong>
             </div>
             <div>

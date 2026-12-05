@@ -1,13 +1,14 @@
 'use client'
+import { useLearnLocale, useWalletCourse } from './learn-locale'
 import { learnClass } from './styles'
 
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { NativeSelect } from '@/components/ui/native-select'
-import { sectionNames, walletSections } from '@/data/learn/course'
 import { initialSimulation, simulationReducer } from '@/lib/learn/simulation'
 import { Experiment } from './experiments'
 import { KnowledgeCheck, type QuizState } from './knowledge-check'
+import { learnMessages } from '@/i18n/learn'
 import { LessonContent } from './lesson-content'
 
 export function WalletLesson({
@@ -17,6 +18,9 @@ export function WalletLesson({
   quiz: QuizState
   onQuizChange: (value: QuizState) => void
 }) {
+  const { t, locale } = useLearnLocale()
+  const { sectionNames, walletSections, questions } = useWalletCourse()
+  const copy = learnMessages[locale]
   const [section, setSection] = useState<number | null>(null),
     [visited, setVisited] = useState<number[]>([])
   const [simulation, dispatch] = useReducer(
@@ -40,14 +44,12 @@ export function WalletLesson({
   }, [])
   useEffect(() => {
     document.title =
-      section === null
-        ? 'Learn Web3 · Awesome Web3'
-        : `${sectionNames[section]} · Learn`
+      section === null ? copy.title : `${sectionNames[section]} · ${copy.name}`
     if (section !== null) {
       heading.current?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
     }
-  }, [section])
+  }, [section, sectionNames, copy])
   const navigate = useCallback((next: number | null) => {
     window.location.hash =
       next === null
@@ -65,13 +67,13 @@ export function WalletLesson({
               className={learnClass('back-course')}
               onClick={() => navigate(null)}
             >
-              ← Course overview
+              {copy.overview}
             </button>
-            <h2>Wallets, keys &amp; control</h2>
+            <h2>{t('wallet.walletsKeysControl')}</h2>
             <p className={learnClass('aside-intro')}>
-              One complete topic. Eight connected sections.
+              {t('wallet.oneCompleteTopicEightConnected')}
             </p>
-            <nav aria-label="Lesson sections">
+            <nav aria-label={t('wallet.lessonSections')}>
               {sectionNames.map((name, i) => (
                 <button
                   type="button"
@@ -88,7 +90,7 @@ export function WalletLesson({
                     <Check
                       className={learnClass('section-seen')}
                       size={14}
-                      aria-label="Opened"
+                      aria-label={t('wallet.opened')}
                     />
                   )}
                 </button>
@@ -98,19 +100,19 @@ export function WalletLesson({
               <progress
                 max={8}
                 value={visited.length}
-                aria-label="Sections opened"
+                aria-label={t('wallet.sectionsOpened')}
               />
-              <p>{visited.length} of 8 sections opened</p>
+              <p>{t('wallet.sectionsOpenedCount', visited.length)}</p>
               <p>
                 {quiz.completed
-                  ? 'Lesson complete'
-                  : '5 understanding checks at the end'}
+                  ? t('wallet.lessonComplete')
+                  : t('wallet.quizLength')}
               </p>
             </div>
             <p className={learnClass('aside-foot')}>
-              All balances, accounts, and actions are simulated. Section visits
-              reset when you leave this lesson. Course completion is saved in
-              this browser.
+              {t(
+                'wallet.allBalancesAccountsActionsSimulated'
+              )}
             </p>
           </aside>
           <div className={learnClass('course-main')}>
@@ -119,7 +121,7 @@ export function WalletLesson({
                 className={learnClass('visually-hidden')}
                 htmlFor="section-select"
               >
-                In this lesson
+                {t('wallet.inLesson')}
               </label>
               <NativeSelect
                 id="section-select"
@@ -137,7 +139,7 @@ export function WalletLesson({
                 type="button"
                 onClick={() => navigate(null)}
               >
-                Course overview
+                {t('wallet.courseOverview')}
               </button>
             </div>
             <article>
@@ -152,6 +154,8 @@ export function WalletLesson({
                 experiment={
                   section === 7 ? (
                     <KnowledgeCheck
+                      locale={locale}
+                      questions={questions}
                       value={quiz}
                       onChange={setQuiz}
                       opened={visited.length}
@@ -168,7 +172,7 @@ export function WalletLesson({
             </article>
             <nav
               className={learnClass('course-pagination')}
-              aria-label="Lesson navigation"
+              aria-label={t('wallet.lessonNavigation')}
             >
               <button
                 type="button"
@@ -176,16 +180,16 @@ export function WalletLesson({
                 disabled={section === 0}
                 onClick={() => navigate(section - 1)}
               >
-                ← Previous section
+                {t('wallet.previousSection')}
               </button>
-              <span>Section {section + 1} of 8</span>
+              <span>{t('wallet.sectionPosition', section + 1)}</span>
               {section < 7 && (
                 <button
                   type="button"
                   className={learnClass('primary')}
                   onClick={() => navigate(section + 1)}
                 >
-                  Next section →
+                  {t('wallet.nextSection')}
                 </button>
               )}
             </nav>

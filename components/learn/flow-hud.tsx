@@ -1,5 +1,5 @@
+import { useLearnLocale, useWalletCourse } from './learn-locale'
 import { learnClass } from './styles'
-import { custodyModels, recoveryScenarios } from '@/data/learn/course'
 import {
   formatAmount as fmt,
   paymentFee,
@@ -39,31 +39,33 @@ export function FlowHud({
   kind: FlowKind
   state: Simulation
 }) {
+  const { t } = useLearnLocale()
+  const { custodyModels, recoveryScenarios } = useWalletCourse()
   if (kind === 'payment') {
     const after = `${fmt(2 - state.amount - paymentFee(state))} ETH`
     return (
       <>
         <HudValue
-          label="Wallet view"
+          label={t('flow.walletView')}
           value={state.tx === 5 ? after : '2 ETH'}
           before={state.tx === 5 ? '2 ETH' : undefined}
         />
         <HudValue
-          label="Public ledger"
+          label={t('flow.publicLedger')}
           value={state.tx >= 3 ? after : '2 ETH'}
           before={state.tx === 3 ? '2 ETH' : undefined}
         />
         <div className={learnClass('hud-stage')}>
-          <span>State</span>
+          <span>{t('flow.state')}</span>
           <strong>
             {
               [
-                'Draft',
-                'Signed',
-                'Pending',
-                'Included',
-                'Finalized',
-                'Refreshed',
+                t('flow.draft'),
+                t('flow.signed'),
+                t('flow.pending'),
+                t('flow.included'),
+                t('shared.finalized'),
+                t('flow.refreshed'),
               ][state.tx]
             }
           </strong>
@@ -78,9 +80,9 @@ export function FlowHud({
         state.permissionStep === (state.permission === 3 ? 3 : 2)
     return (
       <>
-        <HudValue label="Alice’s tokens" value={`${p.balance} DEMO`} />
+        <HudValue label={t('shared.aliceTokens')} value={`${p.balance} DEMO`} />
         <HudValue
-          label="Allowance"
+          label={t('shared.allowance')}
           value={`${p.allowance} DEMO`}
           before={recording ? '0 DEMO' : undefined}
         />
@@ -90,16 +92,16 @@ export function FlowHud({
   if (kind === 'recovery')
     return (
       <>
-        <HudValue label="Public record" value="2 ETH · unchanged" />
+        <HudValue label={t('flow.publicRecord')} value={t('flow.balanceUnchanged')} />
         <HudValue
-          label="Scenario"
+          label={t('flow.scenario')}
           value={recoveryScenarios[state.recovery].label}
         />
       </>
     )
   return (
     <HudValue
-      label="Control arrangement"
+      label={t('flow.controlArrangement')}
       value={custodyModels[state.custody].name}
     />
   )

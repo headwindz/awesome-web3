@@ -1,0 +1,41 @@
+{
+  "modelParts": [
+    {
+      "icon": "wallet"
+    },
+    {
+      "icon": "key"
+    },
+    {
+      "icon": "ledger"
+    }
+  ],
+  "permissions": [
+    {
+      "site": "gallery.example"
+    },
+    {
+      "site": "gallery.example"
+    },
+    {
+      "site": "swap.example"
+    },
+    {
+      "site": "rewards.example"
+    }
+  ],
+  "networks": [
+    {
+      "native": "2",
+      "token": "100"
+    },
+    {
+      "native": "0.1",
+      "token": "15"
+    },
+    {
+      "native": "10",
+      "token": "250"
+    }
+  ]
+}

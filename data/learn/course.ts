@@ -1,5 +1,4 @@
-import wallet from './wallet.json'
-import sections from './sections.json'
+import type { Question } from './lesson-types'
 
 export type Inline =
   string | { type: string; children: Inline[]; href?: string }
@@ -18,13 +17,53 @@ export interface LessonSection {
   blocks: ContentBlock[]
 }
 
-export const walletSections = sections as LessonSection[]
-export const {
-  sectionNames,
-  modelParts,
-  custodyModels,
-  permissions,
-  recoveryScenarios,
-  networks,
-  questions,
-} = wallet
+export interface WalletExperiments {
+  modelParts: {
+    title: string
+    body: string
+    label: string
+    description: string
+    icon: string
+  }[]
+  custodyModels: {
+    name: string
+    authority: string
+    caption: string
+    control: string
+    recovery: string
+    dependency: string
+    limit: string
+  }[]
+  permissions: {
+    title: string
+    button: string
+    site: string
+    request: string
+    detail: string
+    scope: string
+    impact: string
+    after: string
+  }[]
+  recoveryScenarios: {
+    label: string
+    title: string
+    body: string
+    record: string
+    access: string
+    security: string
+    outcome: string
+  }[]
+  networks: {
+    name: string
+    kind: string
+    native: string
+    token: string
+    description: string
+  }[]
+}
+
+export interface WalletCourse extends WalletExperiments {
+  sectionNames: string[]
+  walletSections: LessonSection[]
+  questions: Question[]
+}

@@ -1,4 +1,5 @@
 'use client'
+import { useLearnLocale } from './learn-locale'
 import { learnClass } from './styles'
 
 import type { ExperimentProps } from './experiments/types'
@@ -22,11 +23,12 @@ export function Experiment({
   section,
   ...props
 }: ExperimentProps & { section: number }) {
+  const { t } = useLearnLocale()
   const Component = experiments[section]
   return Component ? (
     <section
       className={learnClass('explorer')}
-      aria-label="Interactive lesson example"
+      aria-label={t('experiments.interactiveLessonExample')}
     >
       <div className={learnClass('explorer-body')}>
         <Component {...props} />

@@ -4,7 +4,7 @@ import { quizMessages } from '@/i18n/quiz'
 import type { Locale } from '@/lib/locale'
 import { learnClass } from './styles'
 
-import { questions as walletQuestions } from '@/data/learn/course'
+import type { Question } from '@/data/learn/lesson-types'
 import type { QuizState } from '@/lib/learn/progress-store'
 export type { QuizState } from '@/lib/learn/progress-store'
 export function KnowledgeCheck({
@@ -12,19 +12,14 @@ export function KnowledgeCheck({
   value,
   onChange,
   opened,
-  questions = walletQuestions,
+  questions,
   requiredOpened = 8,
 }: {
   locale?: Locale
   value: QuizState
   onChange: (value: QuizState) => void
   opened: number
-  questions?: {
-    question: string
-    answers: string[]
-    correct: number
-    explanation: string
-  }[]
+  questions: Question[]
   requiredOpened?: number
 }) {
   const copy = quizMessages[locale]
@@ -86,9 +81,7 @@ export function KnowledgeCheck({
                 : copy.decisions(questions.length)}
             </h3>
             <p>
-              {value.checked
-                ? copy.review
-                : copy.answerAll(questions.length)}
+              {value.checked ? copy.review : copy.answerAll(questions.length)}
             </p>
           </div>
           <button className={learnClass('primary')} type="submit">

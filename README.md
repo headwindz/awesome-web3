@@ -38,11 +38,15 @@ UI copy lives in [`i18n/`](i18n), grouped by feature. Add the same message key t
 
 ### Editing a Learn lesson
 
-Edit the chapter module in [data/learn/lessons](data/learn/lessons). Add new lesson IDs to `data/learn/curriculum.ts` in teaching order and keep existing IDs stable for `#lesson/<id>` links. Define references in `data/learn/sources.ts`. The original wallet lesson uses `data/learn/sections.json`, `data/learn/wallet.json`, and `data/learn/flows.ts`.
+Edit `en.md` and `zh.md` together in [data/learn/lessons](data/learn/lessons). Each lesson has its own folder named after its public ID. Add new lesson IDs to `data/learn/lesson-order.ts` in teaching order. Keep existing IDs, question order, and answer positions stable so lesson links and saved answers work in both languages. Chapter keys and their order are in `data/learn/chapters.ts`. Translate chapter titles and descriptions under the same keys in `i18n/learn.ts`.
 
-Preserve lesson IDs, question order, and answer positions across translations so saved progress works in either language.
+For a standard lesson, follow [why-web3/en.md](data/learn/lessons/why-web3/en.md). Keep the localized title and objectives in frontmatter. Set the chapter, source IDs, demo configuration, and zero-based correct-answer positions once in `data/learn/lesson-order.ts`. Define shared source URLs and format keys in `data/learn/sources.ts`. Add titles and descriptions under the same source IDs in both locales in `i18n/learn-sources.ts`. Write the lead and lesson paragraphs in the body with level-two headings, and keep the two closing headings as written in each language.
 
-Reusable lesson UI lives in `components/learn/`. Wallet simulation, demonstration calculations, and progress storage live in `lib/learn/`.
+- In the `learn-demo` fence, write a level-three title, a note, and a four-item label list. Give each step a level-three heading in the form `Label | Title`, a body paragraph, a status paragraph, and four list values in label order.
+- In the `learn-quiz` fence, start each question with a level-three heading. List the translated answer choices as Markdown bullets in the order defined by the shared answer key. Follow the list with an explanation.
+- The [wallet walkthrough](data/learn/lessons/wallet-lesson/en.md) uses eight level-two section headings in link order. Each section has a lead and one `<!-- experiment -->` marker. The `wallet-experiments` fence contains translated experiment labels and descriptions. Shared icons, site addresses, and asset symbols are in `shared-experiments.json`. The final quiz uses `learn-quiz`.
+
+Reusable lesson UI lives in `components/learn/`. For shared demo and wallet UI text, call `t()` with a stable message ID and define both languages under that ID in `i18n/learn-text.ts`. Wallet simulation, demonstration calculations, and progress storage live in `lib/learn/`.
 
 ### Adding a new event
 

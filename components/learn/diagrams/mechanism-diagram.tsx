@@ -1,8 +1,16 @@
+import { useLearnLocale } from '../learn-locale'
 import { useId, type ReactNode } from 'react'
 import type { Demonstration } from '@/data/learn/lesson-types'
 import { healthFactor, swapResult } from '@/lib/learn/demonstration'
 import { Packet } from './primitives'
 function lines(value: string, max = 25) {
+  if (/\p{Script=Han}/u.test(value)) {
+    const charactersPerLine = Math.floor(max * 0.6)
+    return Array.from(
+      { length: Math.ceil(value.length / charactersPerLine) },
+      (_, i) => value.slice(i * charactersPerLine, (i + 1) * charactersPerLine)
+    )
+  }
   const result: string[] = []
   for (const word of value.split(' ')) {
     const previous = result[result.length - 1]
@@ -93,6 +101,7 @@ export function MechanismDiagram({
   input: number
   reducedMotion: boolean
 }) {
+  const { t } = useLearnLocale()
   const id = useId().replace(/:/g, ''),
     frame = demo.stages[step],
     v = frame.values,
@@ -117,7 +126,7 @@ export function MechanismDiagram({
     case 'chain':
       drawing = (
         <>
-          <Label x={28} y={32} maxChars={72} text="COMMITTED HISTORY" />
+          <Label x={28} y={32} maxChars={72} text={t('diagram.committedHistory')} />
           {route}
           {[0, 1, 2].map((i) => (
             <g key={i}>
@@ -159,7 +168,7 @@ export function MechanismDiagram({
             x={28}
             y={32}
             maxChars={72}
-            text="INDEPENDENT PARTICIPANTS · DEFINED WEIGHT"
+            text={t('diagram.independentParticipantsDefinedWeight')}
           />
           {[110, 300, 490].map((x, i) => (
             <g key={x}>
@@ -224,7 +233,7 @@ export function MechanismDiagram({
             x={28}
             y={32}
             maxChars={72}
-            text="CONSTANT PRODUCT · x × y = 100,000"
+            text={t('diagram.constantProductXY100')}
           />
           <path
             d="M40 65 V310 H265"
@@ -240,8 +249,8 @@ export function MechanismDiagram({
             r={7}
             className="fill-primary transition-all duration-700 motion-reduce:transition-none"
           />
-          <Label x={45} y={58} text="Y reserve" />
-          <Label x={182} y={340} text="X reserve" />
+          <Label x={45} y={58} text={t('diagram.yReserve')} />
+          <Label x={182} y={340} text={t('diagram.xReserve')} />
           <Panel x={302} y={52} label={l[0]} value={v[0]} active={done} />
           <Panel x={302} y={174} label={l[1]} value={v[1]} active={done} />
           <Label x={310} y={313} text={l[2]} />
@@ -260,9 +269,9 @@ export function MechanismDiagram({
             x={28}
             y={32}
             maxChars={72}
-            text="COLLATERAL BUFFER · FICTIONAL THRESHOLD"
+            text={t('diagram.collateralBufferFictionalThreshold')}
           />
-          <Label x={38} y={74} text="Collateral" />
+          <Label x={38} y={74} text={t('diagram.collateral')} />
           <rect
             x={38}
             y={92}
@@ -280,7 +289,7 @@ export function MechanismDiagram({
             className="fill-primary/75 transition-all duration-700 motion-reduce:transition-none"
           />
           <Label x={38} y={164} text={v[0]} large />
-          <Label x={38} y={215} text="Debt remains" />
+          <Label x={38} y={215} text={t('diagram.debtRemains')} />
           <rect
             x={38}
             y={235}
@@ -293,7 +302,7 @@ export function MechanismDiagram({
           <Panel
             x={315}
             y={66}
-            label="Health factor"
+            label={t('diagram.healthFactor')}
             value={h.toFixed(2)}
             active
           />
@@ -310,11 +319,11 @@ export function MechanismDiagram({
             d="M438 200 V238"
             className="stroke-foreground [stroke-width:2]"
           />
-          <Label x={438} y={262} text="1.0 threshold" center />
+          <Label x={438} y={262} text={t('diagram.liquidationThreshold')} center />
           <Label
             x={333}
             y={308}
-            text={h < 1 ? 'Eligible for liquidation' : 'Above threshold'}
+            text={h < 1 ? t('shared.eligibleLiquidation') : t('diagram.aboveThreshold')}
             large
           />
         </>
@@ -340,8 +349,8 @@ export function MechanismDiagram({
             rx={14}
             className="fill-muted/50 stroke-border"
           />
-          <Label x={38} y={49} text="SOURCE / FIRST RECORD" />
-          <Label x={330} y={49} text="DESTINATION / SECOND RECORD" />
+          <Label x={38} y={49} text={t('diagram.sourceFirstRecord')} />
+          <Label x={330} y={49} text={t('diagram.destinationSecondRecord')} />
           {route}
           <Panel x={30} y={70} label={l[0]} value={v[0]} active={step === 0} />
           <Panel x={30} y={228} label={l[1]} value={v[1]} active={step === 1} />
@@ -363,7 +372,7 @@ export function MechanismDiagram({
             x={28}
             y={32}
             maxChars={72}
-            text="EXECUTION ORDER CHANGES THE CONTEXT"
+            text={t('diagram.executionOrderChangesContext')}
           />
           {[0, 1, 2].map((i) => (
             <g key={i}>
@@ -403,7 +412,7 @@ export function MechanismDiagram({
             className="fill-card stroke-border"
           />
           <path d="M258 40 V70 H288" className="fill-none stroke-border" />
-          <Label x={57} y={80} text="EXACT REQUEST / RECORD" />
+          <Label x={57} y={80} text={t('diagram.exactRequestRecord')} />
           <Label x={57} y={127} text={l[0]} />
           <Label x={57} y={158} text={v[0]} large />
           <path d="M57 192 H264" className="stroke-border" />
@@ -421,7 +430,7 @@ export function MechanismDiagram({
             d="M30 46 H245 L267 68 V268 H30Z"
             className="fill-card stroke-primary/50"
           />
-          <Label x={48} y={82} text="CLAIM / MATERIAL" />
+          <Label x={48} y={82} text={t('diagram.claimMaterial')} />
           <Label x={48} y={125} text={l[0]} />
           <Label x={48} y={159} text={v[0]} large />
           <circle
@@ -444,7 +453,12 @@ export function MechanismDiagram({
     case 'execution':
       drawing = (
         <>
-          <Label x={28} y={32} maxChars={72} text="REQUEST → CHECKS → STATE" />
+          <Label
+            x={28}
+            y={32}
+            maxChars={72}
+            text={t('diagram.requestChecksState')}
+          />
           <path
             d="M115 154 H485"
             className="stroke-primary/50 [stroke-width:2]"
@@ -485,7 +499,7 @@ export function MechanismDiagram({
             x={28}
             y={32}
             maxChars={72}
-            text="SEPARATE QUANTITY, PRICE, AND RESULT"
+            text={t('diagram.separateQuantityPriceResult')}
           />
           {[0, 1, 2, 3].map((i) => (
             <g key={i}>
@@ -515,7 +529,7 @@ export function MechanismDiagram({
             x={28}
             y={32}
             maxChars={72}
-            text="TRACE THE DEPENDENCY, THEN THE FAILURE"
+            text={t('diagram.traceDependencyThenFailure')}
           />
           <path
             d="M150 130 V205 H450 V250 M450 130 V250"
@@ -541,7 +555,7 @@ export function MechanismDiagram({
             x={28}
             y={32}
             maxChars={72}
-            text="RELATED RECORDS · DISTINCT AUTHORITIES"
+            text={t('diagram.relatedRecordsDistinctAuthorities')}
           />
           {route}
           <Panel x={28} y={58} label={l[0]} value={v[0]} active={step === 0} />

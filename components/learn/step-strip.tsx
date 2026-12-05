@@ -1,4 +1,5 @@
 'use client'
+import { useLearnLocale } from './learn-locale'
 import { learnClass } from './styles'
 
 import { useEffect, useRef } from 'react'
@@ -11,6 +12,7 @@ export function StepStrip({
   current: number
   onChange: (step: number) => void
 }) {
+  const { t } = useLearnLocale()
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const nav = ref.current,
@@ -25,14 +27,14 @@ export function StepStrip({
   return (
     <nav
       className={learnClass('scene-storyboard')}
-      aria-label="Flow stages"
+      aria-label={t('flow.flowStages')}
       ref={ref}
     >
       {labels.map((label, i) => (
         <button
           key={i}
           type="button"
-          aria-label={`Step ${i + 1}: ${label}`}
+          aria-label={t('flow.namedStep', i + 1, label)}
           aria-current={current === i ? 'step' : undefined}
           onClick={() => onChange(i)}
         >

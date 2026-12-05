@@ -1,4 +1,6 @@
-import { custodyModels, recoveryScenarios } from './course'
+import type { Locale } from '@/lib/locale'
+import { learnText } from '@/i18n/learn-text'
+import type { WalletExperiments } from './course'
 import {
   formatAmount,
   paymentFee,
@@ -31,8 +33,11 @@ function flowFrame(
 }
 export function getFlowDefinition(
   kind: FlowKind,
-  input: Simulation
+  input: Simulation,
+  locale: Locale,
+  { custodyModels, recoveryScenarios }: WalletExperiments
 ): FlowDefinition {
+  const t = learnText(locale)
   const status = permissionStatus(input)
   const state = { ...input, permissionDone: status.signed, spent: status.spent }
   const fmt = formatAmount,
@@ -41,140 +46,174 @@ export function getFlowDefinition(
   if (kind === 'payment') {
     const applied = state.tx >= 3
     return {
-      title: 'Trace the request, then the recorded result',
+      title: t('payment.traceRequestThenRecordedResult'),
       nodes: [
-        ['Alice’s wallet', 'Prepares the request', 'wallet'],
-        ['Alice’s signer', 'Key stays private', 'key'],
-        ['Network', 'Checks the request', 'network'],
+        [t('shared.aliceWallet'), t('payment.preparesRequest'), 'wallet'],
+        [t('payment.aliceSigner'), t('payment.keyStaysPrivate'), 'key'],
+        [t('shared.network'), t('payment.checksRequest'), 'network'],
         [
-          'Shared ledger',
-          applied ? 'Transfer recorded' : 'Balances unchanged',
+          t('shared.sharedLedger'),
+          applied ? t('payment.transferRecorded') : t('shared.balancesUnchanged'),
           'ledger',
         ],
         [
-          'Bob’s account',
+          t('payment.bobAccount'),
           `${applied ? fmt(0.4 + state.amount) : '0.4'} ETH`,
           'account',
         ],
       ],
       frames: [
         flowFrame(
-          'Prepare the request',
-          'Alice’s wallet assembles the recipient, amount, network, nonce, and fee settings. This is still an unsigned draft.',
+          t('payment.prepareRequest'),
+          t(
+            'payment.aliceWalletAssemblesRecipientAmount'
+          ),
           0,
-          'Unsigned request',
-          `${fmt(state.amount)} ETH to Bob · fee ${fmt(fee())} ETH`
+          t('payment.unsignedRequest'),
+          t('payment.amountAndFee', fmt(state.amount), fmt(fee()))
         ),
         flowFrame(
-          'Authorize with a signature',
-          'The signer authorizes these transaction details. Only the signed request can leave the signing boundary. The private key does not travel with it.',
+          t('payment.authorizeSignature'),
+          t(
+            'payment.signerAuthorizesTheseTransactionDetails'
+          ),
           1,
-          'Signed request',
-          'Signature attached · private key stays with Alice'
+          t('payment.signedRequest'),
+          t('payment.signatureAttachedPrivateKeyStays')
         ),
         flowFrame(
-          'Broadcast and wait',
-          'The signed request reaches a node and can spread through the network. Pending does not guarantee inclusion; both account balances are still unchanged.',
+          t('payment.broadcastWait'),
+          t(
+            'payment.signedRequestReachesNodeCan'
+          ),
           2,
-          'Pending transaction',
+          t('payment.pendingTransaction'),
           'Alice 2 ETH · Bob 0.4 ETH'
         ),
         flowFrame(
-          'Record the state change',
-          'Assume a valid block includes this successful transfer. Alice pays the amount plus the fee. Bob receives only the transfer amount.',
+          t('payment.recordStateChange'),
+          t(
+            'payment.assumeValidBlockIncludesSuccessful'
+          ),
           3,
-          'Included transaction',
+          t('payment.includedTransaction'),
           `Alice ${fmt(2 - state.amount - fee())} ETH · Bob ${fmt(0.4 + state.amount)} ETH`
         ),
         flowFrame(
-          'Reach finality',
-          'Assume consensus finalizes the containing block. This strengthens settlement; it does not pay Bob a second time.',
+          t('payment.reachFinality'),
+          t(
+            'payment.assumeConsensusFinalizesContainingBlock'
+          ),
           3,
-          'Finalized record',
-          'Same balances · stronger settlement guarantee'
+          t('payment.finalizedRecord'),
+          t('payment.sameBalancesStrongerSettlementGuarantee')
         ),
         flowFrame(
-          'Read the updated record',
-          'Alice’s wallet refreshes its view from the public record. The displayed balance now matches that record. The app never contained the coins.',
+          t('payment.readUpdatedRecord'),
+          t(
+            'payment.aliceWalletRefreshesViewPublic'
+          ),
           0,
-          'Updated wallet view',
+          t('payment.updatedWalletView'),
           `Alice ${fmt(2 - state.amount - fee())} ETH · Bob ${fmt(0.4 + state.amount)} ETH`
         ),
       ],
-      note: 'Illustrative Ethereum transfer. Playback timing does not represent network timing. Replaying resets this example, not a real transaction.',
+      note: t(
+        'payment.illustrativeEthereumTransferPlaybackTiming'
+      ),
     }
   }
   if (kind === 'custody') {
     const m = custodyModels[state.custody]
     const authority = [
-      'Local signing key',
-      'Hardware device',
-      'Account rules',
-      'Custodian',
+      t('custody.localSigningKey'),
+      t('custody.hardwareDevice'),
+      t('shared.accountRules'),
+      t('custody.custodian'),
     ][state.custody]
     const signerBody = [
-      'The software wallet obtains a signature using the locally managed key. The private key remains secret.',
-      'The interface sends the request to a separate device. The user reviews and approves it there; the device returns a signature.',
-      'The configured signers authorize the operation. Its execution must satisfy the smart account’s rules; this is a simplified path, not a particular implementation.',
-      'The service checks the withdrawal request under its policy. If approved, the custodian signs an onchain transaction with authority it controls.',
+      t(
+        'custody.softwareWalletObtainsSignatureUsing'
+      ),
+      t(
+        'custody.interfaceSendsRequestSeparateDevice'
+      ),
+      t(
+        'custody.configuredSignersAuthorizeOperationExecution'
+      ),
+      t(
+        'custody.serviceChecksWithdrawalRequestUnder'
+      ),
     ][state.custody]
     return {
-      title: `Watch the ${m.name.toLowerCase()} path`,
+      title: t('custody.watchPath', m.name.toLowerCase()),
       nodes: [
-        ['Alice', 'Chooses an action', 'account'],
+        ['Alice', t('custody.choosesAction'), 'account'],
         [
-          'Interface',
-          state.custody === 3 ? 'Service login' : 'Prepares request',
+          t('custody.interface'),
+          state.custody === 3 ? t('custody.serviceLogin') : t('custody.preparesRequest'),
           'wallet',
         ],
-        [authority, 'Authorization boundary', 'key'],
-        ['Network', 'Verifies applicable rules', 'network'],
-        ['Ledger', 'Records execution', 'ledger'],
+        [authority, t('custody.authorizationBoundary'), 'key'],
+        [t('shared.network'), t('custody.verifiesApplicableRules'), 'network'],
+        [t('custody.ledger'), t('custody.recordsExecution'), 'ledger'],
       ],
       frames: [
         flowFrame(
-          'Start with an intent',
-          'Alice wants to transfer assets. A button click begins an interface workflow; it is not yet a recorded transfer.',
+          t('custody.startIntent'),
+          t(
+            'custody.aliceWantsTransferAssetsButton'
+          ),
           0,
           'Intent',
-          'No signature · no state change'
+          t('custody.noSignatureNoStateChange')
         ),
         flowFrame(
-          'Prepare or request the action',
+          t('custody.prepareOrRequestAction'),
           state.custody === 3
-            ? 'Alice authenticates to the service and requests a withdrawal. The displayed exchange balance is a service record, separate from the custodian’s onchain accounts.'
-            : 'The interface constructs the request and presents what is being authorized. The interface and signer can be separate tools.',
+            ? t(
+                'custody.aliceAuthenticatesServiceRequestsWithdrawal'
+              )
+            : t(
+                'custody.interfaceConstructsRequestPresentsWhat'
+              ),
           1,
-          'Prepared request',
-          'Balances remain unchanged'
+          t('custody.preparedRequest'),
+          t('custody.balancesRemainUnchanged')
         ),
         flowFrame(
-          'Cross the authorization boundary',
+          t('custody.crossAuthorizationBoundary'),
           signerBody,
           2,
-          'Authorized request',
+          t('custody.authorizedRequest'),
           state.custody === 3
-            ? 'The custodian controls onchain signing'
+            ? t('custody.custodianControlsOnchainSigning')
             : state.custody === 2
-              ? 'Configured authorization rules apply'
-              : 'Signing key stays with the signer'
+              ? t('custody.configuredAuthorizationRulesApply')
+              : t('custody.signingKeyStaysSigner')
         ),
         flowFrame(
-          'Verify before recording',
-          'The authorized action is submitted. Applicable network and account rules must pass before successful execution is recorded. This illustration omits pending time and finality.',
+          t('custody.verifyBeforeRecording'),
+          t(
+            'custody.authorizedActionSubmittedApplicableNetwork'
+          ),
           3,
-          'Submitted operation',
-          'Authorization alone is not settlement'
+          t('custody.submittedOperation'),
+          t('custody.authorizationAloneNotSettlement')
         ),
         flowFrame(
-          'Record the successful outcome',
-          'Assume successful inclusion. The ledger changes. Switching the interface would not, by itself, change who has authority.',
+          t('custody.recordSuccessfulOutcome'),
+          t(
+            'custody.assumeSuccessfulInclusionLedgerChanges'
+          ),
           4,
-          'Recorded result',
+          t('custody.recordedResult'),
           m.authority
         ),
       ],
-      note: 'This is an illustrative successful path. Different wallet, account, and custody models can add checks or use different submission mechanisms.',
+      note: t(
+        'custody.illustrativeSuccessfulPathDifferentWallet'
+      ),
     }
   }
   if (kind === 'permission') {
@@ -183,68 +222,82 @@ export function getFlowDefinition(
       return {
         title:
           type === 0
-            ? 'Watch what connecting shares'
-            : 'Watch what this login signature proves',
+            ? t('permission.watchWhatConnectingShares')
+            : t('permission.watchWhatLoginSignatureProves'),
         nodes: [
-          ['Alice', 'Reviews the request', 'account'],
+          ['Alice', t('permission.reviewsRequest'), 'account'],
           [
-            'Wallet',
-            type === 0 ? 'Shares selected address' : 'Obtains signature',
+            t('permission.wallet'),
+            type === 0 ? t('permission.sharesSelectedAddress') : t('permission.obtainsSignature'),
             'wallet',
           ],
           [
-            'Fictional site',
-            type === 0 ? 'Learns public address' : 'Verifies login proof',
+            t('permission.fictionalSite'),
+            type === 0 ? t('permission.learnsPublicAddress') : t('permission.verifiesLoginProof'),
             'network',
           ],
         ],
         frames: [
           flowFrame(
-            'Read the request',
+            t('permission.readRequest'),
             type === 0
-              ? 'The site asks which public address to connect. It has not requested a token allowance.'
-              : 'The site asks for a signature on the displayed login message, including its domain and nonce.',
+              ? t(
+                  'permission.siteAsksWhichPublicAddress'
+                )
+              : t(
+                  'permission.siteAsksSignatureDisplayedLogin'
+                ),
             0,
             'Request',
             type === 0
-              ? 'Share an address'
-              : 'Sign this particular login message'
+              ? t('permission.shareAddress')
+              : t('permission.signParticularLoginMessage')
           ),
           flowFrame(
-            'Approve only this scope',
+            t('permission.approveOnlyScope'),
             type === 0
-              ? 'The wallet shares the selected address with the site. No spending authority is created by this basic connection.'
-              : 'The signer creates a signature for this particular login request. Do not generalize this to other signed messages.',
+              ? t(
+                  'permission.walletSharesSelectedAddressSite'
+                )
+              : t(
+                  'permission.signerCreatesSignatureParticularLogin'
+                ),
             1,
-            type === 0 ? 'Public address' : 'Login signature',
-            'Onchain token allowance remains 0'
+            type === 0 ? t('shared.publicAddress') : t('permission.loginSignature'),
+            t('permission.onchainTokenAllowanceRemains0')
           ),
           flowFrame(
             type === 0
-              ? 'The site can read public activity'
-              : 'The site verifies the login',
+              ? t('permission.siteCanReadPublicActivity')
+              : t('permission.siteVerifiesLogin'),
             type === 0
-              ? 'The address can reveal balances and activity. The site still needs a separate authorization to spend tokens.'
-              : 'The site checks the signature for this login. This example does not grant token-spending permission.',
+              ? t(
+                  'permission.addressCanRevealBalancesActivity'
+                )
+              : t(
+                  'permission.siteChecksSignatureLoginExample'
+                ),
             2,
-            type === 0 ? 'Connected address' : 'Authenticated session',
-            '100 DEMO · allowance 0 DEMO'
+            type === 0 ? t('permission.connectedAddress') : t('permission.authenticatedSession'),
+            t('permission.zeroAllowance')
           ),
         ],
-        note: 'No tokens move in this path. Request content determines authority; a familiar-looking button is not enough.',
+        note: t(
+          'permission.noTokensMoveInPath'
+        ),
       }
     const permit = type === 3
     return {
       title: permit
-        ? 'A gas-free signature can become onchain authority'
-        : 'Approval now, spending later',
+        ? t('permission.gasFreeSignatureCanBecome')
+        : t('permission.approvalNowSpendingLater'),
       nodes: [
-        ['Alice’s wallet', 'Reviews the scope', 'wallet'],
-        ['Signer', 'Authorizes permission', 'key'],
-        ['Token contract', 'Stores allowance', 'ledger'],
-        ['Spender', 'Uses permission', 'network'],
+        [t('shared.aliceWallet'), t('permission.reviewsScope'), 'wallet'],
+        [t('permission.signer'), t('permission.authorizesPermission'), 'key'],
+        [t('permission.tokenContract'), t('permission.storesAllowance'), 'ledger'],
+        [t('permission.spender'), t('permission.usesPermission'), 'network'],
         [
-          'Token records',
+          t('permission.tokenRecords'),
           state.spent ? 'Alice: 90 DEMO' : 'Alice: 100 DEMO',
           'account',
         ],
@@ -252,145 +305,171 @@ export function getFlowDefinition(
       frames: permit
         ? [
             flowFrame(
-              'Inspect the permit',
-              'Read the token, spender, amount, domain, and expiry. This example grants up to 100 DEMO; it is not a sign-in request.',
+              t('permission.inspectPermit'),
+              t(
+                'permission.readTokenSpenderAmountDomain'
+              ),
               0,
-              'Permit request',
-              'Allowance 0 · Alice 100 DEMO'
+              t('permission.permitRequest'),
+              t('permission.allowance0Alice100Demo')
             ),
             flowFrame(
-              'Review what it authorizes',
-              'A permit allows a later onchain allowance update. A signature without an immediate fee can still grant valuable authority.',
+              t('permission.reviewWhatItAuthorizes'),
+              t(
+                'permission.permitAllowsLaterOnchainAllowance'
+              ),
               0,
-              'Permission to be signed',
-              'No signature yet · no allowance'
+              t('permission.permissionBeSigned'),
+              t('permission.noSignatureYetNoAllowance')
             ),
             flowFrame(
-              'Sign away from the chain',
-              'The signer creates a permit signature. The current onchain allowance is still zero. Another party can submit this valid permit.',
+              t('permission.signAwayChain'),
+              t(
+                'permission.signerCreatesPermitSignatureCurrent'
+              ),
               1,
-              'Signed permit',
-              'No onchain change yet'
+              t('permission.signedPermit'),
+              t('permission.noOnchainChangeYet')
             ),
             flowFrame(
-              'Submit the permit',
-              'Assume the token contract accepts the valid permit before expiry. It records the allowance and consumes the permit nonce. No tokens have moved.',
+              t('permission.submitPermit'),
+              t(
+                'permission.assumeTokenContractAcceptsValid'
+              ),
               2,
-              'Allowance recorded',
-              '100 DEMO allowance · Alice 100 DEMO'
+              t('shared.allowanceRecorded'),
+              t('permission.fullAllowance')
             ),
             flowFrame(
-              'Use the allowance',
-              'The spender transfers 10 DEMO under the recorded permission. In this finite-allowance model, 90 DEMO and 90 allowance remain.',
+              t('permission.useAllowance'),
+              t(
+                'permission.spenderTransfers10DemoUnder'
+              ),
               4,
-              '10 DEMO transferred',
-              'Consumed permit cannot be replayed'
+              t('permission.transferComplete'),
+              t('permission.consumedPermitCannotBeReplayed')
             ),
           ]
         : [
             flowFrame(
-              'Inspect the approval',
-              'Read the token and the spender, not only the website name. The requested allowance is 100 DEMO.',
+              t('permission.inspectApproval'),
+              t(
+                'permission.readTokenSpenderNotOnly'
+              ),
               0,
-              'Approval request',
-              'Allowance 0 · Alice 100 DEMO'
+              t('permission.approvalRequest'),
+              t('permission.allowance0Alice100Demo')
             ),
             flowFrame(
-              'Review the authorization',
-              'Alice is about to authorize a token-contract update. The approval is not itself a swap or payment.',
+              t('permission.reviewAuthorization'),
+              t(
+                'permission.aliceAboutAuthorizeTokenContract'
+              ),
               1,
-              'Approval to authorize',
-              'No recorded permission yet'
+              t('permission.approvalAuthorize'),
+              t('permission.noRecordedPermissionYet')
             ),
             flowFrame(
-              'Record the allowance',
-              'Assume the approval transaction is signed and successfully included. The token contract records 100 DEMO of allowance. Alice still has all 100 DEMO.',
+              t('permission.recordAllowance'),
+              t(
+                'permission.assumeApprovalTransactionSignedSuccessfully'
+              ),
               2,
-              'Permission recorded',
-              'Alice 100 DEMO · allowance 100'
+              t('permission.permissionRecorded'),
+              t('permission.alice100DemoAllowance100')
             ),
             flowFrame(
-              'Spend under that permission',
-              'The spender later transfers 10 DEMO. This is a separate action using the allowance, not a new approval from Alice.',
+              t('permission.spendUnderPermission'),
+              t(
+                'permission.spenderLaterTransfers10Demo'
+              ),
               4,
-              '10 DEMO transferred',
-              'Alice 90 DEMO · allowance 90'
+              t('permission.transferComplete'),
+              t('permission.alice90DemoAllowance90')
             ),
           ],
-      note: 'Fictional token and spender. Stage changes restart or advance this independent simulation; they never reverse a real approval or transfer.',
+      note: t(
+        'permission.fictionalTokenSpenderStageChanges'
+      ),
     }
   }
   const r = recoveryScenarios[state.recovery],
     i = state.recovery
   const event = [
-    'App deleted',
-    'Backup lost',
-    'Device and backup lost',
-    'Phrase exposed',
-    'Address shared',
-    'Hardware device lost',
+    t('recovery.appDeleted'),
+    t('recovery.backupLost'),
+    t('recovery.deviceBackupLost'),
+    t('recovery.phraseExposed'),
+    t('recovery.addressShared'),
+    t('recovery.hardwareDeviceLost'),
   ][i]
   return {
-    title: 'Follow the failure, then the recovery boundary',
+    title: t('recovery.followFailureThenRecoveryBoundary'),
     nodes: [
       [
-        i === 5 ? 'Hardware signer' : 'Wallet interface',
+        i === 5 ? t('shared.hardwareSigner') : t('recovery.walletInterface'),
         flowStep('recovery') >= 1 && (i === 0 || i === 5)
-          ? 'Access method unavailable'
+          ? t('recovery.accessMethodUnavailable')
           : i === 5
-            ? 'Device used for signing'
-            : 'One access method',
+            ? t('recovery.deviceUsedSigning')
+            : t('recovery.oneAccessMethod'),
         i === 5 ? 'key' : 'wallet',
       ],
       [
-        'Recovery material',
+        t('recovery.recoveryMaterial'),
         flowStep('recovery') >= 1 && (i === 1 || i === 2)
-          ? 'Backup unavailable'
+          ? t('shared.backupUnavailable')
           : flowStep('recovery') >= 1 && i === 3
-            ? 'Secret exposed'
-            : 'Recovery backup',
+            ? t('shared.secretExposed')
+            : t('recovery.recoveryBackup'),
         'key',
       ],
-      ['Signing authority', 'Who can act?', 'account'],
-      ['Network record', '2 ETH remains recorded', 'ledger'],
+      [t('recovery.signingAuthority'), t('recovery.whoCanAct'), 'account'],
+      [t('recovery.networkRecord'), t('recovery.originalBalanceRecorded'), 'ledger'],
     ],
     frames: [
       flowFrame(
-        'Begin with the account',
-        'Alice starts with 2 ETH in a simple self-custody account. The interface, recovery material, signing authority, and asset record are separate.',
+        t('recovery.beginAccount'),
+        t(
+          'recovery.aliceStarts2EthIn'
+        ),
         0,
-        'Starting point',
-        'Alice controls the account'
+        t('recovery.startingPoint'),
+        t('recovery.aliceControlsAccount')
       ),
       flowFrame(
         event,
         r.body,
         i === 0 || i === 5 ? 0 : 1,
-        'Changed assumption',
+        t('recovery.changedAssumption'),
         event
       ),
       flowFrame(
-        'Trace the signing authority',
+        t('recovery.traceSigningAuthority'),
         r.access + '. ' + r.security + '.',
         2,
-        'Control after the event',
+        t('recovery.controlAfterEvent'),
         r.access
       ),
       flowFrame(
-        'Check the asset record',
-        'This event alone does not transfer or erase ETH. The record can remain visible even when access is lost or authority is compromised.',
+        t('recovery.checkAssetRecord'),
+        t(
+          'recovery.eventAloneDoesNotTransfer'
+        ),
         3,
-        'Network record',
+        t('recovery.networkRecord'),
         r.record
       ),
       flowFrame(
-        'Identify the available path',
+        t('recovery.identifyAvailablePath'),
         r.outcome,
         i === 2 ? 2 : i === 3 ? 1 : 2,
         'Outcome',
         r.title
       ),
     ],
-    note: 'Each recovery scenario starts independently. The exposure scenario stops before any attacker transfer; an unchanged balance does not mean the account is safe.',
+    note: t(
+      'recovery.eachRecoveryScenarioStartsIndependently'
+    ),
   }
 }

@@ -1,14 +1,17 @@
 'use client'
 
+import { learnText } from '@/i18n/learn-text'
+import { LearnLocaleContext, WalletCourseContext } from './learn-locale'
+
 import { learnMessages } from '@/i18n/learn'
 
 import type { Locale } from '@/lib/locale'
 import { SectionMark } from '@/components/section-mark'
 import { useEffect, useRef, useState } from 'react'
 import { Check, ArrowRight, BookOpen } from 'lucide-react'
-import { lessonHref, parseLessonHash } from '@/data/learn/curriculum'
-import { curriculumByLocale } from '@/data/learn/localized-curriculum'
-import { sources } from '@/data/learn/sources'
+import { lessonHref, parseLessonHash } from '@/data/learn/lesson-routes'
+import type { curriculumByLocale } from '@/data/learn/curriculum'
+import { sourcesForLocale } from '@/data/learn/sources'
 import type { CourseLesson } from '@/data/learn/lesson-types'
 import { NativeSelect } from '@/components/ui/native-select'
 import { KnowledgeCheck, type QuizState } from './knowledge-check'
@@ -17,18 +20,33 @@ import { WalletLesson } from './wallet-lesson'
 import { useCourseProgress, blankQuiz } from './use-course-progress'
 const button =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:opacity-50'
-export function LearnExperience({ locale }: { locale: Locale }) {
+type LearnExperienceProps = {
+  locale: Locale
+  curriculum: (typeof curriculumByLocale)[Locale]
+}
+
+export function LearnExperience({ locale, curriculum }: LearnExperienceProps) {
+  return (
+    <LearnLocaleContext.Provider value={locale}>
+      <CourseContent locale={locale} curriculum={curriculum} />
+    </LearnLocaleContext.Provider>
+  )
+}
+
+function CourseContent({ locale, curriculum }: LearnExperienceProps) {
   const copy = learnMessages[locale]
-  const { courseChapters, courseOrder, lessonById } = curriculumByLocale[locale]
+  const t = learnText(locale)
+  const sources = sourcesForLocale(locale)
+  const { courseChapters, courseOrder, lessonById, wallet } = curriculum
   const [selected, setSelected] = useState<string | null>(null)
-  const { progress, ready, persistent, setQuiz, setLast } = useCourseProgress()
+  const { progress, ready, persistent, setQuiz, setLast } = useCourseProgress(courseOrder)
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    const sync = () => setSelected(parseLessonHash(location.hash))
+    const sync = () => setSelected(parseLessonHash(location.hash, lessonById))
     sync()
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
-  }, [])
+  }, [lessonById])
   useEffect(() => {
     if (ready && selected) setLast(selected)
   }, [ready, selected, setLast])
@@ -54,10 +72,12 @@ export function LearnExperience({ locale }: { locale: Locale }) {
   if (selected === 'wallet-lesson')
     return (
       <>
-        <WalletLesson
-          quiz={progress.quizzes['wallet-lesson'] ?? blankQuiz}
-          onQuizChange={(value) => setQuiz('wallet-lesson', value)}
-        />
+        <WalletCourseContext.Provider value={wallet}>
+          <WalletLesson
+            quiz={progress.quizzes['wallet-lesson'] ?? blankQuiz}
+            onQuizChange={(value) => setQuiz('wallet-lesson', value)}
+          />
+        </WalletCourseContext.Provider>
         <div className="mx-auto max-w-5xl px-5 py-8">
           <a href={lessonHref('accounts-recovery')} className={button}>
             {copy.continueWallet} <ArrowRight size={16} />
@@ -78,9 +98,9 @@ export function LearnExperience({ locale }: { locale: Locale }) {
               {copy.overview}
             </a>
             <h2 className="mt-8 text-xl font-semibold tracking-tight">
-              {courseChapters[lesson.chapter].title}
+              {copy.chapters[courseChapters[lesson.chapter].key].title}
             </h2>
-            <nav aria-label="Chapter lessons" className="mt-5 grid gap-1">
+            <nav aria-label={t('course.chapterLessons')} className="mt-5 grid gap-1">
               {courseChapters[lesson.chapter].lessons.map((item) => (
                 <a
                   key={item.id}
@@ -90,7 +110,7 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                 >
                   <span className="min-w-0 flex-1">{item.title}</span>
                   {progress.quizzes[item.id]?.completed && (
-                    <Check size={16} aria-label="Completed" />
+                    <Check size={16} aria-label={t('course.completed')} />
                   )}
                 </a>
               ))}
@@ -98,9 +118,7 @@ export function LearnExperience({ locale }: { locale: Locale }) {
             <p className="mt-7 border-t border-border pt-5 text-xs leading-6 text-muted-foreground">
               {copy.completedLessons(complete)}
               <br />
-              {persistent
-                ? copy.saved
-                : copy.temporary}
+              {persistent ? copy.saved : copy.temporary}
             </p>
           </aside>
           <div className="min-w-0">
@@ -116,7 +134,7 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                 }}
               >
                 {courseChapters.map((chapter) => (
-                  <optgroup key={chapter.title} label={chapter.title}>
+                  <optgroup key={chapter.key} label={copy.chapters[chapter.key].title}>
                     {chapter.lessons.map((item) => (
                       <option key={item.id} value={item.id}>
                         {item.title}
@@ -157,7 +175,7 @@ export function LearnExperience({ locale }: { locale: Locale }) {
               setQuiz={(value) => setQuiz(lesson.id, value)}
             />
             <nav
-              aria-label="Course lesson navigation"
+              aria-label={t('course.courseLessonNavigation')}
               className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6"
             >
               {index > 0 ? (
@@ -169,7 +187,7 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                 </a>
               ) : (
                 <a href="#overview" className="text-sm text-primary">
-                  ← Overview
+                  {t('course.overview')}
                 </a>
               )}
               {index < courseOrder.length - 1 ? (
@@ -177,11 +195,13 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                   href={lessonHref(courseOrder[index + 1].id)}
                   className={`${button} max-w-full`}
                 >
-                  Next lesson <ArrowRight size={16} />
+                  {t('course.nextLesson')}
+                  <ArrowRight size={16} />
                 </a>
               ) : (
                 <a href="#overview" className={button}>
-                  Review your learning path <ArrowRight size={16} />
+                  {t('course.reviewYourLearningPath')}
+                  <ArrowRight size={16} />
                 </a>
               )}
             </nav>
@@ -207,9 +227,7 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                 href={lessonHref(progress.last ?? courseOrder[0].id)}
                 className={`${button} mt-7`}
               >
-                {progress.last
-                  ? copy.continue
-                  : copy.start}
+                {progress.last ? copy.continue : copy.start}
                 <ArrowRight size={16} />
               </a>
               <p className="mt-5 text-sm text-muted-foreground">
@@ -243,10 +261,10 @@ export function LearnExperience({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="grid gap-12 min-[900px]:grid-cols-[minmax(0,1fr)_250px]">
-            <section aria-label="Course syllabus" className="min-w-0">
+            <section aria-label={t('course.courseSyllabus')} className="min-w-0">
               {courseChapters.map((chapter, i) => (
                 <details
-                  key={chapter.title}
+                  key={chapter.key}
                   className="group border-b border-border py-6"
                   open={
                     i === 0 ||
@@ -261,10 +279,10 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                     </span>
                     <div className="flex-1">
                       <h3 className="text-lg font-semibold tracking-tight">
-                        {chapter.title}
+                        {copy.chapters[chapter.key].title}
                       </h3>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                        {chapter.description}
+                        {copy.chapters[chapter.key].description}
                       </p>
                     </div>
                     <span className="pt-1 text-xs text-muted-foreground">
@@ -288,7 +306,7 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                             <Check
                               size={16}
                               className="shrink-0 text-emerald-600"
-                              aria-label="Completed"
+                              aria-label={t('course.completed')}
                             />
                           ) : (
                             <ArrowRight
@@ -307,31 +325,32 @@ export function LearnExperience({ locale }: { locale: Locale }) {
               <div>
                 <BookOpen size={24} className="mb-4 text-primary" />
                 <h3 className="text-base font-semibold text-foreground">
-                  Learn by explaining.
+                  {t('course.learnExplaining')}
                 </h3>
                 <p className="mt-2">
-                  Read the mechanism, step through an example, then make a
-                  prediction. Check your reasoning and revisit the explanation
-                  when needed.
+                  {t(
+                    'course.readMechanismStepThroughExample'
+                  )}
                 </p>
               </div>
               <div>
                 <h3 className="text-base font-semibold text-foreground">
-                  One connected course.
+                  {t('course.oneConnectedCourse')}
                 </h3>
                 <p className="mt-2">
-                  Start with shared records, then learn authority, settlement,
-                  applications, and the dependencies behind them. Every lesson
-                  is available.
+                  {t(
+                    'course.startSharedRecordsThenLearn'
+                  )}
                 </p>
               </div>
               <div>
                 <h3 className="text-base font-semibold text-foreground">
-                  Go deeper when you choose.
+                  {t('course.goDeeperWhenYouChoose')}
                 </h3>
                 <p className="mt-2">
-                  Original explanations are paired with primary references and
-                  optional courses. External resources are supplementary.
+                  {t(
+                    'course.originalExplanationsPairedPrimaryReferences'
+                  )}
                 </p>
                 <a
                   href={sources.mit.url}
@@ -339,19 +358,23 @@ export function LearnExperience({ locale }: { locale: Locale }) {
                   rel="noopener noreferrer"
                   className="mt-3 block text-primary underline underline-offset-4"
                 >
-                  MIT: Blockchain and Money ↗
+                  {t('course.mitBlockchainMoney')}
                 </a>
                 <p className="mt-1 text-xs leading-6">
-                  Historical 2018 lecture course. Useful for foundations;
-                  current protocol details differ.
+                  {t(
+                    'course.historical2018LectureCourseUseful'
+                  )}
                 </p>
               </div>
               <p className="border-t border-border pt-5 text-xs leading-6">
                 {persistent
-                  ? 'Progress is saved locally in this browser.'
-                  : 'Local storage is unavailable; progress is temporary.'}{' '}
-                All simulations are fictional. No wallet, funds, or personal
-                information are needed.
+                  ? t('course.progressSavedLocallyInBrowser')
+                  : t(
+                      'course.localStorageUnavailableProgressTemporary'
+                    )}{' '}
+                {t(
+                  'course.allSimulationsFictionalNoWallet'
+                )}
               </p>
             </aside>
           </div>
@@ -372,6 +395,8 @@ function LessonBody({
   setQuiz: (value: QuizState) => void
 }) {
   const copy = learnMessages[locale]
+  const t = learnText(locale)
+  const sources = sourcesForLocale(locale)
   return (
     <article>
       {lesson.sections.map((section, i) => (
@@ -397,24 +422,21 @@ function LessonBody({
         {lesson.takeaway}
       </div>
       <section className="my-8 max-w-[72ch]">
-        <h2 className="text-xl font-semibold tracking-tight">
-          {copy.explain}
-        </h2>
+        <h2 className="text-xl font-semibold tracking-tight">{copy.explain}</h2>
         <p className="mt-3 text-[15px] leading-8 text-muted-foreground">
           {lesson.transfer}
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Make your prediction before checking the example. No submission is
-          needed.
+          {t(
+            'course.makeYourPredictionBeforeChecking'
+          )}
         </p>
       </section>
       <section
-        aria-label="Lesson understanding checks"
+        aria-label={t('course.lessonUnderstandingChecks')}
         className="my-10 border-t border-border pt-8"
       >
-        <h2 className="text-2xl font-semibold tracking-tight">
-          {copy.check}
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight">{copy.check}</h2>
         <KnowledgeCheck
           locale={locale}
           questions={lesson.questions}
@@ -425,12 +447,11 @@ function LessonBody({
         />
       </section>
       <section className="border-t border-border pt-8">
-        <h2 className="text-xl font-semibold tracking-tight">
-          {copy.sources}
-        </h2>
+        <h2 className="text-xl font-semibold tracking-tight">{copy.sources}</h2>
         <p className="mt-2 text-xs leading-6 text-muted-foreground">
-          Sources reviewed December 2, 2026. Examples simplify mechanics and use
-          invented values. Deployment-specific rules and parameters can change.
+          {t(
+            'course.sourcesReviewedDecember22026'
+          )}
         </p>
         <ul className="mt-5 grid gap-5">
           {lesson.resources.map((id) => {

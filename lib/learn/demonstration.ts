@@ -1,3 +1,4 @@
+import type { LearnText } from '../../i18n/learn-text'
 import type { Demonstration } from '../../data/learn/lesson-types'
 export function swapResult(input: number) {
   const x = 100 + input,
@@ -15,7 +16,8 @@ const number = (value: number) =>
   value.toLocaleString('en-US', { maximumFractionDigits: 2 })
 export function demonstrationAt(
   demo: Demonstration,
-  input: number
+  input: number,
+  t: LearnText
 ): Demonstration {
   return {
     ...demo,
@@ -28,10 +30,10 @@ export function demonstrationAt(
           values: [
             done ? `${number(r.x)} X` : '100 X',
             done ? `${number(r.y)} Y` : '1,000 Y',
-            done ? `${number(r.output)} Y` : `${input} X selected`,
+            done ? `${number(r.output)} Y` : t('demo.selectedSwapAmount', input),
             done
-              ? `${number(index === 3 ? r.spot : r.average)} Y per X`
-              : 'Initial price 10',
+              ? t('demo.swapPrice', number(index === 3 ? r.spot : r.average))
+              : t('demo.initialPrice10'),
           ],
         }
       }
@@ -44,8 +46,8 @@ export function demonstrationAt(
           status:
             index >= 2
               ? factor < 1
-                ? 'Eligible for liquidation'
-                : 'Above liquidation threshold'
+                ? t('shared.eligibleLiquidation')
+                : t('demo.aboveLiquidationThreshold')
               : frame.status,
         }
       }
@@ -56,8 +58,8 @@ export function demonstrationAt(
           values: [
             '21,000 gas',
             `${input} gwei`,
-            index >= 2 ? `${fee.toFixed(6)} ETH` : 'Not calculated',
-            index >= 2 ? `${(0.25 + fee).toFixed(6)} ETH` : 'Not calculated',
+            index >= 2 ? `${fee.toFixed(6)} ETH` : t('demo.notCalculated'),
+            index >= 2 ? `${(0.25 + fee).toFixed(6)} ETH` : t('demo.notCalculated'),
           ],
         }
       }
@@ -68,21 +70,21 @@ export function demonstrationAt(
           values: [
             String(input),
             '100',
-            `${result.turnout} / 200 turnout`,
+            t('demo.voteTurnout', result.turnout),
             index < 2
-              ? 'Voting open'
+              ? t('demo.votingOpen')
               : result.passed
                 ? index === 3
-                  ? 'Queued; not executed'
-                  : 'Vote passed'
-                : 'Not passed',
+                  ? t('demo.queuedNotExecuted')
+                  : t('demo.votePassed')
+                : t('demo.notPassed'),
           ],
           status:
             index < 2
               ? frame.status
               : result.passed
-                ? 'Quorum + majority met'
-                : 'Quorum or majority failed',
+                ? t('demo.quorumMajorityMet')
+                : t('demo.quorumOrMajorityFailed'),
         }
       }
       return frame

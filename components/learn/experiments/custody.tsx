@@ -1,13 +1,15 @@
 'use client'
+import { useLearnLocale, useWalletCourse } from '../learn-locale'
 import { learnClass } from '../styles'
 
 import { scenarioChoice, type ExperimentProps } from './types'
-import { custodyModels } from '@/data/learn/course'
 import { ChoiceGroup } from '../choice-group'
 
 import { FlowExperiment } from '../flow-experiment'
 
 export function CustodyExperiment({ state, dispatch }: ExperimentProps) {
+  const { t } = useLearnLocale()
+  const { custodyModels } = useWalletCourse()
   const choose = scenarioChoice(dispatch)
   const model = custodyModels[state.custody]
   return (
@@ -20,15 +22,15 @@ export function CustodyExperiment({ state, dispatch }: ExperimentProps) {
       <FlowExperiment kind="custody" state={state} dispatch={dispatch} />
       <dl className={learnClass('control-facts')}>
         <div>
-          <dt>Who authorizes?</dt>
+          <dt>{t('custody.whoAuthorizes')}</dt>
           <dd>{model.control}</dd>
         </div>
         <div>
-          <dt>How is access recovered?</dt>
+          <dt>{t('custody.howAccessRecovered')}</dt>
           <dd>{model.recovery}</dd>
         </div>
         <div>
-          <dt>What must you rely on?</dt>
+          <dt>{t('custody.whatMustYouRely')}</dt>
           <dd>{model.dependency}</dd>
         </div>
       </dl>

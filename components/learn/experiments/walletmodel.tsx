@@ -1,12 +1,14 @@
 'use client'
+import { useLearnLocale, useWalletCourse } from '../learn-locale'
 import { learnClass } from '../styles'
 
 import { scenarioChoice, type ExperimentProps } from './types'
-import { modelParts } from '@/data/learn/course'
 import { WalletDiagram } from '../diagrams/wallet-diagram'
 import { ChoiceGroup } from '../choice-group'
 
 export function WalletModelExperiment({ state, dispatch }: ExperimentProps) {
+  const { t } = useLearnLocale()
+  const { modelParts } = useWalletCourse()
   const choose = scenarioChoice(dispatch)
   const part = modelParts[state.model]
   return (
@@ -20,7 +22,7 @@ export function WalletModelExperiment({ state, dispatch }: ExperimentProps) {
             className={learnClass('compact-svg')}
             viewBox="0 0 600 370"
             role="img"
-            aria-label="Interface, signing authority, and public record"
+            aria-label={t('walletModel.interfaceSigningAuthorityPublicRecord')}
           >
             <WalletDiagram state={state} mode="concept" />
           </svg>
@@ -30,7 +32,7 @@ export function WalletModelExperiment({ state, dispatch }: ExperimentProps) {
         labels={modelParts.map((p) => p.label)}
         current={state.model}
         onChange={(i) => choose('model', i)}
-        label="Explore the roles"
+        label={t('walletModel.exploreRoles')}
       />
       <div className={learnClass('explanation')} role="status">
         <h3>{part.title}</h3>

@@ -1,3 +1,4 @@
+import { useLearnLocale } from '../learn-locale'
 import { learnClass } from '../styles'
 import {
   formatAmount as fmt,
@@ -21,6 +22,7 @@ export function WalletDiagram({
   mode?: 'payment' | 'recovery' | 'concept'
   reducedMotion?: boolean
 }) {
+  const { t } = useLearnLocale()
   const concept = mode === 'concept',
     recovery = mode === 'recovery',
     animate = !concept && !recovery
@@ -43,10 +45,10 @@ export function WalletDiagram({
     <>
       <path className={learnClass('private-boundary')} d="M260 42V342" />
       <Text x={31} y={29} className={learnClass('diagram-zone')}>
-        ALICE’S PRIVATE TOOLS
+        {t('walletDiagram.aliceSPrivateTools')}
       </Text>
       <Text x={303} y={29} className={learnClass('diagram-zone')}>
-        PUBLIC NETWORK RECORD
+        {t('walletDiagram.publicNetworkRecord')}
       </Text>
       {animate && step === 1 && <Route path={sign} />}
       {animate && step === 2 && <Route path={send} />}
@@ -61,10 +63,10 @@ export function WalletDiagram({
         <path className={learnClass('diagram-divider')} d="M29 96H199" />
         <Icon name="wallet" x={44} y={72} size={18} />
         <Text x={71} y={86} className={learnClass('diagram-label')}>
-          Wallet app
+          {t('walletDiagram.walletApp')}
         </Text>
         <Text x={46} y={120} className={learnClass('diagram-small')}>
-          {concept || recovery ? 'Alice · read only' : 'Alice · Ethereum'}
+          {concept || recovery ? t('walletDiagram.aliceReadOnly') : 'Alice · Ethereum'}
         </Text>
         {read ? (
           <ChangingValue
@@ -100,9 +102,9 @@ export function WalletDiagram({
           )}
         >
           {included && !read
-            ? 'Not refreshed yet'
+            ? t('walletDiagram.notRefreshedYet')
             : concept || recovery
-              ? 'A view of the ledger'
+              ? t('walletDiagram.viewLedger')
               : `${fmt(state.amount)} ETH → Bob`}
         </Text>
       </g>
@@ -123,14 +125,14 @@ export function WalletDiagram({
           y={287}
           className={learnClass('diagram-label signer-title')}
         >
-          {r === 5 && recovery ? 'Hardware signer' : 'Private signer'}
+          {r === 5 && recovery ? t('shared.hardwareSigner') : t('walletDiagram.privateSigner')}
         </Text>
         <Text x={47} y={315} className={learnClass('diagram-small')}>
           {signerGone
-            ? 'Signing unavailable'
+            ? t('walletDiagram.signingUnavailable')
             : recovery && r === 0 && event
-              ? 'Recover from backup'
-              : 'Key never leaves here'}
+              ? t('walletDiagram.recoverBackup')
+              : t('walletDiagram.keyNeverLeavesHere')}
         </Text>
       </g>
       {animate && step >= 1 && (
@@ -157,10 +159,10 @@ export function WalletDiagram({
             anchor="middle"
           >
             {backupGone
-              ? 'Backup unavailable'
+              ? t('shared.backupUnavailable')
               : exposed
-                ? 'Secret exposed'
-                : 'Backup retained'}
+                ? t('shared.secretExposed')
+                : t('walletDiagram.backupRetained')}
           </Text>
         </g>
       )}
@@ -177,7 +179,7 @@ export function WalletDiagram({
           className={learnClass('diagram-label')}
           anchor="middle"
         >
-          Relay &amp; verify
+          {t('walletDiagram.relayVerify')}
         </Text>
         <circle className={learnClass('peer-dot')} cx="374" cy="64" r="5" />
         <circle className={learnClass('peer-dot')} cx="471" cy="55" r="5" />
@@ -195,7 +197,7 @@ export function WalletDiagram({
         />
         <Icon name="ledger" x={340} y={183} size={21} />
         <Text x={369} y={199} className={learnClass('diagram-label')}>
-          Shared ledger
+          {t('shared.sharedLedger')}
         </Text>
         <Text x={340} y={244} className={learnClass('diagram-label')}>
           Alice
@@ -229,7 +231,7 @@ export function WalletDiagram({
           </>
         )}
         <Text x={340} y={322} className={learnClass('diagram-small')}>
-          {included ? 'Balances after execution' : 'Balances unchanged'}
+          {included ? t('walletDiagram.balancesAfterExecution') : t('shared.balancesUnchanged')}
         </Text>
       </g>
       {animate && step === 3 && (
@@ -251,7 +253,7 @@ export function WalletDiagram({
             className={learnClass('diagram-small')}
             anchor="middle"
           >
-            Finalized
+            {t('shared.finalized')}
           </Text>
         </g>
       )}
@@ -295,7 +297,7 @@ export function WalletDiagram({
             className={learnClass('diagram-small')}
             anchor="middle"
           >
-            Authority compromised
+            {t('walletDiagram.authorityCompromised')}
           </Text>
         </g>
       )}
