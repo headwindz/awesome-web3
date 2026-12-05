@@ -17,6 +17,10 @@ A prover produces cryptographic evidence that a batch follows the rules represen
 
 The proof's statement, data availability, and upgrade controls determine different assurances. A rollup may publish the data required to reconstruct balances even though it uses a zero-knowledge proof system. Privacy depends on the complete system, including which inputs and transaction details it makes public.
 
+## Where proof checking and user data fit together
+
+A batch of transfers updates balances on the rollup. Its proof can establish that the new balances follow the rules, and available state data lets others reconstruct the information they need to interact with it. A validity proof can be used for correctness even when ordinary transaction details are public.
+
 ## How it works
 
 1. **Execute a batch**: The rollup processes a group of transactions and computes an updated state.

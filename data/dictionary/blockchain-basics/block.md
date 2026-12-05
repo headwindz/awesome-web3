@@ -16,6 +16,10 @@ A block header gives other nodes a compact way to refer to the block and check i
 
 Imagine two producers building on the same parent with different sets of payments. Each block can satisfy the rules on its own. Nodes might see different candidates first, then converge as more work or votes arrive. An explorer uses a block hash to identify the exact block even if the accepted block at that height changes.
 
+## Reading a block in an explorer
+
+A block page typically shows a height, a hash and a list of transactions. The height places the block in the chain, and the hash identifies that particular block. If two competing blocks are produced at the same height, their hashes distinguish them while nodes determine which branch to follow.
+
 ## Further reading
 
 - [Bitcoin block header reference](https://developer.bitcoin.org/reference/block_chain.html#block-headers)

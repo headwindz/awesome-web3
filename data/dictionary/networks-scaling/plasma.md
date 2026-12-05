@@ -16,6 +16,10 @@ A Plasma child chain can post commitments to Ethereum while much of its transact
 
 An operator withholding transaction data makes it difficult for other users to reconstruct a child chain's history. Rollup designs use a data-availability arrangement intended to let independent parties reconstruct relevant state. Each scaling design chooses where to hold data and how users can protect their claims.
 
+## Why exits matter in a Plasma design
+
+Imagine a child chain with a commitment recorded on Ethereum. A user who wants to withdraw needs evidence of their entitlement under the exit rules. The design relies on data and monitoring assumptions because a commitment is small and does not itself deliver every child-chain transaction.
+
 ## Further reading
 
 - [Ethereum Plasma chains](https://ethereum.org/developers/docs/scaling/plasma/)

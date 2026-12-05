@@ -17,6 +17,10 @@ A sequencer receives transactions and chooses an execution order within the prot
 
 The effect of a sequencer outage depends on whether users can submit through an alternate path and how that path is enforced. Check how forced inclusion works and what information remains available. A sequencer receipt is evidence of a stage in processing and can precede stronger settlement evidence.
 
+## What a quick acknowledgement means
+
+When a rollup sequencer accepts your transaction, the app may show a result shortly after ordering. The batch and its commitments can reach layer 1 later. The acknowledgement is useful for progress, and its guarantees depend on the rollup's rules for confirmation, settlement and fallback submission.
+
 ## Further reading
 
 - [Ethereum optimistic rollup guide](https://ethereum.org/developers/docs/scaling/optimistic-rollups/)

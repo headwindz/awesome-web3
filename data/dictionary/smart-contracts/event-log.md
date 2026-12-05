@@ -17,6 +17,10 @@ A contract can emit an event during execution with indexed topics and other enco
 
 The log carries information declared by its emitting contract. A token-like event can be emitted by different contracts, so check the emitter and ABI. Logs can also be displaced by a chain reorganization. Applications that act on an event should account for the settlement status of the underlying block.
 
+## Following a transfer into an explorer
+
+A token contract updates balances and emits a Transfer event during a successful transaction. An indexer reads that event and uses it to build an address's activity feed. The event helps observers track what the contract reported. A balance query reads the contract's current state directly.
+
 ## Further reading
 
 - [Ethereum JSON-RPC transaction receipt reference](https://ethereum.org/developers/docs/apis/json-rpc/#eth_gettransactionreceipt)

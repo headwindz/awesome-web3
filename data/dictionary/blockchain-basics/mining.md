@@ -16,6 +16,10 @@ A miner has no shortcut to a winning hash. It changes candidate data, computes t
 
 If more mining capacity arrives while the target stays fixed, the network will usually find blocks faster for a while. Bitcoin periodically adjusts the difficulty using observed block timings. Each machine still faces a lottery on every attempt. The adjustment affects the expected rate for the network and does not schedule when any individual block will appear.
 
+## Why miners join pools
+
+An individual miner can do valid work for months without finding a block. A mining pool combines work from many miners and can pay members according to contributed shares. The pool smooths out payment timing, with payout rules and any fees set by the operator.
+
 ## Further reading
 
 - [Bitcoin mining guide](https://developer.bitcoin.org/devguide/mining.html)

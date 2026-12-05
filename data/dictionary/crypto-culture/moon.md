@@ -20,6 +20,10 @@ A last trade at a high price can occur in a small pool where larger sales would 
 
 A message saying the launch will moon can express hope about early trades. A reply saying it already mooned usually refers to a past move over some interval. To interpret either, ask which asset, trading venue, price reference, and period are being discussed.
 
+## What a moon prediction leaves out
+
+If someone says a token will moon, they expect a dramatic price rise. The expression usually leaves the size, deadline and evidence unspecified. “To the moon” can also be a cheer about a move that has already happened.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

@@ -16,6 +16,10 @@ A transaction on one chain can emit an event that prompts an action elsewhere. T
 
 Find the source transaction and look for the message or deposit it created. Then examine the relay status and the destination transaction. A successful source receipt confirms only the first step of the route. The later record shows whether the intended destination state changed.
 
+## Reading an action with two transaction histories
+
+A user pays on chain A and receives a token on chain B through a messaging or liquidity service. The source payment and the destination delivery settle separately. When troubleshooting, look for the source transaction, the message or transfer status, and the destination transaction.
+
 ## Further reading
 
 - [Ethereum blockchain bridges](https://ethereum.org/developers/docs/bridges/)

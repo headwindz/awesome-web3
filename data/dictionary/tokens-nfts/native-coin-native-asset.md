@@ -17,6 +17,10 @@ A native asset belongs to the chain's own accounting rules. ETH on Ethereum is t
 
 A chain can require its native asset for fees even when the action moves an application token. An exchange can offer withdrawals for similar-looking assets on different networks. Check whether the receiving chain treats the result as native value or as a token representing value from elsewhere.
 
+## Reading native ETH and wrapped ETH
+
+Ethereum transactions can carry native ETH directly. A DEX may receive a standard token representation such as WETH to use the same interfaces as other ERC-20 assets. Their balances are tracked differently even when one is redeemable for the other in the wrapper.
+
 ## Further reading
 
 - [Ethereum accounts](https://ethereum.org/developers/docs/accounts/)

@@ -16,6 +16,10 @@ A sequential hash computation feeds each result into the next step. Inserting a 
 
 A verifiable sequence can say how a leader ordered the data it included. Different leaders or histories still need a way to converge on what the network accepts. Solana combines its ordering design with validator votes. When a transaction interface says a result is finalized, the relevant assurance comes from the consensus process rather than its position in the clock alone.
 
+## Placing events in a verifiable sequence
+
+Think of a sequence that repeatedly feeds the previous hash into the next calculation. An event can be mixed in at a known position. A verifier can check that placement by recomputing the corresponding sequence. Solana uses this ordering mechanism alongside validator voting.
+
 ## Further reading
 
 - [Solana whitepaper](https://solana.com/solana-whitepaper.pdf)

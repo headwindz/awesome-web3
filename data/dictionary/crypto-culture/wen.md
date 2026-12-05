@@ -20,6 +20,10 @@ A date is useful only with the milestone it describes. A snapshot, claim opening
 
 Imagine a community member asks wen launch after testing an app. One person may mean the production deployment while another means the start of token trading. A reply with a date is useful only after it identifies the event. Check the announcement for the actual milestone and time zone.
 
+## What people mean by wen launch
+
+When a roadmap gives no release date, people may reply “wen launch” to ask for one or to poke fun at repeated demands for updates. The missing letters are part of the meme. A reply in the same playful style may convey no actual date.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

@@ -16,6 +16,10 @@ CC0 is a public-domain dedication with a fallback license where waiver is unavai
 
 Find the terms that identify which files or collection works are covered. Trademarks and rights held by other parties can be separate. The token's onchain transfer history establishes token ownership under the contract, while the published legal terms describe the creative work's permissions.
 
+## What an NFT buyer gets under CC0
+
+An artist applies CC0 to the art in a collection. A person who never buys an NFT can still reuse the art under those terms. A buyer controls their specific token, while CC0 addresses reuse of the work. Separate rights, such as trademarks or rights in third-party material, can still apply.
+
 ## Further reading
 
 - [Creative Commons CC0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode)

@@ -16,6 +16,10 @@ On Ethereum, a wallet shows a destination address together with a selected netwo
 
 An address can refer to a person-controlled account or to a deployed contract. Friendly names and contact labels can help users identify it, but the final transaction carries protocol data such as a destination and chain ID. Compare the displayed destination with a trusted copy, and check the destination network before relying on an address match.
 
+## Why the address and network travel together
+
+A friend sends an EVM address for a payment on one chain. The same address can be valid on another EVM network with a separate ledger. Confirm the expected chain and token as well as the address so the recipient can see and use the funds.
+
 ## Further reading
 
 - [Ethereum accounts](https://ethereum.org/developers/docs/accounts/)

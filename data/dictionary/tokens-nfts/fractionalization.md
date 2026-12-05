@@ -16,6 +16,10 @@ A contract or custodian can hold an asset while issuing fungible units that repr
 
 A design might allow a buyout vote, require all units to be assembled, or distribute proceeds after a sale. Each option affects what a minority holder can do. Confirm who controls the underlying asset and what the issuance documents and contract promise.
 
+## What a fraction entitles you to do
+
+An NFT can be deposited in a vault and represented by 1,000 share tokens. Holding 100 shares may give 10% of voting or sale proceeds if the vault defines those rights. Withdrawing the original NFT depends on the vault's buyout or redemption rules.
+
 ## Further reading
 
 - [ERC-721 ownership interface](https://eips.ethereum.org/EIPS/eip-721)

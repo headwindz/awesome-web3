@@ -20,6 +20,10 @@ A plain GM can be friendly small talk. Combined with a claim link or a wallet pr
 
 A community manager can post GM and receive replies hours later from people elsewhere in the world. The message opens a conversation without assigning a time or task. In a thread about a release, the actual release time comes from the schedule, even if the announcement starts with GM.
 
+## Joining a conversation with gm
+
+A contributor might post “gm” before sharing a project update, and others may answer from different time zones. In that context the term works as a casual greeting and a sign that someone is around. It rarely needs a literal reading of the local time.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

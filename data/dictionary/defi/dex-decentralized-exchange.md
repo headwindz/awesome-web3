@@ -20,6 +20,10 @@ Check the token contracts, estimated output, fees, and minimum output embedded i
 
 Suppose an interface quotes an ERC-20 swap through a router. The owner may first need to grant the router an allowance or sign a supported permit. The router then calls the pools as needed. In the wallet, the spending authorization and trade execution deserve separate inspection.
 
+## Following a trade from quote to settlement
+
+A wallet asks a DEX interface for a quote to trade token A for token B. After the user approves the required actions, a contract executes the trade against a pool or other available liquidity and sends the output as specified. The route and fee can differ between protocols and venues.
+
 ## Further reading
 
 - [Uniswap swaps](https://developers.uniswap.org/docs/get-started/concepts/traders/swaps)

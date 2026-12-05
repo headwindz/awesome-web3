@@ -20,6 +20,10 @@ If one person uses NGMI after another declines a risky action, the discussion ma
 
 A friend can use NGMI after a harmless typo as a joke. A promoter might use the same letters to ridicule someone who asks for proof of backing. In a disagreement, translate the reply into the underlying evidence question and see whether the evidence was actually supplied.
 
+## Recognizing an ironic or dismissive reply
+
+If someone forgets to check which network a demo runs on, a friend might joke “NGMI.” In a heated community thread the same phrase may dismiss a person who disagrees. Read the tone and relationship before taking it as literal judgment.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

@@ -16,6 +16,10 @@ A wallet prepares a transaction, validators participate in agreeing on blocks, a
 
 A wallet may support Ethereum mainnet and several rollups. Rollups can execute their own transactions and use Ethereum for data or settlement under defined contracts. Track which chain performed the execution and which chain supplies settlement evidence when interpreting fees or finality.
 
+## Separating ETH from a contract balance
+
+A wallet on Ethereum can hold ETH and several tokens at one address. The network tracks ETH as the native asset and uses it for gas. Token contracts maintain their own balances, so an address can own a token while lacking the ETH needed for a standard transaction.
+
 ## Further reading
 
 - [What is Ethereum?](https://ethereum.org/what-is-ethereum/)

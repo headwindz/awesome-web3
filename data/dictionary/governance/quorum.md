@@ -20,6 +20,10 @@ A protocol may count abstentions toward quorum or define the threshold using a s
 
 Suppose a proposal requires 100 units of participation. It receives 80 in favor, five against, and 20 abstaining. If abstentions count, it reaches quorum with 105. Otherwise, only 85 units count. The proposal must still meet its separate approval rule, whichever quorum calculation applies.
 
+## Why a landslide can still fail
+
+Suppose a proposal needs participation from 100 votes. If 70 vote yes and 10 vote no, a clear majority supports it, but the 80 participating votes fall short of that example's quorum. Some systems count only certain vote types, so read the proposal rules before adding totals.
+
 ## Further reading
 
 - [OpenZeppelin Governor implementation guide](https://docs.openzeppelin.com/contracts/5.x/governance)

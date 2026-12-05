@@ -20,6 +20,10 @@ The same artwork can be copied and displayed by multiple profiles. The chain can
 
 An app can ask a user to sign a challenge and then check that the signing address owns a token at a particular time. If the user later transfers the token, the verification may need to be refreshed. Verification depends on the app checking ownership as well as the signature.
 
+## What a collectible avatar signals
+
+Someone sets an NFT image as their profile picture to identify with a collection. Anyone who sees the image can recognize it, while verifying token ownership would require a separate wallet connection or signed proof. A platform's badge may reflect its own verification rules.
+
 ## Further reading
 
 - [Larva Labs CryptoPunks collection](https://larvalabs.com/cryptopunks)

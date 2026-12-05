@@ -16,6 +16,10 @@ A bank balance denominated in dollars is a balance within the banking system. A 
 
 When someone buys a token with a bank transfer, an exchange or issuer reconciles the fiat payment and delivers a token balance. Reversing the process requires a seller, intermediary, or redemption channel. Check the settlement method before assuming identical prices or access.
 
+## Three forms a dollar balance can take
+
+A shopper can carry a dollar bill, see a balance in a bank account or hold a token that targets one dollar. These forms have different issuers, records and redemption arrangements. In crypto discussions, moving “from fiat” often means paying from a bank or card balance to acquire a crypto asset.
+
 ## Further reading
 
 - [Federal Reserve on legal tender](https://www.federalreserve.gov/faqs/currency_12772.htm)

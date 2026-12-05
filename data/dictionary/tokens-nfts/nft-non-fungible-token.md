@@ -16,6 +16,10 @@ The ledger identifies an NFT through its network, contract, and ID. Transferring
 
 A ticket issuer can choose to recognize the current owner at entry. An art project can publish a license with reuse terms. These rights depend on the external arrangement and the token's metadata and contract. Inspect the relevant terms if the purpose goes beyond holding or transferring the token.
 
+## Reading ownership and usage rights separately
+
+An event issues two digital tickets with different seat numbers. A wallet can hold the token for seat 14, while the issuer defines what admission that token grants. The ownership record identifies who controls the token. The event terms define how it can be used.
+
 ## Further reading
 
 - [ERC-721 standard](https://eips.ethereum.org/EIPS/eip-721)

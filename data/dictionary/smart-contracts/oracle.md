@@ -16,6 +16,10 @@ A contract cannot fetch a live price from a website during deterministic executi
 
 For a collateral protocol, a stale or misconfigured feed can change whether a position appears eligible for liquidation. Check the asset pair, update conditions, and contract address used by the application. An oracle's trust assumptions include who supplies data and what happens when updates stop arriving.
 
+## How a lending contract learns an outside price
+
+A lending contract needs an ETH price to assess collateral. It reads an oracle feed that follows a specified update and reporting process. If that feed is stale or unavailable, the price the contract sees can lag a trading venue. The protocol's rules determine how it handles that situation.
+
 ## Further reading
 
 - [Ethereum oracles](https://ethereum.org/developers/docs/oracles/)

@@ -20,6 +20,10 @@ A passing testnet flow cannot reproduce every feature of production liquidity, t
 
 A team can test contract deployment, wallet network selection, and receipt parsing in a rehearsal on a test chain. Record the test deployment address, chain identifier, and expected result for each interaction. When moving to production, repeat the checks against the production contracts and configuration.
 
+## Testing the same button against a separate ledger
+
+A developer deploys a contract to a testnet, funds their wallet with faucet tokens and checks a deposit and withdrawal. That test can reveal signing or interface mistakes. A production deployment still needs its own configuration and review because addresses, dependencies and network behavior can differ.
+
 ## Further reading
 
 - [Ethereum networks](https://ethereum.org/developers/docs/networks/)

@@ -20,6 +20,10 @@ A program ID identifies the deployed code path. Some deployed programs have an u
 
 An instruction to move tokens lists the relevant token accounts and authority, and invokes the token program to apply its rules. Another instruction in the same transaction can create an account needed for that transfer. Inspecting both instructions gives a fuller explanation than reading the top-level transaction label.
 
+## Separating a program from the accounts it changes
+
+A Solana program can implement a rule for updating user profiles, while separate accounts hold each profile's data. The transaction identifies which accounts the instruction uses. The runtime and program apply access and ownership rules before any permitted changes are recorded.
+
 ## Further reading
 
 - [Solana developer terminology](https://solana.com/developers/docs/references/terminology)

@@ -16,6 +16,10 @@ A wallet prepares a UserOperation, which describes an action and the data the ac
 
 A smart account can define how it recognizes valid authorization, such as multiple signers or a constrained session key. Recovery and spending limits depend on the account's implementation. To understand a wallet's behavior, identify its validation rules and upgrade permissions as well as the bundler or paymaster it uses.
 
+## Following a smart account request to Ethereum
+
+A wallet prepares a UserOperation for its smart account. A bundler groups it with operations from other users and submits a transaction to an EntryPoint contract. The account validates its authorization, and a paymaster may sponsor charges if the operation meets its policy.
+
 ## How it works
 
 1. **Build a user operation**: The wallet prepares the action and supplies authorization.

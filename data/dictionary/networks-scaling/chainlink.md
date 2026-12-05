@@ -16,6 +16,10 @@ An application can read a Chainlink feed contract instead of querying a website 
 
 A price feed is configured for a particular asset pair, network, and update policy. A protocol that uses the wrong contract or accepts stale data can make a decision that differs from a user's market quote. Check the deployment and the application's handling of the feed, along with the oracle design.
 
+## Using a data feed inside a contract
+
+A lending protocol can read a Chainlink price feed when it evaluates collateral. The feed is an external input to the contract's rules, so its update cadence and what it measures matter. A price feed is one use of the Chainlink ecosystem, which also includes other services.
+
 ## Further reading
 
 - [Chainlink Data Feeds](https://docs.chain.link/data-feeds)

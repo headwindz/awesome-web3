@@ -16,6 +16,10 @@ EVM bytecode runs under rules for input, memory, storage, calls, and gas. Given 
 
 A compatible chain can support familiar instructions, contracts, and tooling. Network-specific features, deployed contracts, and accepted state can still differ. Check the target chain and supported protocol features before assuming that behavior from one deployment transfers to another.
 
+## Why nodes agree on a contract call
+
+A user sends the same signed transaction to several Ethereum nodes. When it appears in a block, each validating execution client applies the EVM rules to the same starting state and transaction order. A valid block must lead to the expected result, including changes to contract balances and storage.
+
 ## Further reading
 
 - [Ethereum Virtual Machine](https://ethereum.org/developers/docs/evm/)

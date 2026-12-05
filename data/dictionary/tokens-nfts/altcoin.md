@@ -20,6 +20,10 @@ Ask whether the asset pays network fees, carries governance power, represents co
 
 A chart might compare bitcoin with the combined value of many other crypto assets. Read the methodology before interpreting that comparison. The series can change depending on whether it includes stablecoins, wrapped assets, or ether. Those choices affect the aggregate even if the individual market values stay the same.
 
+## Why the comparison depends on context
+
+Someone discussing Bitcoin may call ETH an altcoin because it is a crypto asset other than BTC. Another market report may group BTC and ETH separately and use “altcoins” for the rest. The label tells you more about the comparison being made than about the underlying technology.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)

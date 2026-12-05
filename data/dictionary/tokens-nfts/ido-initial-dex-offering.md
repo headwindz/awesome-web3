@@ -20,6 +20,10 @@ Eligibility, vesting, and refunds depend on the offering contract and its terms.
 
 If a sale advertises an allocation, compare that promise with the contract's eligibility checks and the transaction needed to claim. After tokens reach the wallet, inspect the pool before assuming they can be sold in the quoted quantity. The allocation and the market's capacity are separate facts.
 
+## From a launch allocation to a market price
+
+A launchpad can allocate a limited amount of a new token at a stated price. Once a trading pool opens, buyers and sellers move its price according to available liquidity. Receiving an allocation and being able to sell it at a particular price are separate outcomes.
+
 ## Further reading
 
 - [Uniswap Liquidity Launchpad overview](https://developers.uniswap.org/docs/liquidity/liquidity-launchpad/overview)

@@ -20,6 +20,10 @@ A planned protocol change can alter what nodes accept. A software repository can
 
 If an explorer displays two blocks at the same height, record each block's hash along with the common parent. The height identifies where they compete and the hashes identify the branches. If the discussion is about a rules change, identify the activation rule and the software versions instead.
 
+## Following two possible histories
+
+Two miners can produce blocks that extend the same parent. The network can resolve that short-lived fork when one branch gains more work. A fork can also refer to a rules change or a copy of a codebase. Look for which of those objects split before interpreting a headline.
+
 ## Further reading
 
 - [Bitcoin blockchain guide](https://developer.bitcoin.org/devguide/block_chain.html)

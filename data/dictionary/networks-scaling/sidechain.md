@@ -20,6 +20,10 @@ An EVM-compatible sidechain can run familiar contract code and wallet interfaces
 
 Suppose a bridge holds assets on a base chain and issues a representation on a sidechain. The holder can move that representation within the sidechain under its own rules. Retrieving the original asset depends on the base-chain bridge accepting the evidence required for release.
 
+## Moving assets between two consensus systems
+
+A sidechain can handle transactions with its own validators. A bridge between it and another chain follows rules for deciding whether a deposit or withdrawal occurred. A user must consider both the sidechain's consensus and the bridge's verification rules when deciding how much to trust a transfer.
+
 ## Further reading
 
 - [Ethereum sidechains](https://ethereum.org/developers/docs/scaling/sidechains/)

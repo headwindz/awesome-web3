@@ -16,6 +16,10 @@ A holder can be described as a whale when its balance or typical trade size is l
 
 An exchange or custodian can hold assets for many customers in one address. A single person can also distribute assets across addresses. Onchain concentration provides evidence about where balances sit. Identity and decision-making power require separate evidence, especially before attributing a particular trade or governance vote.
 
+## Why market depth matters to a large holder
+
+A holder may own a large fraction of a token but face a shallow pool where a sale of even 1% of that holding moves the quote substantially. “Whale” describes relative size, which can matter for trading or voting. An address may belong to an exchange holding assets for many customers.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)

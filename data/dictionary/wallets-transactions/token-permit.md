@@ -17,6 +17,10 @@ An ERC-2612 permit includes the owner, spender, allowance value, nonce, and dead
 
 The value is permission for the named spender, so an unlimited approval deserves the same review whether it is granted by message or by transaction. The nonce helps prevent reuse of a previously consumed authorization, and the deadline limits when the permit can be accepted. Other permit schemes can use different formats or contracts.
 
+## How approval can travel with another call
+
+A token holder signs a permit specifying the spender, amount and deadline. A transaction submits that signature to the token contract, which checks it and updates the allowance if valid. A router can sometimes submit the permit and carry out the intended trade in the same transaction.
+
 ## How it works
 
 1. **Sign offchain**: The owner signs structured data for the spender and amount with a nonce and deadline.

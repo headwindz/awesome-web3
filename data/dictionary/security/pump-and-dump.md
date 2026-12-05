@@ -16,6 +16,10 @@ A sudden burst of publicity can bring buyers into a market with limited sell-sid
 
 A sharp move can have many causes. Look for the distribution of holdings, the timing and incentives behind promotions, and whether trading depth supports the claims. Those facts can help explain the market while leaving questions of intent or coordination to stronger evidence.
 
+## What the chart can hide
+
+A small token rises rapidly after a wave of promotional posts. Early holders sell into the demand, and the price drops as buyers disappear. A sharp rise and fall alone does not establish coordinated manipulation. Timing, repeated messaging and evidence about who sold give context to the pattern.
+
 ## Further reading
 
 - [CFTC advisory on crypto pump-and-dump schemes](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/beware_virtual_currency_pump_dump.html)

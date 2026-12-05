@@ -16,6 +16,10 @@ A validator selected to propose a block provides a candidate for the network. Ot
 
 A validator that goes offline can miss duties and rewards. A validator that signs messages forbidden by a protocol can face slashing if the evidence is submitted and accepted. Ethereum defines these conditions separately. An operator needs both reliable uptime and controls that prevent a signing key from acting independently in two places.
 
+## Why a validator needs to stay online
+
+A validator may be scheduled to propose a block or vote on blocks produced by others. An offline validator misses those duties and may earn less or incur penalties under the network rules. The stake secures its role, while its software performs the day-to-day checking and signing.
+
 ## Further reading
 
 - [Ethereum proof of stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)

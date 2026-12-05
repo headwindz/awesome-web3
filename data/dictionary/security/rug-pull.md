@@ -16,6 +16,10 @@ A project team may control pooled liquidity, token creation, or an administrator
 
 Check who controls liquidity positions and whether claimed locks have verifiable conditions. Review token permissions and the authority to change them. These checks describe what parties can do and how quickly they can do it. A label in a promotional page does not establish those facts.
 
+## What buyers can observe afterward
+
+Suppose a token trades in one pool and the project team withdraws most of the liquidity it controls. The token can still show a nominal price while holders struggle to sell meaningful amounts. Who controls liquidity and what permissions can change are useful questions when interpreting what happened.
+
 ## Further reading
 
 - [CFTC guide to digital asset fraud](https://www.cftc.gov/LearnAndProtect/digitalassetfrauds)

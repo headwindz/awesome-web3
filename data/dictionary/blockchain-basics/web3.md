@@ -16,6 +16,10 @@ Consider a marketplace that reads a token balance from a blockchain. The site se
 
 A key question is whether a user can reach the same assets or state through another interface. Public contract addresses and shared standards can make that possible. Upgrade keys, custodial accounts, or offchain data can still constrain it. Examining one concrete action gives a clearer picture than the project's use of the label Web3.
 
+## A shared ticket record across apps
+
+Suppose one app issues a ticket to a wallet and a second app reads ownership from the same blockchain. The second app can verify the holder using a wallet signature. The ticket's onchain record is portable, while the artwork, interface and admission policy can still depend on specific operators.
+
 ## Further reading
 
 - [Ethereum introduction to Web3](https://ethereum.org/web3/)

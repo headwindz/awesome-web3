@@ -16,6 +16,16 @@ Suppose you deposit equal values of two assets into a constant-product pool. If 
 
 Calculate the withdrawal value and compare it with the hold-only benchmark at the same prices. Trading fees and rewards can offset the difference. Concentrated positions add range dependence, so identify the pool design before applying a formula intended for full-range positions.
 
+## Comparing a pool share with holding the tokens
+
+Imagine a fee-free constant-product pool where one asset starts at $1 and later trades at $4 while the other stays at $1. An initial $100 of each asset would be worth $500 if held. After arbitrage rebalances the pool, that same pool share is worth $400. The $100 shortfall is 20% relative to holding, before any fees or incentives.
+
+## How it works
+
+1. **Start with equal values**: The position represents 100 units of each $1 asset.
+2. **Rebalance at the new price**: At $4 for the first asset, the share represents 50 units of it and 200 units of the $1 asset.
+3. **Compare at the same prices**: The pool share is worth $400. The original 100 units of each asset would be worth $500.
+
 ## Further reading
 
 - [Uniswap liquidity provision risks](https://support.uniswap.org/hc/en-us/articles/37113550065549-What-are-the-risks-when-providing-liquidity)

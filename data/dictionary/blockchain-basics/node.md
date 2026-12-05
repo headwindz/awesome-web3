@@ -16,6 +16,10 @@ A full node can verify an incoming block from its peers against protocol rules a
 
 Node operators can have different storage and serving goals. An archive service may preserve historical state to answer old balance queries, whereas a validating node can use a storage policy that drops data it no longer needs for routine verification. Staking and mining add duties beyond running the verification software.
 
+## What a node does when a block arrives
+
+A full node can receive a block from a peer, check it against the network rules and update its view of the ledger if the block belongs on the chosen chain. An ordinary full node can do this without proposing blocks or collecting rewards.
+
 ## Further reading
 
 - [Ethereum nodes and clients](https://ethereum.org/developers/docs/nodes-and-clients/)

@@ -16,6 +16,10 @@ An application that supports ENS looks up the relevant resolver and asks for the
 
 A forward lookup answers what a name currently points to. A reverse record gives software a proposed name for an address. Wallets can verify that the name also resolves forward to that same address before presenting it as the account's label. Registration and expiration can change who has the ability to update a name.
 
+## From a name to a payment destination
+
+A wallet resolves a supported .eth name and reads its current address record before building the transaction. The name owner can update that record. Reviewing the resolved address and network helps confirm where the actual payment will go.
+
 ## Further reading
 
 - [ENS resolution](https://docs.ens.domains/resolution/)

@@ -16,6 +16,16 @@ Imagine two payments that try to spend the same Bitcoin output. Each can make se
 
 A blockchain can establish that a particular key authorized a transfer and that the network accepted it. A claim about a shipment or house title needs evidence from outside the ledger. Even when a contract records that claim permanently, its accuracy depends on the party or system that supplied it.
 
+## Following a payment through the ledger
+
+Suppose Priya sends 2 coins to Lee. A node checks the rules for spending those coins, and a block producer can include the valid transfer in a block. Other nodes can verify the block and update their records. Each block references its predecessor by hash, so changing an older record changes the hashes that connect later blocks.
+
+## How it works
+
+1. **Sign a transfer**: A wallet creates a transaction and signs it to authorize the spend.
+2. **Include it in a block**: A producer puts the transfer in a candidate block that refers to its parent.
+3. **Verify and follow the chain**: Nodes validate the block and use consensus rules to decide whether to extend it.
+
 ## Further reading
 
 - [Bitcoin blockchain guide](https://developer.bitcoin.org/devguide/block_chain.html)

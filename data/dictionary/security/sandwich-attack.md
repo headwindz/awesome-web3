@@ -20,6 +20,10 @@ Compare the expected output and actual output, then examine the relevant pool ac
 
 If the swap paid more per token than the interface initially quoted, read the actual settlement and the minimum-output field together. The difference shows how much execution latitude the trade allowed. Identifying a deliberate sequence requires the surrounding transactions and pool state, beyond the wallet's price display.
 
+## Why a swap can execute near its limit
+
+A swap can land between two related trades that move the price against it and then reverse much of the move. The trader might still receive at least their minimum amount while getting a worse result than the earlier quote. Reviewing the surrounding transactions helps distinguish the pattern from general market movement.
+
 ## Further reading
 
 - [Ethereum guide to maximal extractable value](https://ethereum.org/developers/docs/mev/)

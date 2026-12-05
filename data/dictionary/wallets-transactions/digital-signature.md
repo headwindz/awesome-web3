@@ -17,6 +17,10 @@ A wallet signs a representation of a transaction or message. A verifier checks t
 
 A signed login challenge can prove account control to a website. A permit signature can authorize a token contract to update an allowance when someone later submits it. Both can be created without the signer sending a transaction. The intended verifier, expiration, and replay protection determine where the signature can be used.
 
+## Approving a particular message
+
+A wallet signs a payment transaction for 2 tokens to a specific recipient. If someone changes the destination or amount in the signed data, the original signature no longer verifies against the revised message. A signature is therefore tied to what was actually signed, including any permissions the data encodes.
+
 ## How it works
 
 1. **Encode the message**: The wallet prepares the exact message or transaction bytes.

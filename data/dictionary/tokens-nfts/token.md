@@ -20,6 +20,10 @@ A token can represent voting weight, access, a deposit claim, or an external ass
 
 A governance system can treat a token balance snapshot as voting weight. Transferring the token after the snapshot can move ownership without changing who could vote on that existing proposal. The contract's transfer record and governance's eligibility record are related but evaluated under different rules.
 
+## What a token balance tells an app
+
+A community app can read whether a wallet holds a membership token. The token contract provides the balance or ownership record, while the app decides what access that record grants. Another app can read the same record and use it for a different purpose.
+
 ## Further reading
 
 - [ERC-20 standard](https://eips.ethereum.org/EIPS/eip-20)

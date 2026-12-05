@@ -17,6 +17,10 @@ A token can point to an interest in securities, invoices, or another offchain as
 
 The blockchain can record token ownership and transfers. Enforcing a claim on property depends on documents, parties, and applicable law. Inspect the issuer's terms and the custody structure before assuming the token gives direct ownership of the underlying asset.
 
+## Following a token back to an offchain claim
+
+A token can represent an interest in a fund holding Treasury bills. The chain tracks token movements, while the fund's legal documents and custodian govern what holders can claim and how redemptions work. Similar assets onchain may offer different rights depending on their structure.
+
 ## Further reading
 
 - [Ethereum.org guide to real-world assets](https://ethereum.org/real-world-assets/)

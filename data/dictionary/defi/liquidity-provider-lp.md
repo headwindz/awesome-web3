@@ -20,6 +20,10 @@ A pool can generate fees while a particular range earns little because trading t
 
 Imagine a position that supplies liquidity only while the price is between 90 and 110 in the pool's quoted units. Trades at 100 can use it and generate fees under the pool rules. Once the price moves outside the interval, the position can remain open without supplying liquidity to ordinary trades at the current price.
 
+## What a pool share represents
+
+Suppose you own 1% of a simple pool. When you remove your liquidity, you receive the assets that correspond to that share at withdrawal time. Trades may have changed the mix since your deposit, and fees can change the value of your position. Concentrated-liquidity positions account for ranges separately.
+
 ## Further reading
 
 - [Uniswap on liquidity provision](https://blog.uniswap.org/how-liquidity-provision-in-defi-works)

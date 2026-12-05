@@ -17,6 +17,10 @@ An EVM transaction can include a chain ID so the authorization is bound to that 
 
 Some structured signatures also carry a chain ID in their domain. An application must verify the domain it expects and apply its own replay protection. When a wallet is connected to the wrong chain, check the numeric identifier as well as the human-readable network label.
 
+## How a wallet distinguishes two EVM networks
+
+Two networks can use the same account address format, so a wallet also tracks their chain IDs. A transaction signed for one chain ID is rejected on a chain using a different ID under the corresponding replay-protected signing rules. The balance shown still depends on which network the wallet is querying.
+
 ## Further reading
 
 - [EIP-155 chain ID replay protection](https://eips.ethereum.org/EIPS/eip-155)

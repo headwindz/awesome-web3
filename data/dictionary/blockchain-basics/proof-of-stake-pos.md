@@ -16,6 +16,10 @@ In Ethereum, the protocol assigns validators opportunities to propose blocks and
 
 The term describes a family of designs. Two chains may differ in who can delegate, how quickly stake can leave, and what evidence triggers slashing. For a user deciding whether a payment is settled, the relevant signal is the network's own confirmation or finality status. For an operator, signing-key controls and reliable participation matter as well.
 
+## From locked stake to a block vote
+
+Suppose a validator is selected to propose a block. Other validators check it and can attest to the result. The protocol defines how stake affects these duties and how to reward or penalize behavior. In systems with slashing, contradictory signed votes can put stake at risk.
+
 ## Further reading
 
 - [Ethereum proof of stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)

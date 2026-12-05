@@ -16,6 +16,10 @@ A researcher may use alpha to refer to a strategy's performance after accounting
 
 A person can share an original source, a rumor, or promotion using the same word. Trace the information to where it originated and check its date, publicly verifiable details, and the speaker's incentives. Being early and being right are independent properties.
 
+## When a tip is called alpha
+
+A community member shares a public proposal that changes how a protocol distributes rewards. Someone calls it alpha because few people in the chat have read it yet. The word describes a perceived edge. The proposal, its execution status and its likely effect are separate things to verify.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)

@@ -16,6 +16,10 @@ A Bitcoin miner can choose among transactions available to it and build a candid
 
 A pool can distribute jobs to many machines and account for their contributions using easier work targets called shares. A share gives the pool evidence that a machine is working. Only a result meeting the network target can create a Bitcoin block. Payout arrangements are pool policy, while block validation remains a network rule.
 
+## Following a miner's work
+
+A miner assembles a candidate block and tries many variations of its header. When it finds a hash below the target, it broadcasts the candidate. Other nodes still check the entire block. If its transactions break the rules, valid proof of work alone will not persuade those nodes to accept it.
+
 ## Further reading
 
 - [Bitcoin mining guide](https://developer.bitcoin.org/devguide/mining.html)

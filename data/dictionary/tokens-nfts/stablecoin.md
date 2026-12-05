@@ -20,6 +20,10 @@ Selling on an exchange, swapping through a pool, and redeeming with an issuer ar
 
 A pool might quote 0.99 units of the reference currency for one token while an eligible customer can redeem for one unit before fees. The gap can persist when minimum sizes, timing, or costs make redemption unattractive. Inspect both routes to understand which price is available to a particular holder.
 
+## Following a dollar target through a trade
+
+A stablecoin can aim for $1 while trading at a slightly different price on a DEX. Depending on the design, authorized redemption, collateral management or another mechanism can encourage the market price to return toward the target. Those mechanisms have different requirements and risks.
+
 ## Further reading
 
 - [Circle USDC terms](https://www.circle.com/legal/usdc-terms)

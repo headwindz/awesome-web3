@@ -20,6 +20,10 @@ Another game would need compatible assets, permissions, and a decision about how
 
 A virtual dress might include a token, a model file, and configuration for a specific game's avatar system. The game can verify which wallet owns the token before equipping the dress. Another platform would still need a usable model, granted rights, and rules for how its own avatars render the item.
 
+## When a digital item travels across worlds
+
+A user might control a wearable's NFT and use it in one shared virtual world. To use the same wearable in another world, that world must know how to interpret the asset and render its model. The ownership record can be portable even when the gameplay and artwork require integration.
+
 ## Further reading
 
 - [Decentraland documentation](https://docs.decentraland.org/)

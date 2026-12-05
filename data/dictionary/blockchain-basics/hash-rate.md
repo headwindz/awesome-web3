@@ -16,6 +16,10 @@ A mining device checks candidate headers at a measurable pace. Suppose a device 
 
 An explorer cannot count every candidate a machine discarded. It can infer a rate from observed blocks, difficulty, and a time window. A burst of luck can make a short window appear to have more computing power than it does. Over longer windows, estimates become less noisy but respond more slowly when miners enter or leave.
 
+## What a miner's share tells you
+
+If a miner contributes about 1% of a network's hash rate, it has roughly a 1% chance of finding the next block under comparable conditions. Actual wins can cluster or go quiet for long periods. Hash rate measures attempts per second, while difficulty governs how rarely those attempts succeed.
+
 ## Further reading
 
 - [Bitcoin mining guide](https://developer.bitcoin.org/devguide/mining.html)

@@ -16,6 +16,10 @@ A wallet displaying 0.00025 BTC is displaying 25,000 sats. Both displays refer t
 
 If a hypothetical transaction is 150 virtual bytes and its rate is 5 sats per virtual byte, the resulting fee is 750 sats. The payment amount is a separate number carried in the outputs. Transaction composition affects its size, so two payments of the same amount can pay different fees at the same rate.
 
+## Reading an amount in sats
+
+One bitcoin equals 100 million satoshis. A wallet showing 25,000 sats is showing 0.00025 BTC. A fee quoted at 5 sats per virtual byte would cost 1,000 sats for a transaction of 200 virtual bytes.
+
 ## Further reading
 
 - [Bitcoin developer glossary](https://developer.bitcoin.org/glossary.html)

@@ -16,6 +16,10 @@ A central bank can purchase securities, paying through the banking system and ex
 
 Investors respond to expectations about the size, timing, and motivation of a program along with other economic news. An asset-price movement alone does not isolate QE's effect. Read the central bank's description of the program before drawing a connection to a particular market.
 
+## How an asset purchase changes balance sheets
+
+Suppose a central bank buys a government bond from a bank. The central bank gains the bond and credits the bank with reserves. Large purchases can affect bond yields and financial conditions, with the overall effect depending on what investors expect and how markets respond.
+
 ## Further reading
 
 - [Federal Reserve on large-scale asset purchases](https://www.federalreserve.gov/monetarypolicy/bst_openmarketops.htm)

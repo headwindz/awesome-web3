@@ -16,6 +16,10 @@ The whitepaper explains a system for electronic cash in which a proof-of-work ch
 
 Attribution claims often rely on circumstantial clues or addresses associated with early mining. An address label does not establish who controlled the key, and control of one key would not by itself explain which person or people wrote every message. Bitcoin nodes validate transactions under shared rules. Authorship is a historical question separate from operating the chain.
 
+## Where the name appears in Bitcoin history
+
+A beginner tracing Bitcoin's origins will find the name Satoshi Nakamoto on the whitepaper and in early project messages. Those materials describe the system and its launch. The name is a pseudonym, and claims about the person or group behind it require evidence beyond matching a writing style.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)

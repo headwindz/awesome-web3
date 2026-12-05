@@ -16,6 +16,10 @@ A wallet estimates the gas required by simulating the transaction against a rece
 
 A contract can revert because the user lacks an allowance or because an order has expired. Raising the gas limit addresses an execution budget problem. It cannot make an expired deadline pass the contract's check. Compare the error reason, estimated gas, and a real receipt before deciding whether a limit or the transaction's inputs need to change.
 
+## Setting a cap on execution work
+
+If a transaction has a gas limit of 100,000 but completes after using 60,000, the ordinary execution gas charge uses 60,000. If execution exhausts the top-level limit, the transaction fails and can still incur a fee. A complex contract action usually needs a higher limit than a simple ETH transfer.
+
 ## Further reading
 
 - [Ethereum gas and fees](https://ethereum.org/developers/docs/gas/)

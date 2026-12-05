@@ -16,6 +16,10 @@ A custodian can credit two customers on its own ledger when they transfer value 
 
 The service can offer password resets or account recovery because it controls the signing mechanism. An authorized sign-in is a request to the service, which can apply withdrawal reviews or network restrictions before signing. Checking the service's withdrawal terms and the selected network tells you what a displayed balance can actually do.
 
+## Who can authorize an onchain withdrawal?
+
+An exchange customer sees a token balance after depositing funds. When they request a withdrawal, the exchange controls the keys needed to sign the transfer and can apply processing rules. The balance in the customer account represents a claim handled by the exchange's systems.
+
 ## Further reading
 
 - [Ethereum wallets](https://ethereum.org/wallets/)

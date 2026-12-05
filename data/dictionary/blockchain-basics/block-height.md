@@ -17,6 +17,10 @@ Suppose two Bitcoin miners produce a block that extends height 900,000. Each can
 
 Height measures the count of parent links from a particular chain's genesis. It does not convert directly to elapsed time, since protocols have different schedules and may miss opportunities to produce blocks. For a historical balance, identify the chain and the exact block reference, then use a node or service that can answer queries at that point.
 
+## Counting the blocks after a payment
+
+Suppose a transaction appears at height 500 and the chain tip is now 502. On that branch, two blocks follow the block containing the payment. An explorer that counts the inclusion block as the first confirmation would show three confirmations.
+
 ## Further reading
 
 - [Bitcoin developer guide to the block chain](https://developer.bitcoin.org/devguide/block_chain.html)

@@ -17,6 +17,10 @@ An onchain lending position crosses a defined threshold when recognized collater
 
 Debt can rise as interest accrues, and prices of collateral or borrowed assets can move. A position's displayed safety figure depends on both sets of values. Check the protocol's recognized prices and thresholds because those inputs govern the liquidation decision.
 
+## What changes after a position crosses its threshold
+
+Suppose a lending contract marks a loan eligible for liquidation after the collateral falls in value. Depending on the protocol, a liquidator can repay part of the debt and receive collateral in return, often with a bonus. The borrower's remaining debt and collateral both change, and the exact outcome depends on the protocol's limits.
+
 ## How it works
 
 1. **Collateral value falls**: The loan has less backing while the debt stays the same.

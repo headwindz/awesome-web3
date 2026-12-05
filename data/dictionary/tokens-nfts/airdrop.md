@@ -16,6 +16,10 @@ A project may compute eligibility from a snapshot and publish a list or commitme
 
 A claim may require a transaction and a network fee. Read the destination contract and the requested action before authorizing it. A token or message already visible in the wallet can contain misleading links, so locate the project and claim information through a trusted source.
 
+## Eligibility and claiming are separate steps
+
+A project might take a snapshot of users who used a protocol before a cutoff. An eligible wallet can then claim tokens during a later window, or receive them automatically in a different distribution design. Check the official eligibility rules and what a claim transaction authorizes.
+
 ## Further reading
 
 - [Optimism Airdrop #4 eligibility](https://optimism.io/blog/drop-4-create-together-benefit-together)

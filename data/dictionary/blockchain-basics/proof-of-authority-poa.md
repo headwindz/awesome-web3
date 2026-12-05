@@ -16,6 +16,10 @@ Imagine a consortium whose participating organizations each run a block producer
 
 The consequences depend on how many authorities the protocol needs to progress and what it does with competing blocks. Losing access to several keys can interrupt block production. Compromised signers can have more influence when one organization controls several nominally distinct authorities. Count independent operators and read the membership rules when evaluating the system.
 
+## Who is trusted to produce blocks?
+
+A group of institutions could run a shared ledger with one approved signing identity per member. Each node checks whether a proposed block came from an authorized participant according to the rules. When a member leaves, the network needs a procedure for updating the approved set.
+
 ## Further reading
 
 - [EIP-225: Clique proof-of-authority design](https://eips.ethereum.org/EIPS/eip-225)

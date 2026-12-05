@@ -16,6 +16,10 @@ Picture a verifier checking a statement about a computation using specified publ
 
 A rollup can use a proof to establish correct execution while publishing transaction data for availability. Public inputs and other published records can expose activity even when the proof has a zero-knowledge property. Ask what the statement reveals and what the surrounding protocol publishes.
 
+## Showing a condition without exposing the value
+
+Imagine proving you are above an age threshold using an authenticated birth date that stays private. The verifier learns the condition holds under the proof and credential rules. The result depends on how the birth date was authenticated and what the proof actually checked.
+
 ## Further reading
 
 - [Ethereum zero-knowledge proofs](https://ethereum.org/latest/privacy-apps-on-ethereum/)

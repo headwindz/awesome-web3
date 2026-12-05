@@ -16,6 +16,10 @@ A node finds the common ancestor, removes the effects of the departing blocks, a
 
 An indexer can store block hashes along with the events it processed. If the chosen branch changes, those relationships let it undo or reconcile records from orphaned blocks. Apps with irreversible actions can wait for stronger settlement evidence before acting on a newly observed event.
 
+## Why an included transaction can become pending again
+
+Two branches can briefly include different blocks at the same height. If a node switches branches, a transaction that appeared only in the discarded block leaves the chosen history. It may be included again if still valid, or remain absent if the winning branch contains a conflicting spend.
+
 ## Further reading
 
 - [Bitcoin developer guide to blockchains](https://developer.bitcoin.org/devguide/block_chain.html)

@@ -20,6 +20,10 @@ A protocol could add new signature formats and give users time to move assets to
 
 An algorithm that promises a speedup under stated conditions does not establish when a machine can run it at the required scale. Measuring the threat to a signature system requires estimates for resources, error correction, and the time the attack would have. Protocol upgrade planning can proceed while those estimates remain uncertain.
 
+## Why signatures and hashes are discussed separately
+
+A blockchain signature relies on the difficulty of deriving a private key from public information. A hash serves a different job, such as linking blocks. Researchers analyze quantum algorithms against each kind of primitive separately. A network upgrade would also need a plan for moving users to new signing methods.
+
 ## Further reading
 
 - [NIST post-quantum cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography)

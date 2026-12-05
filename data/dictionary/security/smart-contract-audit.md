@@ -20,6 +20,10 @@ Compare the audited version with deployed bytecode or the verified implementatio
 
 A report may review the core lending contracts while leaving token integrations, governance deployment, or operational key management outside its stated scope. If the question is whether an external price input can stop updates, look for a finding or specification about that integration in particular.
 
+## Reading an audit report beside a deployed contract
+
+Suppose a lending protocol shares an audit. Look for the commit and contracts the auditors reviewed, then check whether the deployed version matches. The report describes the scope and findings at that point in time. An upgrade, a new oracle or a changed permission can alter the risks later.
+
 ## Further reading
 
 - [Ethereum smart contract security](https://ethereum.org/developers/docs/smart-contracts/security/)

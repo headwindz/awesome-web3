@@ -16,6 +16,10 @@ A hypothetical position earning one percent each month would compound to roughly
 
 Protocols can annualize recent fees or estimate rewards from token emissions. The resulting quote can change as deposits, utilization, or token prices move. Check what asset the return is paid in, how compounding occurs, and whether the number includes costs.
 
+## Working out a year of compounding
+
+Imagine a deposit of $1,000 paying 1% every month, with each month's earnings added to the balance. After a year it grows to about $1,126.83, so the APY is about 12.68%. A DeFi dashboard's displayed APY may assume rates or reward prices that can change during the year.
+
 ## Further reading
 
 - [CFPB annual percentage yield calculation](https://www.consumerfinance.gov/rules-policy/regulations/1030/a/)

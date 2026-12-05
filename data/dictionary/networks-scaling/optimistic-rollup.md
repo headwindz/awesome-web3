@@ -17,6 +17,10 @@ A rollup publishes a claim about the state produced by processing transactions. 
 
 A sequencer may acknowledge a transaction quickly. Batch publication and the resolution of a state claim happen later. A canonical withdrawal can depend on that later stage. Read the status shown in the bridge or explorer before equating local execution with final settlement.
 
+## From local execution to an accepted claim
+
+A group of transfers executes on the rollup. The operator posts data and a claim about the resulting state, and the design allows eligible disputes during a challenge window. A canonical withdrawal can depend on that window and the resolution of any dispute.
+
 ## How it works
 
 1. **Execute on Layer 2**: Transactions are ordered and processed in the rollup.

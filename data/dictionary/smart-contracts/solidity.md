@@ -20,6 +20,10 @@ A function name can explain intent, but the deployed code and current state dete
 
 A contract may define a withdrawal function that checks the caller against an owner stored onchain. The source can show the check, while the deployed contract's current state identifies who can pass it. A proxy upgrade may further change which code performs the check, so all three facts can matter.
 
+## What happens when a contract is compiled
+
+A developer writes a Solidity contract with a function for storing a number. The compiler can produce bytecode for deployment and an ABI for clients. A wallet then sends an encoded call to the deployed bytecode. The exact compiler and settings matter when someone tries to match the deployed code to the source.
+
 ## Further reading
 
 - [Solidity language documentation](https://docs.soliditylang.org/en/latest/)

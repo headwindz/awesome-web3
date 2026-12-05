@@ -16,6 +16,10 @@ A governance system can use token balances, delegated votes, or snapshots to dec
 
 A token's governance privileges depend on the protocol. Claims on revenue, treasury assets, or assets held by a company need separate evidence. Check how the system counts voting weight and whether another authority can override or delay execution.
 
+## How voting power becomes a result
+
+A protocol might count one vote per delegated token at a chosen block. Alice holds tokens today, but if she acquired them after the proposal's snapshot, they may not count for that vote. Eligibility, quorum, approval and execution all depend on the governance system's rules.
+
 ## Further reading
 
 - [OpenZeppelin Governor implementation guide](https://docs.openzeppelin.com/contracts/5.x/governance)

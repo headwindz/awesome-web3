@@ -17,6 +17,10 @@ A collection contract can expose a URI for an item. Applications fetch the refer
 
 A collection may support a reveal by changing its URI or changing the data a stable URI returns. A fixed content identifier can make a particular file verifiable, while someone still needs to serve it. Inspect who can edit the reference and what keeps the artwork available.
 
+## Why artwork can change while ownership stays put
+
+A token's metadata can point to a name, image and attributes. If the contract allows the metadata pointer to change, a collection can reveal artwork without moving anyone's token. Availability can also change when the metadata depends on a server that goes offline.
+
 ## Further reading
 
 - [ERC-721 NFT metadata extension](https://eips.ethereum.org/EIPS/eip-721#specification)

@@ -20,6 +20,10 @@ An operator can be responsible for signing while other participants provide part
 
 The protocol can apply an objective rule when it receives two signed messages that meet the definition of a conflict. This differs from judging whether an operator intended to break a rule. For operators and delegators, the published condition and the account or keys subject to it are what determine exposure.
 
+## What a validator can lose
+
+A proof-of-stake protocol can penalize a validator that signs incompatible messages for the same duty if both messages serve as evidence under its rules. The punishment may reduce stake or force the validator out. A missed duty often follows a different penalty schedule.
+
 ## Further reading
 
 - [Ethereum proof-of-stake rewards and penalties](https://ethereum.org/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/)

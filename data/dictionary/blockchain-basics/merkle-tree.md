@@ -16,6 +16,10 @@ Picture eight transaction digests as leaves. To prove that one digest is include
 
 A valid path shows that an item belongs to the tree represented by that root. A dishonest server can also build a different tree and give you a consistent proof against its own root. In Bitcoin, the intended root comes from the block header. Confidence in that header is a separate question that depends on how the client verifies the chain.
 
+## Proving a single transaction belongs
+
+Imagine four transactions A, B, C and D. Pair their hashes, then hash the two results together to get the root. To prove A is included, you need the hash of B and the combined hash for C and D, with their positions. A verifier can rebuild the root from those pieces and compare it with the root in a trusted block header.
+
 ## How it works
 
 1. **Hash the items**: Each item becomes a leaf digest.

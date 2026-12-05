@@ -20,6 +20,10 @@ DYOR is an invitation to verify, and sometimes a shorthand disclaimer appended t
 
 If a post says every team allocation is locked, look for the named vesting contracts and the allocation they actually hold. Inspect whether the administrator can change the beneficiary or unlock schedule. The announcement and the onchain configuration then give you specific facts to compare.
 
+## Turning a slogan into a check
+
+Suppose a post claims a token cannot be minted again. Find the project documentation and the deployed contract address, then check who has mint authority and whether an upgrade could change it. Write down what you verified and what you had to take on trust. That is more informative than counting endorsements.
+
 ## Further reading
 
 - [CFTC guide to digital asset fraud](https://www.cftc.gov/LearnAndProtect/digitalassetfrauds)

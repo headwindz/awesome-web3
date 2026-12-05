@@ -17,6 +17,10 @@ Suppose an application matches orders on its server and settles the final transf
 
 An application can store a digest onchain while leaving the document itself elsewhere. Once you obtain the document, you can hash it and check whether it matches the commitment. The digest does not give you the document back. Verifiability and availability depend on different components, so ask where each piece of evidence can be retrieved.
 
+## Where a ticket app keeps its records
+
+A ticket app might store ownership in a contract and keep ticket artwork on a web server. The chain can show which address owns the ticket, while the server delivers the picture. If the server disappears, the ownership record can still exist even if the artwork becomes unavailable.
+
 ## Further reading
 
 - [Ethereum transaction structure and lifecycle](https://ethereum.org/developers/docs/transactions/)

@@ -17,6 +17,10 @@ A commitment gives someone a way to check data after receiving it. It does not s
 
 Some systems publish data through a base chain, while others use a committee or separate network. Compare how participants check publication, how long data is retained, and who can help a user reconstruct state. These questions remain relevant even when a validity proof has verified an update.
 
+## Knowing when a batch can be reconstructed
+
+Suppose a rollup publishes a commitment identifying a batch. A verifier still needs access to the underlying data to independently reconstruct the relevant state. The network's data-availability design answers how and when those bytes can be checked. Keeping old data retrievable after that window is a separate archival question.
+
 ## Further reading
 
 - [Ethereum data availability guide](https://ethereum.org/developers/docs/data-availability/)

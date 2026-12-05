@@ -16,6 +16,10 @@ A rapidly rising price or a limited window can create the feeling that waiting m
 
 Separate the urgency from concrete facts such as the deadline, transaction terms, and available liquidity. If the facts cannot be checked in time, that uncertainty belongs in the decision. A fast-moving quote is evidence of price movement, while an invitation to act immediately is a social cue.
 
+## How a price jump creates urgency
+
+Imagine seeing a chart jump 30% while a group chat fills with screenshots of gains. You feel pressured to decide before you understand the token or whether you can sell it at the quoted price. That pressure is FOMO. The price move and your missing information are separate facts.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)

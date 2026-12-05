@@ -20,6 +20,10 @@ A token transfer on a rollup ordinarily executes on the rollup. Data or a settle
 
 Paying a fee to a rollup can fund execution there and contribute to the costs it incurs to post data. A direct Layer 1 transaction pays for an operation on the underlying chain itself. Comparing the two requires identifying which execution, publication, and settlement services each fee covers.
 
+## What it means to settle on a base chain
+
+A user sends ETH on Ethereum mainnet and checks the transaction under Ethereum's own consensus rules. A rollup can process transactions separately and publish data or results for settlement on Ethereum. In that relationship, Ethereum is the layer 1.
+
 ## Further reading
 
 - [Ethereum blocks](https://ethereum.org/developers/docs/blocks/)

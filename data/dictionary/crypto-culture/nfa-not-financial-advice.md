@@ -20,6 +20,10 @@ A market claim needs a source and a time frame. A recommendation also needs cont
 
 Suppose a post says a supply cap is fixed and ends with NFA. The supply claim can still be checked against the deployment and upgrade authority. The closing phrase does not alter the data, the author's connection to the project, or the assumptions that support the claim.
 
+## Reading the claim beside the disclaimer
+
+A post might say “this token will double next week, NFA.” The disclaimer signals how the speaker wants the post understood. The claim still needs evidence, and the phrase gives no information about the speaker's holdings, incentives or track record.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)

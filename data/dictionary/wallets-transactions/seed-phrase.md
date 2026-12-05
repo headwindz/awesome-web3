@@ -16,6 +16,10 @@ A compatible wallet can use the recovery words and any required passphrase to de
 
 A mistyped or incomplete phrase may fail the wallet's checks. A valid phrase combined with a different optional passphrase can derive a different wallet. A backup is useful only if the owner can reproduce the intended accounts. Treat the words as signing material because access to them can transfer control independently of the original device.
 
+## Restoring the same keys on a replacement device
+
+If a phone fails, a compatible wallet can reconstruct keys from the correct recovery phrase and any required passphrase. It can then query the chain for balances. Anyone with the same recovery information can do the same, so a backup must stay private even after the original device is gone.
+
 ## Further reading
 
 - [BIP-39 mnemonic specification](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki)

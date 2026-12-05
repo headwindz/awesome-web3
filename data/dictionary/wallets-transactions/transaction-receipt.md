@@ -17,6 +17,10 @@ The Ethereum receipt associates the transaction with a block and reports executi
 
 If a token contract emits an event during successful execution, the log can help an application identify a transfer. A log is structured data emitted by a particular contract, so the contract address and event type matter. The receipt belongs to a block, and an application that needs settlement assurance also checks whether that block remains accepted.
 
+## Checking success and effects after execution
+
+A receipt can show that a transaction used gas and failed, even though it was included in a block. For a successful contract call, its event logs may show the token transfers or approvals the contract emitted. Read the status and logs together to understand the outcome.
+
 ## Further reading
 
 - [Ethereum JSON-RPC transaction receipt reference](https://ethereum.org/developers/docs/apis/json-rpc/#eth_gettransactionreceipt)

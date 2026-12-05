@@ -20,6 +20,10 @@ A mint can have authorities that control issuance or freezing. Token program ver
 
 A Solana transaction can name token accounts as the source and destination. To understand the recipient, inspect the destination token account's owner and mint. The wallet's visible address and the account holding its token balance can be different addresses because they serve different roles.
 
+## Reading a mint, a token account and an owner
+
+A wallet on Solana can hold 20 units in a token account associated with a specific mint. The mint identifies the asset, while the account records the balance and who can authorize actions on it. A token program applies rules to those accounts when tokens are transferred or minted.
+
 ## Further reading
 
 - [Solana token documentation](https://solana.com/docs/tokens)

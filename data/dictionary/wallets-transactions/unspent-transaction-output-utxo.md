@@ -17,6 +17,10 @@ Suppose a Bitcoin wallet controls a 10,000-sat output and needs to pay 6,000 sat
 
 A wallet adds its spendable outputs to show a balance. Its next transaction may use one large output or several small ones. More inputs can affect transaction size and fees. Explorers show these individual inputs and outputs, so a large input should not be mistaken for the amount paid to the recipient.
 
+## Paying with one output and receiving change
+
+Suppose a wallet spends a 1 BTC output to pay 0.3 BTC and the fee is 0.001 BTC. The transaction can create one output for 0.3 BTC to the recipient and another for 0.699 BTC back to the sender. The original 1 BTC output becomes spent.
+
 ## How it works
 
 1. **Select an input**: The wallet spends an existing output.

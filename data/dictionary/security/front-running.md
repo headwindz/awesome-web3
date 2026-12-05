@@ -20,6 +20,10 @@ A swap can specify a minimum output, and an order can carry a deadline or other 
 
 Picture a sale contract with a single remaining item. Two users submit valid purchases, and the contract fulfills the first one that executes. The second call can fail its inventory check even though the request looked valid when it was signed. The same timing issue can arise under ordinary demand without deliberate targeting.
 
+## Why execution order matters
+
+A trader receives a quote, then submits a transaction. An earlier trade changes the available price before that transaction runs. This is front-running when someone deliberately obtains earlier placement based on the pending order. Price movement alone may also arise from ordinary trading, so the order and surrounding activity matter when diagnosing it.
+
 ## Further reading
 
 - [Ethereum guide to maximal extractable value](https://ethereum.org/developers/docs/mev/)

@@ -16,6 +16,10 @@ A misleading page can mimic branding and ask the user to sign a request, connect
 
 Open the service through a known bookmark or trusted documentation. Check which domain, account, contract, and action the wallet presents before signing. If exposure is suspected, distinguish leaked recovery material from an onchain permission because they require different recovery actions.
 
+## When a familiar screen asks for a secret
+
+A message claims that your wallet must be restored before an upgrade and links to a site that looks familiar. The site asks for a recovery phrase. That phrase would let someone recreate the wallet's keys. Verify that a request came from the real service through a channel you already trust.
+
 ## Further reading
 
 - [Ethereum guide to scam prevention](https://ethereum.org/security/)

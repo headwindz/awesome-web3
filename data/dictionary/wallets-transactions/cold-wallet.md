@@ -16,6 +16,10 @@ A cold setup can construct a transaction on a connected computer and carry the u
 
 If the signing device stops working, a backup or replacement signers must still be able to recover access. For a wallet derived from a recovery phrase, the phrase is sensitive even if the original device never goes online. A useful test is whether the owner can restore the expected addresses using the documented recovery process without exposing the backup to a connected service.
 
+## Keeping signing away from an online device
+
+A user prepares a payment in online wallet software and reviews the transaction on an offline signing device. The device returns a signature, and the online software broadcasts the signed transaction. Keeping the key offline reduces exposure to online theft, while checking the displayed destination still matters.
+
 ## Further reading
 
 - [Choosing a Bitcoin wallet](https://bitcoin.org/en/choose-your-wallet)

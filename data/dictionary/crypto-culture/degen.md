@@ -20,6 +20,10 @@ One person may be experimenting with a small amount, while another may be relyin
 
 Imagine two people try the same new swap protocol. One tests with a tiny balance, while the other moves most of a portfolio into a leveraged position. They might both call the activity degen in a chat. The amount and the product mechanics determine how a failure affects each person.
 
+## What someone means by a degen trade
+
+A trader calls a tiny position in a new token a degen trade because its price and liquidity could change abruptly. The label can be playful or critical. It gives you a clue about the speaker's attitude toward risk, while the asset's actual risks need independent evidence.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

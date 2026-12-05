@@ -16,6 +16,10 @@ A wallet checks chain data to calculate balances and uses a signer to authorize 
 
 A typical payment flow asks you to select a chain and recipient, review the fee and action, sign, and broadcast. The resulting hash tracks the submitted operation. A wallet can then look for inclusion and status. Balance display, signing, broadcasting, and chain verification can each be handled by different software.
 
+## What comes back after a restore
+
+A phone wallet is deleted, then restored from valid recovery information in compatible software. The wallet reconstructs or regains access to its signing ability and queries the chain for the current balance. The chain still holds the account and asset records throughout the process.
+
 ## Further reading
 
 - [Ethereum wallets](https://ethereum.org/wallets/)

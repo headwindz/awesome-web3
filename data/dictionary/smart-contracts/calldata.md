@@ -21,6 +21,16 @@ Calldata supplies inputs for the call. Memory is temporary working space, and st
 
 A transaction to a swap router can have a zero native value field and still pass a token amount in calldata. The router reads those bytes and may use an allowance to transfer the input token. Inspect the decoded arguments to see what was requested and the logs or balances to see what happened.
 
+## What a contract receives from a wallet
+
+When a wallet asks a token contract to transfer funds, the destination address identifies the token contract. The calldata encodes the selected function and values such as the recipient and amount. A wallet decoder can translate those bytes into names and values if it has the right interface information.
+
+## How it works
+
+1. **Choose an action**: The wallet prepares a call to a function on the destination contract.
+2. **Encode the arguments**: The function selector and arguments are packed into the transaction’s data field.
+3. **Read the input**: The contract interprets the bytes as part of executing the transaction.
+
 ## Further reading
 
 - [Solidity ABI specification](https://docs.soliditylang.org/en/latest/abi-spec.html)

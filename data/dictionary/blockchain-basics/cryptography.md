@@ -16,6 +16,10 @@ A Bitcoin payment references an earlier output and provides evidence that it can
 
 A digest commits to particular bytes, so it is useful for checking whether retrieved data matches the original. A signature additionally ties an authorization to a key. Encryption serves a different purpose by restricting access to readable content. A public chain can use hashes and signatures extensively while publishing transaction information to everyone.
 
+## Three jobs in one payment
+
+A hash gives a compact fingerprint of transaction data. A signature lets nodes check that the spender authorized the transaction. Encryption, where used, hides information from parties without the key. A public blockchain can use hashes and signatures while publishing addresses and amounts for everyone to read.
+
 ## Further reading
 
 - [NIST Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)

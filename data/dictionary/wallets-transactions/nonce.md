@@ -16,6 +16,10 @@ Suppose an Ethereum account has already used nonces zero through four. A transac
 
 Wallets can attempt to replace a stuck pending transaction by submitting another signed transaction with that account nonce and fee terms that satisfy node policies. Only one transaction can occupy the position on the accepted history. Check the account and the included transaction hash when deciding which action was actually carried out.
 
+## Why a later Ethereum payment can wait
+
+An Ethereum account sends transactions with nonces 12 and 13. If nonce 12 stays pending, nonce 13 normally cannot execute first from that account. A valid replacement with the same nonce can compete for inclusion, subject to the node's relay rules and the network's fee conditions.
+
 ## Further reading
 
 - [Ethereum accounts](https://ethereum.org/developers/docs/accounts/)

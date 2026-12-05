@@ -20,6 +20,10 @@ A project can succeed by one definition while participants have different result
 
 After a difficult release, a team can post WAGMI to thank everyone for continuing the work. A trading chat can use the same phrase after a price rise. In the first setting it signals solidarity, while in the second it may express shared confidence in a market outcome.
 
+## Using wagmi after a setback
+
+After a test deployment fails, a contributor might post “wagmi” while the team starts debugging. The “we” turns the expression into collective encouragement. In a trading thread it can also express shared optimism, with no concrete prediction implied.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

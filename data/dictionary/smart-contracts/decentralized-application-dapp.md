@@ -16,6 +16,10 @@ A dApp can serve its website conventionally while storing some state or executin
 
 The relevant questions include who controls the contract, what data remains offchain, and which permissions a wallet grants. A transaction receipt can establish that a call succeeded without proving that a site rendered it accurately. Follow the action across the interface, signer, and contract to understand the system.
 
+## From a web button to a contract
+
+A marketplace's website displays a listing. When a buyer clicks purchase, the interface prepares a transaction for the wallet, and a contract applies the sale rules if the transaction succeeds. The interface, listing index and media can be hosted separately from the contract that settles the sale.
+
 ## Further reading
 
 - [Ethereum introduction to dapps](https://ethereum.org/developers/docs/dapps/)

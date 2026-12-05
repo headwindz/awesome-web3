@@ -20,6 +20,10 @@ Look for holdings, compensation, referral links, or a relationship to the issuer
 
 A post can say a token is widely used and include an affiliate link. The link gives the author a potential incentive. Actual usage can be explored through deployed applications and transaction activity, with a clear definition of what counts as use. The incentive and the evidence are evaluated separately.
 
+## Looking for the incentive behind a post
+
+A creator repeatedly promotes a token and shares a referral link. Readers may call it shilling because the promotion and its incentive are visible. Even when a promoter sounds sincere, disclosed holdings, compensation and supporting evidence give the praise more context.
+
 ## Further reading
 
 - [CFTC guide to digital asset fraud](https://www.cftc.gov/LearnAndProtect/digitalassetfrauds)

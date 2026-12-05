@@ -16,6 +16,10 @@ Some holders operate their own validator, while others use delegation or a pool 
 
 A quoted reward can depend on protocol issuance, fees, participation, and an operator's commission. The ability to exit depends on network withdrawal rules and, where applicable, the product's terms. To understand a particular staking position, trace who holds the keys and what must happen onchain before the original asset can return to your wallet.
 
+## What happens when you delegate stake?
+
+In a network with delegation, Sam assigns stake to support a validator. The chain may let Sam keep custody while linking rewards and some risks to that validator's performance. Unstaking can take time, and the details depend on the network. A pooled service may add its own fee or withdrawal rules.
+
 ## Further reading
 
 - [Ethereum proof of stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)

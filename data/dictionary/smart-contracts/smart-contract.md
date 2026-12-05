@@ -16,6 +16,10 @@ A deployed contract can hold data and apply rules when called by a transaction o
 
 A contract may deliberately give administrators permission to pause actions, set parameters, or upgrade an implementation. Other deployments can have fixed code and still rely on changing external inputs. The contract's public interface and the distribution of authority both affect what users can expect.
 
+## Turning a simple rule into shared state
+
+Imagine a contract that holds a refundable reservation deposit. It records who deposited funds and defines which address can request a refund within a time window. A transaction triggers that check, and nodes verify the result. The contract can react only to information available in its execution environment.
+
 ## Further reading
 
 - [Ethereum smart contracts](https://ethereum.org/developers/docs/smart-contracts/)

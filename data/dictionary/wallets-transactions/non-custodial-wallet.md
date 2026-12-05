@@ -16,6 +16,10 @@ A self-custody wallet puts the decisive signing authority with the user or the s
 
 A conventional wallet may restore access from a recovery phrase and the appropriate derivation rules. A smart contract wallet might instead use guardians, multiple signers, or a custom recovery process. Those arrangements can give the user control in different ways. Identify who can replace a signer and what powers, if any, a remote provider retains.
 
+## Moving to compatible wallet software
+
+A user can recover a self-custodied account in compatible software if they have the required key material and account settings. The blockchain record remains at the same address. A smart account may use other recovery mechanisms, so the backup procedure depends on the wallet design.
+
 ## Further reading
 
 - [Ethereum wallets](https://ethereum.org/wallets/)

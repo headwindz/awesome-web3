@@ -20,6 +20,10 @@ A deliberate long-term plan can include conditions that prompt a review. A meme 
 
 Someone can say they HODLed an NFT or governance token even though the expression began in a Bitcoin discussion. The common idea is continued ownership amid pressure to sell. The specific risks can differ substantially across assets, so the borrowed shorthand does not imply a shared investment case.
 
+## What a holder is signaling
+
+A user who keeps their bitcoin through a sharp decline might post “still hodling.” They are signaling a willingness to hold through volatility. The term grew from a misspelling of “hold” and later acquired the playful expansion “hold on for dear life.”
+
 ## Further reading
 
 - [Original 2013 BitcoinTalk HODL post](https://bitcointalk.org/index.php?topic=375643.0)

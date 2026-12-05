@@ -16,6 +16,10 @@ A hard fork can introduce a block rule that older clients reject. Upgraded nodes
 
 If groups continue to operate incompatible rules, both branches can survive as separate networks. An account or output can exist in their pre-split history, while subsequent transfers are evaluated on each branch. Users need to identify the network and its replay protections when reasoning about post-fork actions.
 
+## Why an old client might stop following
+
+Imagine an upgrade allows blocks larger than the old limit. Upgraded nodes can accept a qualifying larger block, while nodes enforcing the old rules reject it. If most users upgrade together, the network can continue on one branch. A lasting split requires participants to keep supporting incompatible histories.
+
 ## Further reading
 
 - [NIST Blockchain Technology Overview](https://www.nist.gov/publications/blockchain-technology-overview)

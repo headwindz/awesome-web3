@@ -16,6 +16,10 @@ A phone wallet or browser extension often keeps a signer ready to approve transa
 
 Unlocking a hot wallet lets its owner approve actions. Some of those actions grant permissions that remain active onchain even after the wallet is locked, such as an ERC-20 allowance. Signing controls, device security, and reviewing past permissions address different parts of the wallet's exposure.
 
+## Why an app wallet can sign quickly
+
+A phone wallet can sign immediately because its key is accessible on a connected device. This is convenient for daily transactions. It also means device compromise or a mistaken approval can affect the funds that the wallet controls.
+
 ## Further reading
 
 - [Ethereum wallets](https://ethereum.org/wallets/)

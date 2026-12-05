@@ -20,6 +20,10 @@ One group may use it for building a product, another for a speculative outcome. 
 
 Someone posts a first working demo and receives a GMI reply. In that context the reply probably encourages the person to keep building. It does not tell readers what the demonstration covers or whether deployment is ready. The demo and its release information are the relevant evidence for those questions.
 
+## How gmi is used in a reply
+
+Someone posts a fix that helps their community recover from a rough launch. A reply of “gmi” expresses confidence in that person or project. The phrase is informal encouragement and can also be used ironically after a lucky outcome.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

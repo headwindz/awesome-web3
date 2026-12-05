@@ -16,6 +16,10 @@ A group might praise holders who keep a position through a severe drop, calling 
 
 A holder still faces price movements, liquidity constraints, and any custody or contract risks. If the term appears in a community argument, separate the social expectation from the asset and the person's time horizon. Long holding periods alone do not establish that the underlying choice was sound.
 
+## How the same reaction can have two meanings
+
+After a steep price drop, one holder posts a diamond emoji to signal that they plan to keep holding. Friends may read it as conviction or as a joke about refusing to exit. The meme describes behavior. It cannot tell you whether the reasons for holding are still valid.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

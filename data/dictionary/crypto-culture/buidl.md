@@ -20,6 +20,10 @@ A demo, public repository, contract deployment, or working release can give mean
 
 A hackathon team can post a BUIDL message next to a link to its project. To see what the team has achieved, open the demo or inspect the release description. A prototype can establish that a particular interaction works, while a deployed service has separate operating requirements.
 
+## When a meme becomes a call to build
+
+A developer might write “prices are quiet, time to BUIDL” before posting a wallet prototype. The deliberate misspelling echoes HODL and redirects attention to making something. It can refer to maintaining documentation, organizing a community or testing tools as well as writing code.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)

@@ -16,6 +16,10 @@ A project can accept payment and distribute tokens immediately or promise delive
 
 Receiving a token does not guarantee a market for it or delivery of features described in sale materials. The token contract, vesting records, and official offering documents answer different questions. Legal treatment depends on the particular offer and jurisdiction.
 
+## What an offering delivers
+
+A project announces that buyers will contribute funds in exchange for a set number of tokens. Terms can specify immediate delivery, a later claim or a vesting schedule. Whether the token represents access, voting rights or something else depends on the offering and its governing documents.
+
 ## Further reading
 
 - [SEC DAO investigation report](https://www.sec.gov/litigation/investreport/34-81207.pdf)

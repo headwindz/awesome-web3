@@ -16,6 +16,10 @@ BNB Smart Chain uses Ethereum-style addresses and smart contract interfaces. A c
 
 BNB Chain can refer to an ecosystem instead of one execution environment. Documentation and wallet selectors name specific networks. Identify the network that holds the asset and the network that will receive it before using a bridge, exchange withdrawal, or app.
 
+## Finding an asset on the intended chain
+
+A token may be listed under the same symbol on Ethereum and BNB Smart Chain. A wallet shows the contract balance for the currently selected chain. To receive a transfer, the chosen withdrawal network must match the network the recipient expects to use.
+
 ## Further reading
 
 - [BNB Smart Chain overview](https://www.bnbchain.org/en/bnb-smart-chain)

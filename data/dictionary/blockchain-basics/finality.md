@@ -16,6 +16,10 @@ A wallet may report a successful transaction as soon as the receipt is available
 
 Bitcoin recipients can wait for further blocks, which increases the work needed to replace the payment's history. An Ethereum application can separately observe the finalized checkpoint under proof of stake. An application's confirmation policy is a business rule. Compare it with the network signal before treating a credit, withdrawal, or handoff as settled.
 
+## When a payment can be treated as settled
+
+A payment may first show as included while competing branches are still possible. On Bitcoin, each later block adds work that would have to be overtaken to replace the payment's history. Ethereum also has a formal finalized status based on validator votes. The way to read the status depends on the network.
+
 ## Further reading
 
 - [Bitcoin payment processing](https://developer.bitcoin.org/devguide/payment_processing.html)

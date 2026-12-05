@@ -16,6 +16,10 @@ A validity proof verifies that a state transition follows an encoded rule set. F
 
 A proof establishes what the verifying program was built to check. It does not itself ensure that users can retrieve the batch contents, that the encoded rules match an application's intentions, or that no administrator can change verification rules. Each of those properties needs separate evidence.
 
+## Checking a claim about a batch
+
+A rollup publishes a claimed transition from one state to another and a proof. The verifier checks the proof against public inputs such as the state commitments. That check can establish the transition under the encoded rules without re-executing the entire batch in the base-chain contract.
+
 ## Further reading
 
 - [Ethereum ZK-rollup guide](https://ethereum.org/developers/docs/scaling/zk-rollups/)

@@ -17,6 +17,10 @@ A contract can revert when a caller violates a requirement or when a downstream 
 
 A failed top-level execution can be included in a block and consume gas. A simulation can help identify a cause before broadcast, but the relevant chain state can change. Check the receipt status and, when available, the reported error or execution trace to understand the actual outcome.
 
+## What survives a failed contract call?
+
+A contract starts a sequence of updates but discovers a required condition is false. A revert rolls back the updates from that call. If the failure reaches the top level, the transaction reports failure and its state changes roll back. The sender can still pay gas for execution already performed.
+
 ## Further reading
 
 - [EIP-140 REVERT instruction specification](https://eips.ethereum.org/EIPS/eip-140)

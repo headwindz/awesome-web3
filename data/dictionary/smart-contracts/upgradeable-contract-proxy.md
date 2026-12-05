@@ -17,6 +17,10 @@ A proxy forwards calls to an implementation under a defined pattern. Many design
 
 The administrator can be a signer, multisig, or governance mechanism with a delay. The implementation must also preserve the expected storage layout during an upgrade. To evaluate a proxy, inspect its current implementation and the authority that can switch it.
 
+## How a familiar address can gain new behavior
+
+A proxy can keep the address users call and retain its stored balances while forwarding execution to an implementation contract. An authorized upgrade points it to a new implementation. The permissions and storage layout matter because a change can alter how the same address interprets existing balances.
+
 ## Further reading
 
 - [ERC-1967 proxy storage slots](https://eips.ethereum.org/EIPS/eip-1967)

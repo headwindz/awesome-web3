@@ -16,6 +16,10 @@ Suppose a wallet marks a transfer as sent and gives you a hash. Search for that 
 
 A token transfer can appear under a contract call rather than in the top-level value field. The explorer uses event logs to show the movement in a readable form. Likewise, an address label can make a contract easier to recognize. Treat labels as editorial information and check the contract address when identity matters.
 
+## Checking whether a transfer succeeded
+
+When a wallet provides a transaction hash, look it up on an explorer for the same network. Check the status, recipient and amount. On a smart-contract chain, the top-level recipient might be a contract, with the token transfer shown separately in the event logs. The explorer is an interface to the chain's records.
+
 ## Further reading
 
 - [Ethereum block explorers](https://ethereum.org/developers/docs/data-and-analytics/block-explorers/)

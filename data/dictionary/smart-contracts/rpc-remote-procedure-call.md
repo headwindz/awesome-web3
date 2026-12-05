@@ -16,6 +16,10 @@ A wallet can use RPC calls to query a balance, simulate a call, or broadcast an 
 
 An endpoint can report a stale block or be connected to a different chain. A simulation reads a particular state and can produce a different outcome from an included transaction. Check the chain ID, block reference, and transaction receipt when a call result conflicts with the wallet's display.
 
+## What a wallet asks a node
+
+To show an account balance, a wallet sends a read request to an RPC endpoint and displays the result. To broadcast a payment, it usually signs locally and sends the signed transaction through RPC. A service that answers RPC requests can also enforce its own rate limits or lag behind the chain tip.
+
 ## Further reading
 
 - [Ethereum JSON-RPC API](https://ethereum.org/developers/docs/apis/json-rpc/)

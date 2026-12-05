@@ -17,6 +17,10 @@ A Bitcoin wallet selects unspent outputs it can authorize and creates new output
 
 The first accepted block containing a transaction gives it one confirmation in the usual Bitcoin count. Each successor on the same branch adds another. Waiting for more confirmations raises confidence because replacing that history requires more accumulated work. A wallet balance, a pending notification, and a confirmed payment therefore describe distinct stages of a transfer.
 
+## What happens when you pay with bitcoin?
+
+Suppose a bookstore asks for 0.001 BTC. Your wallet builds and signs a transaction that spends existing outputs and creates a new output for the store. Miners can include it in a block. The store can use its own node or a service to see the payment and decide how many confirmations to wait for.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)

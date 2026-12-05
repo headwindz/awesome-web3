@@ -20,6 +20,10 @@ The reward rate can fall when more deposits share the same emissions. The reward
 
 A position might earn reward tokens while its deposited assets lose value relative to holding them separately. Claiming, converting, and withdrawing can also incur costs. Compare the value you can actually withdraw with the value of the initial assets under a defined benchmark and time period.
 
+## Separating fees from reward tokens
+
+An app might show a high yield for a pool that earns a small amount in trading fees and a larger amount in newly issued tokens. If those tokens fall in price or emissions end, realized dollar returns can be lower. The value of the deposited position can also change independently of rewards.
+
 ## Further reading
 
 - [Aave supply mechanics](https://aave.com/help/supplying/supply-tokens)

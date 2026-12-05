@@ -16,6 +16,10 @@ A smart contract wallet can require two owners to approve a call, let a key oper
 
 A wallet that supports upgrades or modules can add behavior over time. Those features can fix bugs or make recovery easier, and their administrators may also gain meaningful control. Examine the owner policy, recovery mechanism, and upgrade authority together when trying to understand who can act for the account.
 
+## Encoding approval rules in the wallet
+
+A family wallet may require two signers for large payments and allow one signer to approve a small daily spend. The contract applies those rules when a request is executed. Recovery options, limits and upgrade permissions depend on the wallet's code and configuration.
+
 ## Further reading
 
 - [Safe smart account concepts](https://docs.safe.global/advanced/smart-account-concepts)

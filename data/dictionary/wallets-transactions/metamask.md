@@ -16,6 +16,10 @@ A website can ask the wallet to share a selected address, request a transaction,
 
 A connection lets a site learn account information it needs to build a request. The transaction or signature prompt is the point at which the site asks for authorization. Review the network, destination, and method where available. A signature can matter outside the wallet interface if a contract or app accepts it as permission.
 
+## Following a connection and a signature
+
+A DApp asks MetaMask to connect so it can learn which account to display. Later it asks for a particular signature or transaction. Connecting and authorizing are separate prompts, and reviewing the selected network and requested action helps you understand which permission is being granted.
+
 ## Further reading
 
 - [MetaMask getting started](https://support.metamask.io/start/getting-started-with-metamask/)

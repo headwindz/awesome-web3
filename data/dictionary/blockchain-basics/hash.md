@@ -16,6 +16,10 @@ A publisher can share a file separately from its digest. After downloading, you 
 
 Hash functions operate on a precise representation. Whitespace, field order, or a different encoding can change the bytes and therefore the digest. Protocols such as Bitcoin specify how transaction and header fields are serialized so independent implementations can calculate identical identifiers. The algorithm and serialization matter as much as the text a wallet displays.
 
+## Checking whether data changed
+
+Suppose a download page publishes a file's expected hash. You hash the downloaded bytes and compare the two values. A mismatch tells you the bytes differ. A match gives strong evidence of integrity when you obtained the expected hash from a trusted source and the hash function is suitable.
+
 ## Further reading
 
 - [NIST Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)

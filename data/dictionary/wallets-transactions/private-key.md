@@ -16,6 +16,10 @@ When a wallet signs a payment, the network receives the transaction and signatur
 
 A recovery phrase can derive a sequence of private keys in a typical deterministic wallet. Anyone who obtains the material and required parameters may be able to reproduce the same signing authority. Changing a wallet application's password can protect access to that local copy. A compromised key itself is replaced by moving control to fresh credentials.
 
+## What possession of a key allows
+
+A wallet uses a private key to authorize a spend with a signature. The network can verify that signature using public information. Someone who copies the key can create signatures too, so safeguarding the key matters even if an account is already visible in an explorer.
+
 ## Further reading
 
 - [Ethereum accounts](https://ethereum.org/developers/docs/accounts/)

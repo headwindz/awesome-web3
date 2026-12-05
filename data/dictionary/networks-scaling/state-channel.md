@@ -16,6 +16,10 @@ Two participants can open a channel and sign successive balances under its rules
 
 A participant may try to settle using an older state. Channel designs define ways for others to respond with newer evidence or exercise other remedies. Monitoring, dispute windows, and who holds the necessary data affect how participants can defend their claims.
 
+## Updating balances without publishing every move
+
+Two players lock funds in a channel and exchange signed updates after each round. Once they agree on the latest balance, they can settle that result onchain. A dispute procedure lets either party bring signed evidence to the chain if the other stops cooperating.
+
 ## Further reading
 
 - [Ethereum state channels](https://ethereum.org/developers/docs/scaling/state-channels/)

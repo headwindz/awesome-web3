@@ -16,6 +16,10 @@ Start with the problem the paper tries to solve and identify the assumptions nee
 
 A paper may describe planned features, use a simplified model, or predate later upgrades. For a claim such as whether a network supports a particular operation, check its implementation documentation and specifications. A useful reading practice is to mark which statements describe the original proposal and which have evidence from the current system.
 
+## Reading a design claim closely
+
+Suppose a whitepaper claims fast settlement. Find the part that defines when a transaction settles and what assumptions make that possible. Then compare the described design with the live implementation. The document can explain intent and trade-offs even when later software versions have changed.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)

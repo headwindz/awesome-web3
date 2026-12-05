@@ -16,6 +16,10 @@ A blockchain naming service can associate a human-readable name with one or more
 
 A name used in a wallet can also have content records in applications that understand them. Browser handling depends on the naming system, gateway, or integration involved. When troubleshooting, first identify whether the application supports the particular name and record. Then verify what value it resolves before relying on it.
 
+## Why name resolution depends on the wallet
+
+A user publishes an address record under a blockchain domain. A wallet that supports the relevant naming system can resolve the name to a payment address. Another wallet may lack that integration, so check the resolved address before signing a transfer.
+
 ## Further reading
 
 - [Unstoppable Domains developer documentation](https://docs.unstoppabledomains.com/)

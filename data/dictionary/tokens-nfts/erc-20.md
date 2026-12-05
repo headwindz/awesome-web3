@@ -20,6 +20,10 @@ Contracts may impose fees, have issuer controls, or handle transfer responses di
 
 If a wallet has 12 tokens and sends 4, the token contract updates the sender's and recipient's balances according to its logic. The user can pay the network fee using the chain's native coin. An explorer can therefore display a token transfer even when the transaction sends no native value to the recipient.
 
+## Why wallets can display unfamiliar tokens
+
+A wallet can query an ERC-20 contract for your balance using a shared interface. If a token uses six decimals, one million base units are displayed as one whole token. Common methods make integration easier, while a particular contract can add rules that affect how transfers behave.
+
 ## Further reading
 
 - [ERC-20 standard](https://eips.ethereum.org/EIPS/eip-20)

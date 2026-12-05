@@ -20,6 +20,10 @@ A financial app can depend on oracle operators, upgrade administrators, front-en
 
 A deposit transaction can transfer collateral to a lending contract and create a position. A price feed helps determine how much the position can borrow, and anyone eligible under the rules can liquidate it after a threshold breach. The contracts, oracle, and governance each govern a different part of that result.
 
+## What a lending app does when you borrow
+
+A user connects a wallet and supplies collateral. The lending contract checks its value against the proposed debt and, if the position meets the rules, sends the borrowed asset. The app's interface helps construct the transaction. The contract holds the position and applies the repayment and liquidation rules.
+
 ## Further reading
 
 - [Ethereum DeFi overview](https://ethereum.org/defi/)

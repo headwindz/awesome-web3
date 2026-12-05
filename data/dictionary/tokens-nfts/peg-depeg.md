@@ -17,6 +17,10 @@ A redemption or conversion path can create an incentive to buy below the target 
 
 A temporary imbalance in one pool and a failure of the underlying redemption mechanism can both appear as a price deviation. Compare the asset's prices across venues and examine the issuer or protocol's ability to honor redemptions. That evidence helps distinguish market depth from backing or access problems.
 
+## When a price moves away from its target
+
+A stablecoin aiming for $1 might trade at $0.97 on a venue during heavy selling. If eligible traders can redeem it for $1 and trust that process, buying and redeeming can help narrow the difference. Fees, delays and limits can keep an apparent arbitrage from closing the gap.
+
 ## Further reading
 
 - [Ethereum.org introduction to stablecoins](https://ethereum.org/stablecoins/)

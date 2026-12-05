@@ -16,6 +16,10 @@ Suppose an interface quotes 1,000 units of a token and sets a minimum output of 
 
 A tighter minimum controls the worst allowed output but can make a transaction more likely to revert as conditions change. Gas can still be paid when an included transaction reverts. Compare the minimum with the quote and distinguish the cost imposed by your own trade from subsequent price changes.
 
+## Comparing the quote with what actually arrives
+
+Suppose a swap quotes 100 tokens and you set a minimum receive amount of 99. An intervening trade changes the output to 99.4, so the swap can still execute. At 98.8, a contract enforcing that limit reverts. A quote can already include your own price impact before any later changes.
+
 ## Further reading
 
 - [Uniswap swaps and user protection](https://developers.uniswap.org/docs/get-started/concepts/traders/swaps)

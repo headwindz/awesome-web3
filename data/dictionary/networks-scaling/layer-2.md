@@ -16,6 +16,10 @@ A rollup can process a batch of actions and send the base chain a commitment alo
 
 Ask what a user can do if an operator is offline or refuses a transaction. The answer can depend on data availability, withdrawal rules, and which contracts or parties verify the result. Fast acknowledgment and the ability to exit to the base chain are separate properties.
 
+## Why confirmation can have multiple stages
+
+A rollup wallet can show that a transfer ran on layer 2 before a corresponding commitment settles on layer 1. Each stage gives different assurances. A direct withdrawal to layer 1 may require waiting for the system's proof or challenge conditions, depending on the design.
+
 ## Further reading
 
 - [Ethereum scaling](https://ethereum.org/developers/docs/scaling/)

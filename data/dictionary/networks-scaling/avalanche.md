@@ -16,6 +16,10 @@ Avalanche's C-Chain runs an Ethereum-compatible execution environment. Other Ava
 
 Compatibility can let developers reuse tooling and much of a contract's code. Assets, contract deployments, and chain state still belong to a particular network. Check the chain ID and the contract addresses before assuming an app or token is available in a deployment.
 
+## Choosing the network behind an address
+
+A wallet user may recognize Avalanche's C-Chain as an EVM environment and see a familiar address format. A blockchain elsewhere in the Avalanche ecosystem can have its own asset balances and rules. Choose the chain that the sender, recipient and application actually support.
+
 ## Further reading
 
 - [Avalanche documentation](https://build.avax.network/docs)

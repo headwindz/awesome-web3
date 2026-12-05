@@ -17,6 +17,10 @@ Suppose an Ethereum owner approves a router for 100 units of an ERC-20 token. Th
 
 The permission belongs to the combination of owner, token contract, and spender. A site's display name does not define the spender. If you check an approval in an explorer, match the token and spender addresses with the intended transaction. An allowance can remain available even after the site is disconnected.
 
+## What an approval leaves behind
+
+If a user approves a router to spend up to 100 tokens, the approval can remain after the first trade if the allowance is only partly used. The user can check the allowance for that token and spender and change it through an appropriate transaction.
+
 ## How it works
 
 1. **Set allowance**: The owner authorizes the token contract to record a spending limit for a particular spender.

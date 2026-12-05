@@ -20,6 +20,10 @@ Reported volume summarizes trades that already happened. Depth describes how muc
 
 Suppose the first seller offers two units at 10 and the next offers eight units at 11. Buying one costs 10. Buying ten clears both offers and costs 108 before fees. The best visible quote remains a useful starting price, while available quantities determine the average execution price.
 
+## Why the same order can get a different price
+
+Imagine a market where many sellers offer a token around $1. A buyer can fill a larger order near that price than in a market with only a few sellers. In an AMM, the reserves and curve determine a similar measure of depth. A displayed price alone tells you little about the price for your full order.
+
 ## Further reading
 
 - [Uniswap swaps and price impact](https://developers.uniswap.org/docs/get-started/concepts/traders/swaps#price-impact)

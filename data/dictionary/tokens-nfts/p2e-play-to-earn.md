@@ -20,6 +20,10 @@ A game can adjust emissions or eligibility as more players participate. Market d
 
 A game can show points earned from a tournament and later convert eligible points into transferable tokens. Until the conversion and transfer happen, the player has whatever claim the game's terms provide. Recording a reward in a game account and holding a token in a wallet are two distinct states.
 
+## Following a reward beyond the game
+
+A player earns ten reward tokens by completing quests. If withdrawals are allowed, those tokens might be traded in an external market. The amount realized depends on market price, liquidity, fees and any withdrawal restrictions, while the game may change its reward rules over time.
+
 ## Further reading
 
 - [Axie Infinity whitepaper](https://whitepaper.axieinfinity.com/)

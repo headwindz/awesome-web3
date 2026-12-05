@@ -16,6 +16,10 @@ In Ethereum proof of stake, a slot is a chance for a validator to propose a bloc
 
 A chain can use an epoch to rotate a committee, apply stake changes, or organize rewards. The relevant delay depends on the network and the event in question. When documentation says a state change takes effect in a future epoch, check what triggers that change and how the protocol defines its time boundary.
 
+## Reading time in slots and epochs
+
+Imagine a protocol that groups 32 slots into an epoch. Each slot gives an assigned validator an opportunity to propose a block. Several slots can pass without blocks, and the epoch still advances on the schedule. A blockchain can use the epoch boundary to update duties or evaluate votes.
+
 ## Further reading
 
 - [Ethereum proof of stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)

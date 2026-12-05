@@ -16,6 +16,10 @@ A credential issuer can deploy a token whose transfer rules prevent ordinary mov
 
 People can lose keys or need to change wallets. A credential system needs a policy for moving recognition to a replacement address. Publicly visible records can also reveal associations, even when an application hides them in its interface. Review both the issuer's policy and the chain data it publishes.
 
+## Issuing a credential that stays with an account
+
+A course provider could issue a nontransferable completion token to a learner's wallet. A verifier can check who issued it and which address received it. The credential's reliability also depends on how the issuer checked identity and whether its design allows revocation or reissue after account loss.
+
 ## Further reading
 
 - [ERC-5192 minimal soulbound NFTs](https://eips.ethereum.org/EIPS/eip-5192)

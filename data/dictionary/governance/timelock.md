@@ -21,6 +21,10 @@ The waiting period gives users time to inspect destinations, parameters, and per
 
 An explorer can show a queue event for a specific operation and a later transaction that executes it. Compare the operation identifier and call parameters across both records. Governance approval, readiness after the delay, and actual execution are distinct stages that can appear days apart.
 
+## Following an approved change through a delay
+
+A proposal to change a fee passes on Monday and is queued with a two-day delay. Users have time to inspect the queued action before it becomes executable. Depending on the contract, someone may still have to send a separate transaction to carry it out.
+
 ## How it works
 
 1. **Queue an approved action**: Governance schedules the operation for a future time.

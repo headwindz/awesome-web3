@@ -16,6 +16,10 @@ Imagine several replicas maintaining the same account ledger. A faulty replica t
 
 A protocol can preserve safety during a network partition by withholding a decision until enough participants can communicate. Progress is a separate property and depends on the network assumptions. When reading a fault threshold, check whether it counts machines or stake, then check what happens if enough participants are offline.
 
+## Agreement when a participant lies
+
+Imagine four participants using a protocol that requires three votes for a decision and is designed to handle one faulty participant. A liar can send contradictory messages, but the protocol's rules prevent a lone liar from creating two conflicting valid decisions. The exact guarantees depend on how votes, timing and network failures are handled.
+
 ## Further reading
 
 - [Practical Byzantine Fault Tolerance](https://pdos.csail.mit.edu/archive/6.824-2009/papers/castro-practicalbft.pdf)

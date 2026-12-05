@@ -16,6 +16,10 @@ With a content identifier, a client can request matching bytes from a peer or th
 
 A content identifier does not reserve permanent storage. A node or service must retain the content and make it reachable. An NFT may reference an IPFS identifier while a collection arranges pinning separately. To diagnose a missing file, check both the stored reference and whether providers can deliver it.
 
+## Why a file's address changes when you edit it
+
+An NFT can point to an image through an IPFS content identifier. If an artist changes the pixels and adds the new file, it gets a different identifier under the same import settings. The old identifier can still refer to the old content, provided a peer or pinning service continues to make it available.
+
 ## Further reading
 
 - [What is IPFS?](https://docs.ipfs.tech/concepts/what-is-ipfs/)

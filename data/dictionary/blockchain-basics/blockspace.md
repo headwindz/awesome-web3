@@ -17,6 +17,10 @@ On Ethereum, execution gas measures work against a per-block limit. A call that 
 
 A rollup may need base-layer data space even when most execution happens on its own chain. Ethereum blobs have a separate fee market from ordinary execution gas. When comparing congestion or cost, identify the constrained resource first. An increase in capacity for one type of data can leave fees driven by demand for a different resource.
 
+## Why two transfers can cost different amounts
+
+Imagine many people submitting transactions for the same NFT launch. Each block still has a limit on the work it can include. Some users offer higher fees to get included sooner, pushing up the cost of even a simple transfer. When demand falls, the same kind of transfer can become cheaper.
+
 ## Further reading
 
 - [Ethereum block structure](https://ethereum.org/developers/docs/blocks/)

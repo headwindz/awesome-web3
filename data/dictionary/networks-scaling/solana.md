@@ -20,6 +20,10 @@ A transaction can contain multiple instructions and require signatures from diff
 
 Two transactions that write to the same account can contend for that shared state. Operations that use separate writable accounts give the runtime more room to schedule work independently. Check which accounts an instruction touches when analyzing potential bottlenecks in an application.
 
+## Reading a transaction with several instructions
+
+A Solana wallet action may bundle multiple instructions, such as creating a token account and transferring tokens. An explorer can show the programs and accounts each instruction used. The transaction's status helps you distinguish a successful bundle from a failure during one of its steps.
+
 ## Further reading
 
 - [Solana core concepts](https://solana.com/developers/docs/core)

@@ -17,6 +17,10 @@ If a position owes assets worth 600 units and pledges collateral worth 1,000, it
 
 The maximum LTV for adding debt can sit below the liquidation threshold. That gap gives a position some room after opening. Multiple collateral assets can have different parameters, so use the lending protocol's calculation when checking an actual account.
 
+## Reading the ratio as prices move
+
+If a borrower owes $500 against collateral worth $1,000, the position's current LTV is 50%. If collateral value falls to $800 and debt stays the same, the current LTV rises to 62.5%. Lending apps may also show a maximum LTV for opening or increasing debt, with a separate liquidation threshold.
+
 ## Further reading
 
 - [Aave borrowing and maximum loan-to-value](https://aave.com/help/borrowing/borrow-tokens)

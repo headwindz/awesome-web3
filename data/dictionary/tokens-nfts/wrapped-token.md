@@ -16,6 +16,10 @@ A wrapping contract can accept an asset and issue an equivalent token under anot
 
 Before treating a wrapper as interchangeable with the original, trace the process for releasing what backs it. Local contract wrapping and cross-chain representations have different dependencies. Some depend on a custody arrangement or cross-chain message, and others redeem through a contract on the same network.
 
+## What backs a token representation
+
+An ETH wrapper can accept 1 ETH and issue 1 WETH, which a holder can later unwrap through the same contract. A cross-chain wrapped asset may instead rely on a custodian or bridge to hold its backing. In either case, look for who controls the backing and what the redemption path requires.
+
 ## Further reading
 
 - [Ethereum on wrapped Ether](https://ethereum.org/what-is-ether/)

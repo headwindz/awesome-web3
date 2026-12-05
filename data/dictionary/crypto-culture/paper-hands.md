@@ -20,6 +20,10 @@ A price rebound can make the sale seem unfavorable in hindsight. A sound assessm
 
 Among friends, someone might call themselves paper hands after taking a small profit. In a public thread, the phrase can shame people who are selling. Neither use tells you the original plan, whether the person needed liquidity, or what new information arrived before the sale.
 
+## How the label differs from the decision
+
+A holder sells when the price falls and someone calls them paper hands. That observer can see the exit but may know nothing about the holder's time horizon or need for cash. The phrase conveys the group's interpretation of the sale.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

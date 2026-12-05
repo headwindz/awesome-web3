@@ -17,6 +17,10 @@ A wallet can compute or return a hash as soon as it has the relevant transaction
 
 A replacement transaction generally has different signed contents, such as new fee fields, and therefore a different identifier. A wallet may group the old and new attempts because they concern the same payment or nonce. When reconciling an action, use the identifier actually included and check its recipient, result, and network.
 
+## Finding the version that actually landed
+
+A wallet shares the hash of a pending payment, then broadcasts a replacement with updated fee settings. The replacement normally has a different hash. Check which hash was included and which network's explorer you are using before treating the original status as final.
+
 ## Further reading
 
 - [Bitcoin developer guide to transactions](https://developer.bitcoin.org/devguide/transactions.html)

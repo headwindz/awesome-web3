@@ -17,6 +17,10 @@ An Ethereum blob transaction can carry data whose commitment is visible to the p
 
 Blobs have their own fee mechanism and a limited protocol retention window. Services that need older data may need to archive it separately. When interpreting a rollup fee, distinguish the cost of its execution from the cost of publishing data to Ethereum.
 
+## Why rollups publish data in blobs
+
+A rollup batches many transactions into a compact payload. It can publish the payload in a blob and use a commitment to refer to that data. Ethereum provides availability for a limited protocol window, so a node that needs history later may fetch it from an archival service.
+
 ## Further reading
 
 - [EIP-4844 blob transaction specification](https://eips.ethereum.org/EIPS/eip-4844)

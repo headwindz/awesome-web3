@@ -20,6 +20,10 @@ Concentrated liquidity designs let providers allocate capital to a price range. 
 
 A wallet might show a route through two pools and a minimum quantity of the output token. Onchain execution can update several reserves and produce a transfer to the user's address. Review the applicable version and settlement limits before assigning the outcome to a single pool.
 
+## What changes when you choose a different pool
+
+Two Uniswap pools for the same token pair can have different fee tiers and available liquidity. A router may choose one or split the order among several. The resulting quote depends on the actual pools and route, and providing liquidity exposes you to the rules of the pool version you choose.
+
 ## Further reading
 
 - [Uniswap protocol documentation](https://developers.uniswap.org/docs)

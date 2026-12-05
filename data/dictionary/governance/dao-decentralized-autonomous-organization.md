@@ -16,6 +16,16 @@ A community can discuss a proposal offchain, then put it to a vote. An onchain g
 
 Check who can submit proposals, what counts toward quorum, and whether a successful vote directly authorizes a call. Treasury signers, upgrade administrators, and timelocks can each affect how decisions become actions. The governance label alone does not describe these powers.
 
+## Tracing a vote to a treasury payment
+
+A community proposes using its treasury to fund a translation. Members discuss the request and vote under the project's rules. If it passes, a contract or designated signers carry out the payment, depending on how the treasury is controlled. The vote and execution are separate events to check.
+
+## How it works
+
+1. **Propose a payment**: A member asks the DAO to fund a translation.
+2. **Vote under the rules**: Eligible members vote, and the proposal must meet its participation and approval requirements.
+3. **Execute the approved action**: A contract or authorized signers make the treasury payment according to the DAO’s setup.
+
 ## Further reading
 
 - [Ethereum DAOs](https://ethereum.org/dao/)

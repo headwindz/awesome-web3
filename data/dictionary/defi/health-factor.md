@@ -16,6 +16,10 @@ A lending protocol can divide threshold-adjusted collateral by outstanding debt.
 
 If the protocol uses one as its threshold, a reading below one indicates eligibility under that protocol's rules. A price displayed elsewhere can differ from the input used by its oracle. Check collateral eligibility and debt across the whole account when interpreting the number.
 
+## Watching a borrowing cushion shrink
+
+In an Aave-style calculation, $1,000 of collateral at an 80% liquidation threshold backs $600 of debt with a health factor of about 1.33. If the collateral falls to $700, liquidation-weighted collateral falls to $560 and the health factor drops to about 0.93. The position can then become eligible for liquidation.
+
 ## Further reading
 
 - [Aave health factor formula](https://aave.com/docs/aave-v3/markets/health-factor)

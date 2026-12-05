@@ -16,6 +16,10 @@ A throughput figure can count simple payments, contract calls, internal votes, o
 
 A chain can process many transactions per second while a particular action still waits for a block or stronger finality. Sustained throughput, latency, failure rate, and workload mix answer different questions. Use the measurement closest to the activity being compared.
 
+## Comparing two throughput claims
+
+A system processing 600 transactions over 10 seconds averages 60 TPS during that interval. Another system may count bundled operations or internal votes differently. Meaningful comparisons identify what was counted, the time window and the workload.
+
 ## Further reading
 
 - [Solana core concepts](https://solana.com/developers/docs/core)

@@ -16,6 +16,10 @@ Consider a contract call that uses 50,000 gas and pays 20 gwei per gas. The exec
 
 Execution can reach a check that fails after the network has already done some work. The chain can roll back the state changes and still charge for gas consumed by the attempt. Check both the receipt's status and its gas figures when diagnosing a failed interaction. The fee records execution cost and the status records the outcome.
 
+## Two numbers behind an Ethereum fee
+
+Suppose a transaction uses 50,000 gas and the effective price is 20 gwei per gas. Its execution fee is 1,000,000 gwei, or 0.001 ETH. Gas used measures work. The price per gas converts that work into a fee, and chains can charge other components depending on the transaction.
+
 ## Further reading
 
 - [Ethereum gas and fees](https://ethereum.org/developers/docs/gas/)

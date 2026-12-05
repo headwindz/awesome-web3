@@ -20,6 +20,10 @@ A swap changes the composition of the pool and can earn fees for active liquidit
 
 Suppose a full-range pool issues shares to each depositor. If another provider deposits additional assets on the same terms, the original provider can own a smaller percentage of a larger pool. Their underlying claim need not drop by the same percentage because the reserves also increased.
 
+## Where the other side of a swap comes from
+
+If a pool holds ETH and a stablecoin, someone can send stablecoins into its contract and receive ETH from its reserves. After the trade, the reserve balances have changed, so the next quote can change too. Liquidity providers share exposure to that changing inventory under the pool's rules.
+
 ## Further reading
 
 - [Uniswap v2 whitepaper](https://app.uniswap.org/whitepaper.pdf)

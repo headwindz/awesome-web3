@@ -17,6 +17,10 @@ An externally owned account can submit an Ethereum transaction authorized by its
 
 EIP-7702 allows an EOA to authorize delegation to code, adding programmable behavior while the account keeps its key-based authorization. In a wallet flow, distinguish an ordinary transaction signature from a delegation authorization. To understand the resulting permissions, check the delegated code and the account state.
 
+## Following a transaction from a key-controlled account
+
+Alice's wallet signs an Ethereum transaction from her account and sends it to a token contract. The signature authorizes the transaction and the token contract executes its own transfer rules. The account's key and the contract receiving the call play separate roles.
+
 ## Further reading
 
 - [Ethereum accounts](https://ethereum.org/developers/docs/accounts/)

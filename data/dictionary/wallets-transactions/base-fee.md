@@ -17,6 +17,10 @@ Ethereum compares the previous block's gas use with a target. Blocks above targe
 
 If the base fee is 20 gwei and the effective tip is 2 gwei, a transaction pays 22 gwei per unit of execution gas in this example. The base-fee portion is burned and the tip is credited as defined by the protocol. The maximum fee is a cap and can be greater than the actual price.
 
+## What part of the Ethereum fee changes with demand
+
+If a transaction uses 21,000 gas and the block's base fee is 20 gwei per gas, the base-fee portion is 420,000 gwei, or 0.00042 ETH. Ethereum burns that portion. A priority fee, when paid, is a separate component of the execution fee.
+
 ## Further reading
 
 - [EIP-1559 fee market specification](https://eips.ethereum.org/EIPS/eip-1559)

@@ -20,6 +20,10 @@ Compare the methodology as well as the figure. A receipt token redeposited elsew
 
 If a protocol holds 100 units of an asset and no users move funds, a valuation increase from 10 to 12 per unit raises its reported dollar TVL from 1,000 to 1,200. Comparing token balances alongside the dollar figure helps separate deposits and withdrawals from repricing.
 
+## When TVL rises without new deposits
+
+A protocol holds 100 ETH, each priced at $2,000, so that position contributes $200,000 to a dollar-based TVL figure. If ETH rises to $2,500 with no deposits or withdrawals, the contribution grows to $250,000. Compare measurement methods before treating two dashboards' totals as equivalent.
+
 ## Further reading
 
 - [DefiLlama TVL inclusion rules](https://docs.llama.fi/list-your-project/what-to-include-as-tvl)

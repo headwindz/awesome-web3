@@ -20,6 +20,10 @@ A finalized interface standard such as ERC-20 can help wallets and contracts int
 
 A developer decoding a permit can start with ERC-2612 for the fields that belong in the signed authorization. The specific token's contract determines whether that interface is available and how it behaves. This distinction between a written interface and a deployment helps explain why the same wallet feature can work on one token and fail on another.
 
+## What a proposal number tells you
+
+A wallet developer looking up EIP-712 can read the proposed data format and compare it with what wallets actually support. The number identifies a document. Check its type, status and implementation because publication in the EIP repository alone does not activate any changes on a network.
+
 ## Further reading
 
 - [EIP-1: EIP purpose and guidelines](https://eips.ethereum.org/EIPS/eip-1)

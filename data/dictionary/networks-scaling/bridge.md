@@ -16,6 +16,10 @@ In one common design, a source contract locks an asset, then a destination contr
 
 The destination contract needs a reason to accept a claim about the source chain. It may rely on a light client, a proof, or signatures from a group. Withdrawals can also have waiting periods. Identify who can authorize a release and which contract records the claim.
 
+## Tracking both sides of a move
+
+In one bridge design, Alice locks a token on chain A and receives a representation on chain B after the bridge verifies the deposit. Coming back burns the representation and releases the original under the bridge rules. Other bridges can release existing liquidity on the destination instead, with different trust assumptions.
+
 ## How it works
 
 1. **Lock the original**: A source-chain contract or custodian escrows the asset.

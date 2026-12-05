@@ -16,6 +16,10 @@ A limited sale can attract many transactions in the same window. Users compete f
 
 A large fee budget can improve a transaction's chance of prompt inclusion, subject to network and producer behavior. Once the transaction runs, the contract still checks inventory, deadlines, and eligibility. A late purchase attempt can fail after paying for execution. The receipt tells you whether the transaction succeeded, while token balances or logs show what was delivered.
 
+## Why a busy mint can become expensive
+
+A collection opens a limited mint and many people submit transactions at once. Some raise their fee bids to improve their chance of timely inclusion. A transaction included after supply runs out can fail and still cost gas. Demand for block space and competition for the asset both shape the outcome.
+
 ## Further reading
 
 - [Ethereum gas and fees](https://ethereum.org/developers/docs/gas/)

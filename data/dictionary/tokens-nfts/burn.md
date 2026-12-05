@@ -16,6 +16,10 @@ A token contract may implement a burn function that reduces balances and reporte
 
 A burn can change reported supply, circulating supply, or future issuance assumptions depending on its design. Market demand and the size of the removed balance also matter. Check whether the burned tokens were previously circulating and whether an administrator retains issuance authority.
 
+## Reading what happened to supply
+
+Suppose a token contract burns 100 units from a holder and reduces reported total supply by 100. Sending 100 units to an address considered unspendable can also be called a burn, but a balance query and the contract's reported total supply may reflect those two actions differently.
+
 ## Further reading
 
 - [OpenZeppelin ERC-20 burn extension](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#ERC20Burnable)

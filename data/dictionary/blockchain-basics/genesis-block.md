@@ -16,6 +16,10 @@ A node needs an agreed starting point before it can verify subsequent history. N
 
 A test network can share much of a production network's software and still have its own genesis and ledger. Funds on one chain do not appear on the other just because a wallet can display the same address. For developers starting a private chain, everyone who wants to join the same network needs compatible initial configuration.
 
+## How a chain gets its starting point
+
+When two operators start nodes using the same network configuration, both use the same genesis block or starting state as their anchor. A developer can give a private test network a different starting configuration, such as sample account balances. Its later blocks will belong to a separate chain.
+
 ## Further reading
 
 - [Bitcoin blockchain guide](https://developer.bitcoin.org/devguide/block_chain.html)

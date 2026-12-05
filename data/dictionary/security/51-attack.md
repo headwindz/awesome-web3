@@ -16,6 +16,10 @@ Bitcoin nodes compare histories that satisfy the validity rules. A participant w
 
 A payment service can increase its confirmation requirement when it needs stronger assurance against history replacement. The work after a payment's block gives a useful signal, while the appropriate policy depends on the network and value at stake. Proof-of-stake networks have different voting and finality thresholds.
 
+## What control over consensus can change
+
+On a proof-of-work chain, a merchant may see a payment included and later learn that the chain switched to a competing valid history. A participant with majority hash power has a strong ability to influence which valid history wins. A signature from another user's key is still required to spend that user's funds under the normal rules.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)

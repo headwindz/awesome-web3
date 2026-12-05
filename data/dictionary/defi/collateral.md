@@ -16,6 +16,10 @@ A lending protocol can lock deposited assets as collateral and let a borrower wi
 
 The protocol usually defines how much can be borrowed initially and when an existing loan becomes eligible for liquidation. These can be separate thresholds. Identify which deposits count as collateral and what price sources the protocol uses to evaluate them.
 
+## Following a loan secured by ETH
+
+Suppose you deposit $2,000 worth of ETH and borrow $800 of a dollar stablecoin. The ETH secures the debt and remains subject to the lending contract's rules until you repay or adjust the position. If ETH falls enough, the position can become eligible for liquidation even though you still hold the borrowed stablecoin.
+
 ## Further reading
 
 - [Aave borrowing](https://aave.com/help/borrowing/borrow-tokens)

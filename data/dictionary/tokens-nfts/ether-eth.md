@@ -17,6 +17,10 @@ On Ethereum, network fees are denominated in ETH. An account can send ETH direct
 
 Some contracts expect an ERC-20 interface and use wrapped ETH for that purpose. A wallet may display both positions as related values while tracking them through different ledger mechanisms. Use the token contract or native balance field to identify which form a particular action requires.
 
+## Reading balance changes after sending ETH
+
+If you send 0.1 ETH, the recipient can receive that transfer amount while your balance falls by 0.1 ETH plus the transaction fee. ETH serves both as the amount being moved and as the native asset used to pay execution fees.
+
 ## Further reading
 
 - [Ethereum.org guide to ether](https://ethereum.org/what-is-ether/)

@@ -16,6 +16,10 @@ Someone may call a rumor FUD when they believe it is intended to scare holders. 
 
 Find the most precise factual statement and ask who could verify it. A claim about an upgrade may be checked through project records and contracts. A rumor about an unnamed counterparty may be harder to establish. Evidence and uncertainty should survive whatever label the discussion uses.
 
+## Checking a claim before repeating the label
+
+If a post says a bridge has paused withdrawals, someone might dismiss it as FUD. Check whether the bridge operator announced a pause and whether withdrawals can execute. The label describes how a warning is received. Evidence determines whether the warning is accurate.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)

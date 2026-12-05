@@ -16,6 +16,10 @@ A node can store a valid unconfirmed transaction while it waits for inclusion. P
 
 A pending transaction can be included, dropped by a node, or replaced by another transaction under applicable rules. On Ethereum, transactions from the same account with the same nonce compete for that position. Once a block includes one, the others cannot execute at the same nonce on that history.
 
+## Why two explorers can see different pending transactions
+
+A wallet broadcasts a transaction through one node. Some nodes relay it and place it in their pending pools while others may never receive it or may drop it under local rules. Seeing it as pending at one service confirms that service has observed it. Inclusion requires a block.
+
 ## Further reading
 
 - [Ethereum transactions](https://ethereum.org/developers/docs/transactions/)

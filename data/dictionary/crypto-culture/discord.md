@@ -16,6 +16,10 @@ Projects often organize public updates, developer discussion, and support in sep
 
 Start from a project link you have already verified and check the channel's purpose. When an announcement asks you to authorize an onchain action, compare it with official documentation and the wallet request. A Discord role can identify a member inside that server without establishing who controls the linked contract.
 
+## Reading a project server safely
+
+A project may put releases in an announcements channel and technical questions in support. A private message claiming to be from support may still come from an impersonator. Compare links with the project's known website or public channels, and keep recovery phrases out of messages.
+
 ## Further reading
 
 - [Discord beginner guide](https://support.discord.com/hc/en-us/articles/360045138571-Beginner-s-Guide-to-Discord)

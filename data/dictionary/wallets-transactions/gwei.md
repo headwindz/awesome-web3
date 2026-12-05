@@ -16,6 +16,10 @@ One gwei is one billion wei and one billionth of an ETH. A wallet often shows 30
 
 An Ethereum transaction may display a base fee, a maximum priority fee, and a maximum total fee per gas. Each can be denominated in gwei. The effective price on the receipt is the amount actually paid per gas, so use that together with gas used when reconciling the transaction's cost.
 
+## Converting a fee quote into ETH
+
+A wallet quotes 10 gwei per gas. At 21,000 gas used, that rate gives 210,000 gwei, or 0.00021 ETH. Gwei describes the fee rate when written per gas. The total fee also depends on the amount of gas used.
+
 ## Further reading
 
 - [Ethereum gas and fees](https://ethereum.org/developers/docs/gas/)

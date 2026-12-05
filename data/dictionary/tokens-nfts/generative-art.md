@@ -16,6 +16,10 @@ A creator writes a program that maps an input seed to choices such as shapes, co
 
 Some works store generation code and inputs onchain, while others reference files or depend on a rendering environment. The token may preserve the seed even if the current image is hosted elsewhere. Check what is retained and what software is needed to render the work later.
 
+## From a seed to a finished image
+
+An artist writes rules for choosing shapes, colors and placement, then gives the program a seed. If the algorithm is deterministic, the same seed and code produce the same output. A collection can store the code or seed onchain, or link to assets generated and stored elsewhere.
+
 ## Further reading
 
 - [Art Blocks protocol overview](https://github.com/ArtBlocks/artblocks-docs/blob/main/protocol/overview.md)

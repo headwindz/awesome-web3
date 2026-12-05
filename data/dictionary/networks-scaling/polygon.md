@@ -20,6 +20,10 @@ Two systems can both offer a bridge to Ethereum while relying on different mecha
 
 Imagine a wallet already holds a token on Ethereum and then adds Polygon PoS as a network. Switching the view shows Polygon PoS state, which can show no balance for that asset. A bridge or exchange withdrawal can create a destination balance, using the precise destination network selected for that operation.
 
+## Which Polygon network does the app mean?
+
+A wallet or bridge may say “Polygon” while an application names Polygon PoS specifically. The network name matters because addresses, balances and withdrawal paths are interpreted on a particular chain. When comparing architecture, look up that chain's own consensus and settlement model.
+
 ## Further reading
 
 - [Polygon PoS overview](https://docs.polygon.technology/pos/overview/)

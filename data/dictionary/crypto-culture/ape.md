@@ -20,6 +20,10 @@ A rushed swap still specifies a token, quantity, and settlement conditions. If y
 
 Imagine a chat participant says they aped into a new token before checking its supply. They are describing a quick choice, possibly with self-deprecating humor. The message does not say whether the launch was legitimate or what percentage of their funds was involved. Those details need their own evidence.
 
+## Reading the phrase aped in
+
+A user says they aped into a token five minutes after seeing it mentioned in chat. They are describing a quick commitment with little research, often with some self-mockery. The phrase says something about the speed and attitude behind the decision, even if the trade later makes money.
+
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)

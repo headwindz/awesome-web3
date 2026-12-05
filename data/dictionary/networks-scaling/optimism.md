@@ -20,6 +20,10 @@ An interaction can obtain a receipt on OP Mainnet before the relevant data and c
 
 Start with the OP Mainnet receipt for the call. If the action initiates a withdrawal, record the withdrawal identifier and then inspect the bridge's Ethereum-side status. These records show different milestones, so a completed call on the rollup can coexist with a withdrawal still waiting for settlement.
 
+## Reading the name in a wallet or article
+
+A wallet listing “OP Mainnet” refers to a specific Ethereum layer 2. An article discussing the OP Stack may refer to software used to build additional chains. Each chain has its own balances and transactions, even when the chains share parts of their technical design.
+
 ## Further reading
 
 - [OP Stack specification](https://specs.optimism.io/protocol/overview.html)

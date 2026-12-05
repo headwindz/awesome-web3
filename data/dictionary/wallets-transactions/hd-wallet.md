@@ -17,6 +17,10 @@ A hierarchical deterministic wallet starts with shared root material and derives
 
 The derivation path can identify a network convention, an account, a change branch, and an address index. Wallet applications can choose different defaults for those fields or scan different ranges. Write down the recovery requirements for the wallet you use so that a restore can find the expected accounts and their change addresses.
 
+## How one backup can recover several addresses
+
+A wallet can derive its first and second receiving addresses from the same root using different derivation paths. Restoring the backup in compatible software can recover those addresses if it uses the expected paths and any required passphrase. The backup therefore covers more than the address currently on screen.
+
 ## Further reading
 
 - [BIP-32 hierarchical deterministic wallets](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki)

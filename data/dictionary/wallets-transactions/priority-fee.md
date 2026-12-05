@@ -17,6 +17,10 @@ Suppose a transaction offers a maximum tip of 3 gwei and sets a total cap of 25 
 
 The tip can make an eligible transaction more attractive for inclusion, while producer policy and competing transactions can still affect ordering. An included contract call may revert for reasons unrelated to priority. Use the transaction receipt to verify the result and actual effective price after checking the wallet's fee estimate.
 
+## How a fee cap limits the tip
+
+Suppose a block's base fee is 20 gwei, the user's priority fee cap is 3 gwei and the maximum overall fee is 22 gwei per gas. The effective tip can be only 2 gwei per gas because the base fee already uses 20 of the allowed 22.
+
 ## Further reading
 
 - [EIP-1559 fee market specification](https://eips.ethereum.org/EIPS/eip-1559)

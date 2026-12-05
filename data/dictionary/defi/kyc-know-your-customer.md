@@ -20,6 +20,10 @@ A signed challenge shows that someone controls the signing key under the wallet'
 
 Verification can involve a provider or a separate document processor. An onchain action may show a wallet address without publishing the identity documents used at onboarding. Check the provider's policy if you need to understand which party handles the records and how the service associates them with an account.
 
+## Why identity checks can appear during onboarding
+
+A custodial service may ask someone for identification before enabling withdrawals or raising limits. It associates the service account with a verified customer. The public blockchain address by itself may show transaction activity without containing the personal documents the service collected.
+
 ## Further reading
 
 - [Coinbase account reviews](https://help.coinbase.com/en/coinbase/managing-my-account/other/account-review)

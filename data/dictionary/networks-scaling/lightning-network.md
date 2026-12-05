@@ -20,6 +20,10 @@ A routed payment can fail because the selected route lacks capacity or a peer is
 
 A channel may hold bitcoin on both sides, while only the local balance available on one side can initially support a payment in a given direction. A route across several channels needs that capacity at each hop. A receiving wallet therefore has its own inbound liquidity to consider.
 
+## Sending multiple payments through a channel
+
+Two people fund a Lightning channel and exchange updated balances after each payment. A series of payments can update the channel without each one becoming a Bitcoin transaction. They can later close the channel and settle the final balances on Bitcoin. Payments can also route through other channels with enough available liquidity.
+
 ## Further reading
 
 - [Lightning Network overview](https://lightning.network/)

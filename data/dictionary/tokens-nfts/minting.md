@@ -16,6 +16,10 @@ A fungible token can increase an account's balance and total supply through an a
 
 A mint event can record a token entering circulation under a contract's rules. It does not independently verify that an issuer owns a referenced artwork or deposited an underlying asset. Check the authority, supply limits, and external evidence relevant to the particular token.
 
+## What a successful mint creates
+
+A ticketing contract may record a new token ID and assign it to the buyer when a mint transaction succeeds. Some mint methods take payment or check an allowlist before creating the token. The explorer can show the transaction and the resulting ownership change.
+
 ## Further reading
 
 - [OpenZeppelin ERC-721 minting](https://docs.openzeppelin.com/contracts/5.x/erc721)

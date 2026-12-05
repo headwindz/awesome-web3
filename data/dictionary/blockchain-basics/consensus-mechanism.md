@@ -16,6 +16,10 @@ Two nodes might each see a different valid block first. Both can check the trans
 
 A public chain needs a way to account for participants without assuming that one network identity corresponds to one person. Bitcoin weights candidate histories by accumulated work. Proof-of-stake systems assign a role to locked stake under their own voting rules. The assumptions behind that weight determine what it costs to influence the accepted history.
 
+## Choosing between competing blocks
+
+Suppose two valid blocks both reference the same parent. Nodes need rules for which branch to extend and when to treat a result as settled. The consensus design supplies those rules. Checking that both blocks contain valid transactions is one step. Deciding which history to follow is another.
+
 ## Further reading
 
 - [Ethereum consensus mechanisms](https://ethereum.org/developers/docs/consensus-mechanisms/)

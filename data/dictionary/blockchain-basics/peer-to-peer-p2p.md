@@ -16,6 +16,10 @@ A Bitcoin transaction reaches the network when a wallet or intermediary sends it
 
 Peer-to-peer describes the links that carry protocol messages. There can still be structured roles such as seed services for finding peers and gateways for users who connect through web apps. To evaluate independence, look at both who can exchange protocol messages and who has the power to decide what becomes accepted history.
 
+## How a transaction spreads
+
+A wallet sends a signed transaction to one node. That node can pass it to several peers, which relay it again. Each peer applies its own relay checks, so observing a transaction at one node does not establish that every other node has received it.
+
 ## Further reading
 
 - [Bitcoin peer-to-peer network](https://developer.bitcoin.org/devguide/p2p_network.html)

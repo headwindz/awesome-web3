@@ -17,6 +17,10 @@ An app can present a typed message with named fields such as spender, value, and
 
 A domain can identify the chain and verifying contract for a signature. The application still defines the rules for accepting that signature, including whether it consumes a nonce, stops accepting the message after a deadline, or restricts the action. Read both the domain and the message. Readable field names help explain the request, while contract checks enforce its limits.
 
+## Reading a permission shown as structured fields
+
+A wallet may render a spender address, amount and deadline instead of a string of opaque bytes. These are fields in the message. The signing domain can also identify a chain or verifying contract. The displayed details help the user evaluate what the signature will authorize.
+
 ## Further reading
 
 - [EIP-712 typed structured data signing](https://eips.ethereum.org/EIPS/eip-712)

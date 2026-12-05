@@ -16,6 +16,10 @@ In a constant-product pool, depositing one asset and withdrawing the other moves
 
 If an AMM quotes a different price from another venue, arbitrage trades can move the reserves until the difference narrows. Liquidity providers earn fees and end up holding a changing mix of assets. Their return therefore depends on trading activity and relative prices.
 
+## Buying from a pool with two reserves
+
+Imagine a pool with 100 A and 100 B that keeps their product at 10,000. Ignoring fees, putting in 25 A raises the A reserve to 125, so the B reserve falls to 80. The trader receives 20 B, an average of 0.8 B per A, although the initial reserve ratio was 1 to 1.
+
 ## How it works
 
 1. **Read the reserves**: The pool has a balance of each asset.

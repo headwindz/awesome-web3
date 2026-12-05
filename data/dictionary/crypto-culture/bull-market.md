@@ -16,6 +16,10 @@ People describe a market as bullish when prices rise broadly or for a sustained 
 
 An analyst might use a broad index, a price trend, or market breadth. A chat participant may simply be sharing optimism. Look at the chosen benchmark and time range before using the label to compare two periods or draw conclusions about one asset.
 
+## A rising market can still have down days
+
+Imagine a broad market making higher highs over several months while falling sharply for a week. People may still call the larger trend a bull market. The label describes the chosen market and time frame. A single token can move differently from the broader market.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)

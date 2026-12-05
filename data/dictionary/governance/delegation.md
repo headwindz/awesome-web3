@@ -17,6 +17,10 @@ In some token governance systems, the holder assigns voting weight to a delegate
 
 A staking network can use delegation to associate stake with a validator. Its rewards, custody, and penalties follow the chain's rules. Read whether delegation changes withdrawal authority and what happens when the chosen delegate stops participating.
 
+## Giving someone your voting weight
+
+Suppose an address holds 1,000 governance tokens and delegates its voting power to an active contributor. In a typical vote-delegation design, the delegate votes with that weight while the address still owns the tokens. A proposal may measure delegated power at a snapshot, so delegation after that point can count only for later votes.
+
 ## Further reading
 
 - [OpenZeppelin Governor implementation guide](https://docs.openzeppelin.com/contracts/5.x/governance)

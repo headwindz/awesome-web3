@@ -16,6 +16,10 @@ A Solidity ABI specifies how callers turn a function signature and argument valu
 
 Explorers use an ABI to interpret calldata, return values, and logs. A wrong or missing ABI can obscure what a transaction requested. Verify the contract address, network, and implementation if a proxy is involved. A readable decoded call describes fields rather than guaranteeing successful execution.
 
+## Turning a button click into bytes
+
+A DApp calls a contract function to transfer 20 units to a recipient. Its library uses the ABI to encode the function and arguments into bytes. It can also use the ABI to decode the result or events. The ABI gives the format, while the deployed contract supplies the actual behavior.
+
 ## How it works
 
 1. **Encode the call**: The app uses the ABI to encode a function selector and its arguments.

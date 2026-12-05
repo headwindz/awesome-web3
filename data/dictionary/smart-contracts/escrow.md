@@ -16,6 +16,10 @@ In a simple onchain sale, a buyer deposits funds and a contract releases them af
 
 A contract can check a signature or onchain event directly. A disagreement over delivery may require an arbitrator, multisignature rule, or oracle. Read who can supply the decisive evidence and how funds are released if the parties disagree.
 
+## Setting a rule for a deposit's release
+
+A buyer places payment in escrow before a seller delivers a digital item. The agreement may release funds when the buyer confirms delivery or after an arbitrator resolves a dispute. If delivery happens outside the blockchain, the contract needs an agreed way to learn or adjudicate what happened.
+
 ## Further reading
 
 - [Solidity simple purchase example](https://docs.soliditylang.org/en/latest/solidity-by-example.html#safe-remote-purchase)

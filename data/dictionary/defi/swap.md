@@ -16,6 +16,10 @@ With an exact-input swap, the sender fixes how much to spend and can set a minim
 
 Trading through two pools can find deeper liquidity than a direct route, while introducing fees and execution at both steps. Read the amount delivered in the receipt or balances after the transaction. The quoted route describes the intended path at the time it was calculated.
 
+## Reading a two-hop route
+
+If a direct A-to-C pool has little liquidity, a router might trade A for B and then B for C. The wallet can show both steps as a single swap. The route matters because each pool contributes its own fees and price impact to the final output.
+
 ## Further reading
 
 - [Uniswap developer guide to swaps](https://developers.uniswap.org/docs/get-started/concepts/traders/swaps)

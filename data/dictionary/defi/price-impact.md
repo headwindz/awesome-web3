@@ -16,6 +16,10 @@ In many pools, buying an asset reduces its reserve and raises the price quoted t
 
 A route quote can already include that trade's expected impact. Another transaction arriving first can then change the executable quote further. Compare the current size-sensitive quote with a reference price to study impact, and compare the actual execution with your quote to study slippage.
 
+## Measuring the effect of your order
+
+Suppose the pool's current marginal price is $10 per token, but buying 20 tokens costs $220 before fees. Your average execution price is $11, or 10% above that reference. This difference comes from consuming liquidity along the pool's pricing curve. The same pool can quote a smaller price impact for a smaller trade.
+
 ## Further reading
 
 - [Uniswap developer guide to swaps](https://developers.uniswap.org/docs/get-started/concepts/traders/swaps)

@@ -16,6 +16,10 @@ A Bitcoin output is available until a valid transaction consumes it. If a wallet
 
 A pending notice can make a payment visible before the network resolves a conflict. Inclusion and subsequent confirmations give progressively stronger evidence on proof-of-work chains. An application should distinguish seeing a transaction from recognizing a settled payment under its own confirmation policy.
 
+## Why two payments can conflict
+
+Imagine two transactions both try to spend the same unspent output to different shops. Each might circulate before the conflict is resolved. In one valid history, only one can spend that output. Waiting for settlement gives a merchant more evidence about which transaction the network will recognize.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)

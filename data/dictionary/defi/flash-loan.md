@@ -16,6 +16,10 @@ A flash lender delivers funds during a transaction and checks that the required 
 
 A self-contained operation can move collateral or refinance debt without holding the full amount in advance. Both sides depend on the contract code executing as expected. When studying a flash loan, trace the permission to move funds and the repayment check at the transaction boundary.
 
+## A loan that settles before the transaction ends
+
+Imagine a refinancing contract that needs temporary funds to close an old loan before opening a replacement. A flash loan can supply the temporary balance. If the replacement cannot deliver the funds needed for settlement, the whole state change reverts under ordinary flash-loan repayment rules, and the sender can still owe network fees.
+
 ## How it works
 
 1. **Borrow**: The lender makes the funds available inside one transaction.

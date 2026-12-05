@@ -16,6 +16,10 @@ An allocation chart can assign tokens to a team, community, or reserve. A vestin
 
 Rewards can attract liquidity or validators while their funding continues. The long-run effects depend on who receives them, the costs of providing the service, and what incentives remain when subsidies change. Check whether the parameters are fixed in code or can be adjusted by governance.
 
+## Why total supply and circulating supply differ
+
+A project can allocate a billion tokens and initially release only a fraction. If team and investor allocations unlock next year, the amount available to trade can change even when total supply remains fixed. A tokenomics review looks at those schedules together with incentives and token usage.
+
 ## Further reading
 
 - [Uniswap UNI distribution design](https://blog.uniswap.org/uni)

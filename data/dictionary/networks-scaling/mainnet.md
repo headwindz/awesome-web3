@@ -16,6 +16,10 @@ Mainnet is the production network whose transactions and balances applications t
 
 A deployment needs its own contract addresses and configuration on the production network. Test data and test balances do not carry over. Production fees, external dependencies, and permissions can also differ. Verify which deployment and chain an interface is using before reading its results.
 
+## Why a wallet can show two different balances
+
+A developer receives test ETH on a test network and then selects mainnet in their wallet. The same address can now show a different balance because mainnet has a separate ledger. Tokens on mainnet are used for live activity, so review the selected network before signing.
+
 ## Further reading
 
 - [Ethereum networks](https://ethereum.org/developers/docs/networks/)

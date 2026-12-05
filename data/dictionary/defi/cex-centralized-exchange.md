@@ -16,6 +16,10 @@ An exchange may credit a cryptocurrency deposit after a confirmation policy is m
 
 An order book shows executable interest under the venue's trading rules. It does not demonstrate that customers can withdraw at all times. Deposit and withdrawal networks, custody arrangements, and access terms matter independently of how narrow a trading spread looks.
 
+## Why a trade may have no blockchain transaction
+
+You deposit a token to an exchange, trade it for a different token and then withdraw. The deposit and withdrawal may appear onchain, while the trade can be an update to balances in the exchange's own system. Access to those balances depends on the exchange's custody and withdrawal processes.
+
 ## Further reading
 
 - [Coinbase Exchange documentation](https://docs.cdp.coinbase.com/exchange/introduction)

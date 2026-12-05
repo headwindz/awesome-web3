@@ -16,6 +16,10 @@ Given a message and signature, a verifier uses the public key to check whether t
 
 Bitcoin and Ethereum can derive addresses from public-key-related data, with different conventions. The address is the handle someone commonly shares to receive funds. The protocol determines when a public key is revealed or recovered and how it relates to the address or spending condition. Read the chain's address format before interpreting one string as the other.
 
+## What a verifier learns from public information
+
+A recipient can check that a message was signed by the key corresponding to a known public key. This proves authority over the signing key under the signature scheme. The recipient may still need other evidence to link that public key with a particular person or organization.
+
 ## Further reading
 
 - [Ethereum accounts](https://ethereum.org/developers/docs/accounts/)

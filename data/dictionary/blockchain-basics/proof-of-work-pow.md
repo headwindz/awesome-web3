@@ -16,6 +16,10 @@ A block header is acceptable when its hash falls below the required target. A sm
 
 An attacker could invest computing power in a branch that creates coins beyond the allowed reward. Full nodes would reject the invalid block before comparing the branch's work. Computing power can influence which valid transactions appear and in what history. It cannot supply someone else's signature or change the rules that an independent node enforces.
 
+## Why work is slow to find and quick to check
+
+In a toy network, a miner could search for a hash starting with four zeroes by changing a value and trying again. A node can check a successful attempt with one hash calculation. Real networks compare the hash as a number with a target, which the protocol can adjust over time.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)

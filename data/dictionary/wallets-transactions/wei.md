@@ -16,6 +16,10 @@ Ethereum represents native amounts as integers in wei. A display of 0.01 ETH cor
 
 A JSON-RPC response may encode a wei amount as a hexadecimal integer. A fee price can also be expressed in wei per gas, while total fees are expressed in wei after multiplication by gas used. ERC-20 contracts can choose a different display precision, so an integer from a token balance needs that token's decimal convention.
 
+## Reading balances returned by software
+
+An Ethereum RPC response can report a balance of 1,500,000,000,000,000,000 wei. A wallet divides by one quintillion to display 1.5 ETH. Working in whole wei gives software an exact integer representation for the smallest amount.
+
 ## Further reading
 
 - [Ethereum JSON-RPC and denomination examples](https://ethereum.org/developers/docs/apis/json-rpc/)

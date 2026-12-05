@@ -20,6 +20,10 @@ An organizer can populate addresses using earlier ownership, registrations, or m
 
 A project may allow wallets that held an item at a specified block to claim a later reward. Buying the item after the block can grant ownership without eligibility for that claim. An address's present balance and its recorded balance at the snapshot answer different questions.
 
+## When being on the list matters
+
+A collection might give eligible wallets a two-hour window to mint one token each. A contract can check a list or verify proof of eligibility. The list grants permission under the sale rules, while actual minting can still depend on supply and completing a valid transaction in time.
+
 ## Further reading
 
 - [OpenZeppelin Merkle proof utilities](https://docs.openzeppelin.com/contracts/5.x/api/utils/cryptography#MerkleProof)

@@ -16,6 +16,10 @@ Imagine a treasury with three independent signers and a threshold of two. One si
 
 Signers can lose independence if their keys are kept on the same device or by the same person. Some implementations also support modules, delegates, or upgrade paths with their own permissions. Review how signers can be rotated and what other authorization routes exist before treating the advertised threshold as a complete description of custody.
 
+## Approving a treasury payment with two signers
+
+A three-person team configures its wallet to require two signatures. One member proposes a payment, and two approved signers authorize the same details. Whether an additional execution transaction is needed depends on the wallet. The threshold helps define how the team handles both loss of access and unauthorized use.
+
 ## How it works
 
 1. **Propose a transaction**: A signer prepares the exact action for review.

@@ -16,6 +16,10 @@ A fungible token balance counts interchangeable units under one contract or prot
 
 Two tokens can have the same name or target value while having different issuers, contracts, or redemption terms. Interchangeability describes units within the relevant asset. Compare contract addresses and networks before assuming one balance can substitute for another in a particular application.
 
+## Why two units can be combined
+
+If a wallet receives 2 units and later 3 units of the same fungible token on the same chain, it can display a balance of 5. The units can be spent without choosing a particular serial number. A token with the same symbol from another contract can be a separate asset.
+
 ## Further reading
 
 - [ERC-20 standard](https://eips.ethereum.org/EIPS/eip-20)

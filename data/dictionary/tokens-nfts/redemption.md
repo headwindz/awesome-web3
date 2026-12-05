@@ -17,6 +17,10 @@ Some contracts accept a token and release an underlying asset from reserve. An i
 
 A market sale gives the price someone else offers today. A redemption gives the amount available under published terms after costs and timing. Compare both when analyzing a token's price target, and check whether your address or account can actually reach the redemption route.
 
+## Exchanging a token for the promised asset
+
+An eligible customer sends 1,000 dollar stablecoins to the issuer's redemption service. After processing, the issuer may retire the tokens and send dollars by bank transfer under its terms. The secondary-market price and the actual amount or timing of redemption can differ.
+
 ## Further reading
 
 - [Circle USDC terms and redemption conditions](https://www.circle.com/legal/usdc-terms)

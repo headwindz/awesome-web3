@@ -16,6 +16,10 @@ A block producer or builder can have choices about inclusion and ordering. A sea
 
 Some activity improves price alignment, while other activity worsens execution for a user whose transaction changed the state. Determine who captured the value and which outcome would have been possible under different ordering. A reverted trade or price change can also have causes unrelated to MEV.
 
+## Where ordering can create value
+
+Suppose a swap leaves the same token priced differently across two venues. A later trade that reduces that difference can make a profit, and inclusion order determines who captures it. MEV is the broader value that can come from decisions about which transactions go into a block and where they appear.
+
 ## Further reading
 
 - [Ethereum guide to maximal extractable value](https://ethereum.org/developers/docs/mev/)

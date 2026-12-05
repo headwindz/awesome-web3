@@ -16,6 +16,10 @@ A Solana program can use seeds and its program ID to derive an address that lies
 
 A PDA has no corresponding private key. When the owning program invokes another program with the appropriate seeds, the runtime can recognize the PDA as a signer for that invocation. The external address and the program's authorization rules together determine what can happen to the associated accounts.
 
+## Finding the same account from the same inputs
+
+A Solana program can use a label and a user's public key as seeds for a profile address. A client that knows the seeds and program ID can derive the same PDA without a directory. The runtime allows the program to act for that PDA with the proper seeds during a program invocation.
+
 ## Further reading
 
 - [Solana PDA derivation](https://solana.com/developers/docs/core/pda/pda-derivation)
