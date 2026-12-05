@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { z } from 'zod'
+import type { Locale } from './locale'
 import { DictionaryTopic } from '../app/dictionary/topic'
 
 const directory = path.join(process.cwd(), 'data', 'dictionary')
@@ -13,16 +14,18 @@ const metadataSchema = z.object({
 }).strict()
 
 function readEntry(file: string, files: Set<string>) {
+  const source = path.join(directory, file)
   function invalid(message: string): never {
-    throw new Error(`data/dictionary/${file}: ${message}`)
+    throw new Error(`${path.relative(process.cwd(), source)}: ${message}`)
   }
 
-  const slug = path.posix.basename(file, '.md')
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) invalid('Use a lowercase URL slug as the filename')
+  const entry = path.posix.dirname(file)
+  const slug = path.posix.basename(entry)
+  const topic = path.posix.dirname(entry)
 
   const { data, content } = (() => {
     try {
-      return matter(readFileSync(path.join(directory, file), 'utf8'))
+      return matter(readFileSync(source, 'utf8'))
     } catch (error) {
       return invalid(`Could not read entry: ${String(error)}`)
     }
@@ -32,7 +35,7 @@ function readEntry(file: string, files: Set<string>) {
     invalid(metadata.error.issues.map(({ path, message }) => `${path.join('.')}: ${message}`).join(', '))
   }
 
-  if (metadata.data.topic !== path.posix.dirname(file)) {
+  if (metadata.data.topic !== topic) {
     invalid(`Topic "${metadata.data.topic}" must match the topic folder`)
   }
 
@@ -73,10 +76,10 @@ function readEntry(file: string, files: Set<string>) {
 
     text = text.replace(/\]\(([^)]+)\)/g, (link, target: string) => {
       if (/^https?:\/\//.test(target)) return link
-      const relative = /^(?:\.\/|\.\.\/[a-z0-9-]+\/)([a-z0-9-]+)\.md$/.exec(target)
+      const relative = /^\.\.\/(?:\.\.\/[a-z0-9-]+\/)?([a-z0-9-]+)\/(?:en|zh)\.md$/.exec(target)
       const resolved = path.posix.join(path.posix.dirname(file), target)
       if (!relative || !files.has(resolved)) {
-        return invalid(`Unresolved dictionary link "${target}" (expected ./entry-slug.md or ../topic/entry-slug.md)`)
+        return invalid(`Unresolved dictionary link "${target}" (expected ../entry-slug/en.md or ../../topic/entry-slug/en.md, with zh.md for Chinese)`)
       }
       return `](./${relative[1]}.md)`
     })
@@ -107,26 +110,53 @@ function readEntry(file: string, files: Set<string>) {
   return { ...metadata.data, slug, explanation, sections, flow, sources }
 }
 
-export function loadDictionary() {
+export function loadDictionary(locale: Locale = 'en') {
   const files = new Set<string>()
-  const slugFiles = new Map<string, string>()
+  const entries = new Map<string, string>()
 
-  for (const folder of readdirSync(directory, { withFileTypes: true })) {
-    if (folder.isFile() && folder.name.endsWith('.md')) {
-      throw new Error(`data/dictionary/${folder.name}: Move this entry into its topic folder`)
+  for (const topic of readdirSync(directory, { withFileTypes: true })) {
+    if (topic.isFile() && topic.name.endsWith('.md')) {
+      throw new Error(`data/dictionary/${topic.name}: Move this entry into a topic and slug folder`)
     }
-    if (!folder.isDirectory()) continue
+    if (!topic.isDirectory()) continue
 
-    for (const entry of readdirSync(path.join(directory, folder.name), { withFileTypes: true })) {
-      if (!entry.isFile() || !entry.name.endsWith('.md')) continue
-      const file = path.posix.join(folder.name, entry.name)
-      const slug = path.posix.basename(file, '.md')
-      const duplicate = slugFiles.get(slug)
-      if (duplicate) throw new Error(`data/dictionary/${file}: Duplicate slug "${slug}" also used by ${duplicate}`)
-      slugFiles.set(slug, file)
-      files.add(file)
+    for (const term of readdirSync(path.join(directory, topic.name), { withFileTypes: true })) {
+      const folder = path.posix.join(topic.name, term.name)
+      if (term.isFile() && term.name.endsWith('.md')) {
+        throw new Error(`data/dictionary/${folder}: Move this entry into a slug folder`)
+      }
+      if (!term.isDirectory()) continue
+
+      const slug = term.name
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+        throw new Error(`data/dictionary/${folder}: Use a lowercase URL slug as the folder name`)
+      }
+      const duplicate = entries.get(slug)
+      if (duplicate) throw new Error(`data/dictionary/${folder}: Duplicate slug "${slug}" also used by ${duplicate}`)
+
+      const englishFile = path.posix.join(folder, 'en.md')
+      const entryFiles = readdirSync(path.join(directory, folder), { withFileTypes: true })
+        .filter((file) => file.isFile())
+        .map((file) => path.posix.join(folder, file.name))
+      if (!entryFiles.includes(englishFile)) {
+        throw new Error(`data/dictionary/${folder}: Missing en.md`)
+      }
+
+      entries.set(slug, folder)
+      for (const file of entryFiles) files.add(file)
     }
   }
 
-  return Array.from(files, (file) => readEntry(file, files)).sort((a, b) => a.term.localeCompare(b.term))
+  return Array.from(entries.values(), (folder) => {
+    const entry = readEntry(path.posix.join(folder, 'en.md'), files)
+    const translationFile = path.posix.join(folder, 'zh.md')
+    if (locale === 'en' || !files.has(translationFile)) return entry
+
+    const translation = readEntry(translationFile, files)
+    return {
+      ...translation,
+      term: `${translation.term} (${entry.term})`,
+      aliases: Array.from(new Set([...translation.aliases, ...entry.aliases])),
+    }
+  }).sort((a, b) => a.term.localeCompare(b.term, locale))
 }

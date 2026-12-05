@@ -1,3 +1,4 @@
+import { localizePath, type Locale } from '@/lib/locale'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { DictionaryTerm } from './constant'
@@ -15,14 +16,16 @@ function highlightText(text: string, query: string) {
 
 export function TermRow({
   item,
+  locale,
   query = '',
   topicTitle,
 }: {
   item: DictionaryTerm
+  locale: Locale
   query?: string
   topicTitle?: string
 }) {
-  const firstSentence = item.definition.split(/(?<=[.!?])\s/, 1)[0]
+  const firstSentence = item.definition.split(/(?<=[.!?])\s|(?<=[。！？])/, 1)[0]
   const definition = query && item.definition.toLowerCase().includes(query)
     ? item.definition
     : firstSentence
@@ -34,7 +37,7 @@ export function TermRow({
     <li className="group relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-3.5 sm:py-4">
       <div className="min-w-0">
         <Link
-          href={`/dictionary/${item.slug}`}
+          href={localizePath(`/dictionary/${item.slug}`, locale)}
           prefetch={false}
           className="wrap-break-word font-medium underline-offset-4 after:absolute after:inset-0 after:rounded-sm group-hover:text-primary group-hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary"
         >

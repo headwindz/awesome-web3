@@ -6,7 +6,7 @@ Use Tailwind CSS utilities for frontend styling. Keep reusable styling with its 
 
 ## Dictionary terms
 
-When adding or updating dictionary terms, follow the [dictionary authoring guide](docs/dictionary-authoring.md).
+For Dictionary changes, follow the [dictionary authoring guide](docs/dictionary-authoring.md). Keep both language files (`en.md` and `zh.md`) in `data/dictionary/<topic>/<slug>/`. The folder name sets the public slug in both languages.
 
 ## Learn
 

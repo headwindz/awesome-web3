@@ -1,9 +1,12 @@
 'use client'
 
+import { shellMessages } from '@/i18n/shell'
+
 import { useState, useEffect } from 'react'
 import { ArrowUp } from 'lucide-react'
+import type { Locale } from '@/lib/locale'
 
-export function BackToTop() {
+export function BackToTop({ locale }: { locale: Locale }) {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -27,11 +30,13 @@ export function BackToTop() {
 
   if (!isVisible) return null
 
+  const copy = shellMessages[locale]
+
   return (
     <button
       onClick={scrollToTop}
       className="cursor-pointer fixed bottom-5 right-5 inline-flex items-center justify-center w-12 h-12 rounded-lg border border-border bg-card text-primary hover:bg-muted transition-colors z-50"
-      aria-label="Back to top"
+      aria-label={copy.backToTop}
     >
       <ArrowUp className="size-5" />
     </button>

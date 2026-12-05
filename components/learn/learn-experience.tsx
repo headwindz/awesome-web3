@@ -1,15 +1,13 @@
 'use client'
 
+import { learnMessages } from '@/i18n/learn'
+
+import type { Locale } from '@/lib/locale'
 import { SectionMark } from '@/components/section-mark'
 import { useEffect, useRef, useState } from 'react'
 import { Check, ArrowRight, BookOpen } from 'lucide-react'
-import {
-  courseChapters,
-  courseOrder,
-  lessonById,
-  lessonHref,
-  parseLessonHash,
-} from '@/data/learn/curriculum'
+import { lessonHref, parseLessonHash } from '@/data/learn/curriculum'
+import { curriculumByLocale } from '@/data/learn/localized-curriculum'
 import { sources } from '@/data/learn/sources'
 import type { CourseLesson } from '@/data/learn/lesson-types'
 import { NativeSelect } from '@/components/ui/native-select'
@@ -19,7 +17,9 @@ import { WalletLesson } from './wallet-lesson'
 import { useCourseProgress, blankQuiz } from './use-course-progress'
 const button =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:opacity-50'
-export function LearnExperience() {
+export function LearnExperience({ locale }: { locale: Locale }) {
+  const copy = learnMessages[locale]
+  const { courseChapters, courseOrder, lessonById } = curriculumByLocale[locale]
   const [selected, setSelected] = useState<string | null>(null)
   const { progress, ready, persistent, setQuiz, setLast } = useCourseProgress()
   const heading = useRef<HTMLHeadingElement>(null)
@@ -35,12 +35,12 @@ export function LearnExperience() {
   useEffect(() => {
     if (ready && selected !== 'wallet-lesson') {
       document.title = selected
-        ? `${lessonById[selected].title} · Learn`
-        : 'Learn Web3 · Awesome Web3'
+        ? `${lessonById[selected].title} · ${copy.name}`
+        : copy.title
       window.scrollTo(0, 0)
       heading.current?.focus({ preventScroll: true })
     }
-  }, [ready, selected])
+  }, [copy, lessonById, ready, selected])
   const complete = courseOrder.filter(
     (lesson) => progress.quizzes[lesson.id]?.completed
   ).length
@@ -48,7 +48,7 @@ export function LearnExperience() {
   if (selected && !ready)
     return (
       <main className="p-8 text-sm text-muted-foreground" aria-busy="true">
-        Loading saved course progress…
+        {copy.loading}
       </main>
     )
   if (selected === 'wallet-lesson')
@@ -60,7 +60,7 @@ export function LearnExperience() {
         />
         <div className="mx-auto max-w-5xl px-5 py-8">
           <a href={lessonHref('accounts-recovery')} className={button}>
-            Continue: Accounts, keys, and recovery <ArrowRight size={16} />
+            {copy.continueWallet} <ArrowRight size={16} />
           </a>
         </div>
       </>
@@ -75,7 +75,7 @@ export function LearnExperience() {
               href="#overview"
               className="text-sm text-muted-foreground hover:text-primary"
             >
-              ← Course overview
+              {copy.overview}
             </a>
             <h2 className="mt-8 text-xl font-semibold tracking-tight">
               {courseChapters[lesson.chapter].title}
@@ -96,17 +96,17 @@ export function LearnExperience() {
               ))}
             </nav>
             <p className="mt-7 border-t border-border pt-5 text-xs leading-6 text-muted-foreground">
-              {complete} of 32 lessons complete.
+              {copy.completedLessons(complete)}
               <br />
               {persistent
-                ? 'Progress is saved in this browser.'
-                : 'Storage is unavailable. Progress lasts for this session.'}
+                ? copy.saved
+                : copy.temporary}
             </p>
           </aside>
           <div className="min-w-0">
             <div className="mb-7 grid gap-2 min-[1000px]:hidden">
               <label className="sr-only" htmlFor="course-lesson">
-                Choose a lesson
+                {copy.chooseLesson}
               </label>
               <NativeSelect
                 id="course-lesson"
@@ -126,7 +126,7 @@ export function LearnExperience() {
                 ))}
               </NativeSelect>
               <a href="#overview" className="text-xs text-primary">
-                ← Course overview
+                {copy.overview}
               </a>
             </div>
             <header className="mb-8 max-w-3xl">
@@ -150,6 +150,7 @@ export function LearnExperience() {
               </ul>
             </header>
             <LessonBody
+              locale={locale}
               key={lesson.id}
               lesson={lesson}
               quiz={progress.quizzes[lesson.id] ?? blankQuiz}
@@ -195,27 +196,24 @@ export function LearnExperience() {
                 tabIndex={-1}
                 className="text-4xl font-medium leading-[1.08] tracking-[-0.035em] outline-none sm:text-6xl"
               >
-                Learn Web3,
+                {copy.heroFirst}
                 <br />
-                <span className="text-primary">one idea at a time.</span>
+                <span className="text-primary">{copy.heroSecond}</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-                Understand the mechanisms, follow the assets, and learn to ask
-                better questions. A complete path for curious readers. No coding
-                required.
+                {copy.intro}
               </p>
               <a
                 href={lessonHref(progress.last ?? courseOrder[0].id)}
                 className={`${button} mt-7`}
               >
                 {progress.last
-                  ? 'Continue learning'
-                  : 'Start with the big picture'}
+                  ? copy.continue
+                  : copy.start}
                 <ArrowRight size={16} />
               </a>
               <p className="mt-5 text-sm text-muted-foreground">
-                8 chapters · 32 lessons · Interactive examples and understanding
-                checks
+                {copy.length}
               </p>
             </div>
             <div className="hidden lg:block">
@@ -224,9 +222,9 @@ export function LearnExperience() {
           </header>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
             <div>
-              <h2 className="text-xl font-semibold">Your learning path</h2>
+              <h2 className="text-xl font-semibold">{copy.path}</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Follow the sequence or open a question that interests you.
+                {copy.pathIntro}
               </p>
             </div>
             <div className="min-w-40">
@@ -234,7 +232,7 @@ export function LearnExperience() {
                 htmlFor="course-progress"
                 className="text-sm text-muted-foreground"
               >
-                {ready ? complete : 0} of 32 complete
+                {copy.progress(ready ? complete : 0)}
               </label>
               <progress
                 id="course-progress"
@@ -363,14 +361,17 @@ export function LearnExperience() {
   )
 }
 function LessonBody({
+  locale,
   lesson,
   quiz,
   setQuiz,
 }: {
+  locale: Locale
   lesson: CourseLesson
   quiz: QuizState
   setQuiz: (value: QuizState) => void
 }) {
+  const copy = learnMessages[locale]
   return (
     <article>
       {lesson.sections.map((section, i) => (
@@ -392,12 +393,12 @@ function LessonBody({
         </div>
       ))}
       <div className="my-8 rounded-xl bg-primary/8 p-5 text-sm leading-7 text-foreground">
-        <strong className="mb-1 block font-semibold">Remember</strong>
+        <strong className="mb-1 block font-semibold">{copy.remember}</strong>
         {lesson.takeaway}
       </div>
       <section className="my-8 max-w-[72ch]">
         <h2 className="text-xl font-semibold tracking-tight">
-          Try explaining it
+          {copy.explain}
         </h2>
         <p className="mt-3 text-[15px] leading-8 text-muted-foreground">
           {lesson.transfer}
@@ -412,9 +413,10 @@ function LessonBody({
         className="my-10 border-t border-border pt-8"
       >
         <h2 className="text-2xl font-semibold tracking-tight">
-          Check your understanding
+          {copy.check}
         </h2>
         <KnowledgeCheck
+          locale={locale}
           questions={lesson.questions}
           requiredOpened={1}
           opened={1}
@@ -424,7 +426,7 @@ function LessonBody({
       </section>
       <section className="border-t border-border pt-8">
         <h2 className="text-xl font-semibold tracking-tight">
-          Continue with primary sources
+          {copy.sources}
         </h2>
         <p className="mt-2 text-xs leading-6 text-muted-foreground">
           Sources reviewed December 2, 2026. Examples simplify mechanics and use

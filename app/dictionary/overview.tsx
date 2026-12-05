@@ -1,9 +1,12 @@
+import { dictionaryMessages } from '@/i18n/dictionary'
+import type { Locale } from '@/lib/locale'
 import { useEffect, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { DictionaryIndexTopic } from './constant'
 import { TopicIcon } from './topic-icon'
 
-export function Overview({ topics }: { topics: DictionaryIndexTopic[] }) {
+export function Overview({ topics, locale }: { topics: DictionaryIndexTopic[]; locale: Locale }) {
+  const copy = dictionaryMessages[locale]
   const [activeTopic, setActiveTopic] = useState(topics[0].id)
 
   useEffect(() => {
@@ -24,10 +27,10 @@ export function Overview({ topics }: { topics: DictionaryIndexTopic[] }) {
   }, [topics])
 
   return (
-    <nav aria-label="Dictionary topics" className="lg:sticky lg:top-24 lg:self-start">
+    <nav aria-label={copy.topics} className="lg:sticky lg:top-24 lg:self-start">
       <details className="group rounded-xl border border-border bg-card lg:hidden">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
-          Browse by topic
+          {copy.browse}
           <ChevronDown aria-hidden="true" className="size-4 text-primary group-open:rotate-180" />
         </summary>
         <ul className="border-t border-border p-2">
@@ -47,7 +50,7 @@ export function Overview({ topics }: { topics: DictionaryIndexTopic[] }) {
         </ul>
       </details>
       <div className="hidden max-h-[calc(100dvh-7rem)] overflow-y-auto border-r border-border pr-4 lg:block">
-        <h2 className="mb-3 px-3 text-sm font-medium">Browse by topic</h2>
+        <h2 className="mb-3 px-3 text-sm font-medium">{copy.browse}</h2>
         <ul className="space-y-0.5 p-0.5">
           {topics.map(({ id, title }) => (
             <li key={id}>

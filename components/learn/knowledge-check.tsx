@@ -1,16 +1,21 @@
 'use client'
+
+import { quizMessages } from '@/i18n/quiz'
+import type { Locale } from '@/lib/locale'
 import { learnClass } from './styles'
 
 import { questions as walletQuestions } from '@/data/learn/course'
 import type { QuizState } from '@/lib/learn/progress-store'
 export type { QuizState } from '@/lib/learn/progress-store'
 export function KnowledgeCheck({
+  locale = 'en',
   value,
   onChange,
   opened,
   questions = walletQuestions,
   requiredOpened = 8,
 }: {
+  locale?: Locale
   value: QuizState
   onChange: (value: QuizState) => void
   opened: number
@@ -22,6 +27,7 @@ export function KnowledgeCheck({
   }[]
   requiredOpened?: number
 }) {
+  const copy = quizMessages[locale]
   const score = questions.reduce(
     (n, q, i) => n + (value.answers[i] === q.correct ? 1 : 0),
     0
@@ -66,8 +72,8 @@ export function KnowledgeCheck({
                 )}
               >
                 {value.answers[i] === undefined
-                  ? 'Choose an answer, then check again.'
-                  : `${value.answers[i] === q.correct ? 'Correct.' : 'Reconsider this.'} ${q.explanation}`}
+                  ? copy.choose
+                  : `${value.answers[i] === q.correct ? copy.correct : copy.incorrect} ${q.explanation}`}
               </p>
             )}
           </section>
@@ -76,17 +82,17 @@ export function KnowledgeCheck({
           <div>
             <h3>
               {value.checked
-                ? `${score} of ${questions.length} correct`
-                : `${questions.length} decisions to explain`}
+                ? copy.score(score, questions.length)
+                : copy.decisions(questions.length)}
             </h3>
             <p>
               {value.checked
-                ? 'Review the explanations, then retry where needed.'
-                : `Answer all ${questions.length}, then check your reasoning.`}
+                ? copy.review
+                : copy.answerAll(questions.length)}
             </p>
           </div>
           <button className={learnClass('primary')} type="submit">
-            Check all answers
+            {copy.check}
           </button>
         </div>
       </form>
@@ -103,15 +109,15 @@ export function KnowledgeCheck({
           onClick={() => onChange({ ...value, completed: !value.completed })}
         >
           {value.completed
-            ? 'Completed · Undo completion'
+            ? copy.undo
             : requiredOpened === 1
-              ? 'Mark lesson complete'
-              : 'Mark topic complete'}
+              ? copy.completeLesson
+              : copy.completeTopic}
         </button>
         <p>
           {value.completed
-            ? 'Topic completed.'
-            : `Read the ${requiredOpened === 1 ? 'lesson' : `${requiredOpened} sections`} and answer all ${questions.length} checks correctly to complete.${requiredOpened > 1 ? ` Explored: ${opened}/${requiredOpened}.` : ''}`}
+            ? copy.completed
+            : copy.instructions(requiredOpened, opened, questions.length)}
         </p>
       </div>
     </>

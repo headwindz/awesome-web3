@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { evaluate } from 'next-mdx-remote-client/rsc'
 import type { EvaluateResult } from 'next-mdx-remote-client/rsc'
+import type { Locale } from './locale'
 import { mdxComponents } from './mdx-components'
 
 export type Event = {
@@ -47,7 +48,7 @@ function getMonthName(month: number): string {
   return MONTHS[month - 1] || 'JAN'
 }
 
-export async function getAllEvents(): Promise<Event[]> {
+export async function getAllEvents(locale: Locale = 'en'): Promise<Event[]> {
   const events: Event[] = []
 
   try {
@@ -74,7 +75,13 @@ export async function getAllEvents(): Promise<Event[]> {
 
       for (const file of files) {
         const filePath = path.join(monthPath, file)
-        const fileContents = await fs.readFile(filePath, 'utf8')
+        const fileContents = locale === 'en'
+          ? await fs.readFile(filePath, 'utf8')
+          : await fs.readFile(path.join(eventsDirectory, '..', 'events-zh', year, month, file), 'utf8')
+            .catch((error: NodeJS.ErrnoException) => {
+              if (error.code !== 'ENOENT') throw error
+              return fs.readFile(filePath, 'utf8')
+            })
         const { data, content } = matter(fileContents)
 
         const { content: mdxContent } = await evaluate({

@@ -1,5 +1,7 @@
 'use client'
 
+import { shellMessages } from '@/i18n/shell'
+
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { ArrowUpRight, Box, Menu, Moon, Sun, X } from 'lucide-react'
@@ -7,21 +9,26 @@ import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import { usePathname } from 'next/navigation'
+import { localizePath, otherLocale, unlocalizedPath, type Locale } from '@/lib/locale'
 
 const navItems = [
-  { href: '/', label: 'Timeline' },
-  { href: '/learn', label: 'Learn' },
-  { href: '/resources', label: 'Resources' },
-  { href: '/dictionary', label: 'Dictionary' },
-]
+  { href: '/', key: 'timeline' },
+  { href: '/learn', key: 'learn' },
+  { href: '/resources', key: 'resources' },
+  { href: '/dictionary', key: 'dictionary' },
+] as const
 const iconButton =
   'inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary'
 
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const copy = shellMessages[locale]
+  const alternateLocale = otherLocale[locale]
+  const pagePath = unlocalizedPath(pathname)
+  const alternatePath = localizePath(pagePath, alternateLocale)
   useEffect(() => setMounted(true), [])
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -52,10 +59,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-1 px-3 sm:gap-4 sm:px-5 lg:px-10">
         <Link
-          href="/"
-          aria-label="Awesome Web3 home"
+          href={localizePath("/", locale)}
+          aria-label={copy.home}
           className="flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
         >
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -67,26 +74,37 @@ export function Header() {
           </span>
         </Link>
         <nav
-          aria-label="Main navigation"
+          aria-label={copy.mainNavigation}
           className="hidden h-full items-center gap-1 lg:flex"
         >
-          {navItems.map(({ href, label }) => (
+          {navItems.map(({ href, key }) => (
             <Link
               key={href}
-              href={href}
-              aria-current={pathname === href ? 'page' : undefined}
+              href={localizePath(href, locale)}
+              aria-current={pagePath === href ? 'page' : undefined}
               className="relative flex h-full items-center px-4 text-[13px] text-muted-foreground transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-transparent hover:text-foreground aria-[current=page]:text-primary aria-[current=page]:after:bg-primary"
             >
-              {label}
+              {copy.navigation[key]}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-1">
           <a
+            href={alternatePath}
+            hrefLang={alternateLocale}
+            lang={alternateLocale}
+            onClick={(event) => {
+              event.currentTarget.href = alternatePath + window.location.search + window.location.hash
+            }}
+            className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-1.5 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary sm:px-2"
+          >
+            {shellMessages[alternateLocale].languageName}
+          </a>
+          <a
             href="https://github.com/headwindz/awesome-web3"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open Awesome Web3 on GitHub"
+            aria-label={copy.github}
             className={`${iconButton} hidden sm:inline-flex`}
           >
             <GitHubLogoIcon className="size-4" />
@@ -94,8 +112,8 @@ export function Header() {
           <button
             aria-label={
               mounted && resolvedTheme === 'dark'
-                ? 'Switch to light theme'
-                : 'Switch to dark theme'
+                ? copy.lightTheme
+                : copy.darkTheme
             }
             onClick={toggleTheme}
             className={`${iconButton} cursor-pointer`}
@@ -108,7 +126,7 @@ export function Header() {
           </button>
           <button
             className={`${iconButton} lg:hidden`}
-            aria-label={open ? 'Close navigation' : 'Open navigation'}
+            aria-label={open ? copy.closeNavigation : copy.openNavigation}
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen(!open)}
@@ -120,18 +138,18 @@ export function Header() {
       {open && (
         <nav
           id="mobile-navigation"
-          aria-label="Mobile navigation"
+          aria-label={copy.mobileNavigation}
           className="grid border-t border-border bg-background px-5 py-3 lg:hidden"
         >
-          {navItems.map(({ href, label }) => (
+          {navItems.map(({ href, key }) => (
             <Link
               onClick={() => setOpen(false)}
-              href={href}
+              href={localizePath(href, locale)}
               key={href}
-              aria-current={pathname === href ? 'page' : undefined}
+              aria-current={pagePath === href ? 'page' : undefined}
               className="flex min-h-12 items-center justify-between rounded-lg px-3 text-sm text-muted-foreground hover:bg-muted aria-[current=page]:bg-primary/10 aria-[current=page]:text-primary"
             >
-              {label}
+              {copy.navigation[key]}
               <ArrowUpRight size={15} />
             </Link>
           ))}

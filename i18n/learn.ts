@@ -1,0 +1,53 @@
+import type { Locale } from '@/lib/locale'
+
+const en = {
+  heroFirst: "Learn Web3,",
+  heroSecond: "one idea at a time.",
+  check: 'Check your understanding',
+  chooseLesson: 'Choose a lesson',
+  completedLessons: (complete: number) => `${complete} of 32 lessons complete.`,
+  continue: 'Continue learning',
+  continueWallet: 'Continue: Accounts, keys, and recovery',
+  explain: 'Try explaining it',
+  intro: 'Understand the mechanisms, follow the assets, and learn to ask better questions. A complete path for curious readers. No coding required.',
+  length: '8 chapters · 32 lessons · Interactive examples and understanding checks',
+  loading: 'Loading saved course progress…',
+  name: 'Learn',
+  overview: '← Course overview',
+  path: 'Your learning path',
+  pathIntro: 'Follow the sequence or open a question that interests you.',
+  progress: (count: number) => `${count} of 32 complete`,
+  remember: 'Remember',
+  saved: 'Progress is saved in this browser.',
+  sources: 'Continue with primary sources',
+  start: 'Start with the big picture',
+  temporary: 'Storage is unavailable. Progress lasts for this session.',
+  title: 'Learn Web3 · Awesome Web3',
+}
+
+const zh = {
+  heroFirst: "学习 Web3，",
+  heroSecond: "从一个概念开始。",
+  check: '检验理解',
+  chooseLesson: '选择课程',
+  completedLessons: (complete: number) => `已完成 ${complete} / 32 课。`,
+  continue: '继续学习',
+  continueWallet: '继续学习：账户、密钥与恢复',
+  explain: '试着解释一下',
+  intro: '理解运行机制，追踪资产流向，学会提出更好的问题。这是一条完整的学习路径，无需编程基础。',
+  length: '8 章 · 32 课 · 互动示例与测验',
+  loading: '正在读取已保存的课程进度…',
+  name: '学习',
+  overview: '← 课程概览',
+  path: '学习路径',
+  pathIntro: '按顺序学习，或直接打开你感兴趣的问题。',
+  progress: (count: number) => `已完成 ${count} / 32 课`,
+  remember: '记住这一点',
+  saved: '进度保存在此浏览器中。',
+  sources: '继续阅读一手资料',
+  start: '从整体概览开始',
+  temporary: '浏览器存储不可用，进度仅保留到本次会话结束。',
+  title: '学习 Web3 · Awesome Web3',
+} satisfies typeof en
+
+export const learnMessages = { en, 'zh-CN': zh } satisfies Record<Locale, typeof en>

@@ -28,9 +28,19 @@ The site uses Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and R
 
 Run `pnpm build` to verify the production build and `pnpm test:learn` after changing Learn content or logic.
 
+### English and Simplified Chinese
+
+English uses unprefixed routes. Simplified Chinese uses the same paths under `/zh`. Both render through the shared `app/[language]/` pages. Next.js rewrites the unprefixed English URLs internally to the `en` segment. Set `NEXT_PUBLIC_SITE_URL` to the public origin when hosting outside Vercel so canonical and alternate links use absolute URLs.
+
+Keep the language versions in sync before releasing content. Match the English path under `data/events-zh/` for an event. For a Dictionary entry, use `en.md` and `zh.md` in the same slug folder, such as `data/dictionary/blockchain-basics/bitcoin-btc/`. Keep English dictionary terms and acronyms searchable. Resource descriptions and timeline overview copy use locale-keyed fields attached to the shared content record.
+
+UI copy lives in [`i18n/`](i18n), grouped by feature. Add the same message key to both locales. Components select the feature catalog with their route's locale, and message functions format dynamic values such as quiz scores and search result counts.
+
 ### Editing a Learn lesson
 
 Edit the chapter module in [data/learn/lessons](data/learn/lessons). Add new lesson IDs to `data/learn/curriculum.ts` in teaching order and keep existing IDs stable for `#lesson/<id>` links. Define references in `data/learn/sources.ts`. The original wallet lesson uses `data/learn/sections.json`, `data/learn/wallet.json`, and `data/learn/flows.ts`.
+
+Preserve lesson IDs, question order, and answer positions across translations so saved progress works in either language.
 
 Reusable lesson UI lives in `components/learn/`. Wallet simulation, demonstration calculations, and progress storage live in `lib/learn/`.
 
@@ -42,7 +52,7 @@ Create an MDX file at `data/events/YYYY/MM/event-name.mdx`. Follow an existing e
 
 Follow the [dictionary authoring guide](docs/dictionary-authoring.md) to choose a topic and slug, then use this Markdown format.
 
-Keep the frontmatter definition short for the index. Add one or more explanation paragraphs before the first heading and use optional level-two headings for detail. Separate paragraphs, headings, and lists with blank lines. Use `./entry-slug.md` for links within the same topic and `../other-topic/entry-slug.md` for links across topics. Use optional `aliases` for alternate search terms. The optional **How it works** section uses a numbered list with bold step labels. **Further reading** requires at least two HTTP(S) links.
+Keep the frontmatter definition short for the index. Add one or more explanation paragraphs before the first heading and use optional level-two headings for detail. Separate paragraphs, headings, and lists with blank lines. From `en.md`, link to `../entry-slug/en.md` in the same topic or `../../other-topic/entry-slug/en.md` across topics. From `zh.md`, use the matching `zh.md` target. Use optional `aliases` for alternate search terms. The optional **How it works** section uses a numbered list with bold step labels. **Further reading** requires at least two HTTP(S) links.
 
 ```markdown
 ---
@@ -52,7 +62,7 @@ definition: "Definition of the new term."
 aliases: ["Alternate name"]
 ---
 
-Explain how the term applies to a [blockchain](./blockchain.md).
+Explain how the term applies to a [blockchain](../blockchain/en.md).
 
 ## How it works
 
@@ -67,7 +77,7 @@ Explain how the term applies to a [blockchain](./blockchain.md).
 
 ### Adding a new resource
 
-Add an entry to `RESOURCES` with a title, description, URL, and a resource category from the `Category` enum. See [app/resources/constants.tsx](app/resources/constants.tsx).
+Add an entry to `RESOURCES` with a title, descriptions for both locales, a URL, and a resource category from the `Category` enum. See [app/resources/constants.tsx](app/resources/constants.tsx).
 
 ## License
 
