@@ -28,19 +28,28 @@ The site uses Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and R
 
 Run `pnpm build` to verify the production build and `pnpm test:learn` after changing Learn content or logic.
 
+| To contribute | Follow |
+| --- | --- |
+| Timeline event | [Adding a new event](#adding-a-new-event) |
+| Learn lesson | [Adding or editing a Learn lesson](#editing-a-learn-lesson) |
+| Dictionary term | [Adding a new dictionary term](#adding-a-new-dictionary-term) |
+
 ### English and Simplified Chinese
 
 English uses unprefixed routes. Simplified Chinese uses the same paths under `/zh`. Both render through the shared `app/[language]/` pages. Next.js rewrites the unprefixed English URLs internally to the `en` segment. Set `NEXT_PUBLIC_SITE_URL` to the public origin when hosting outside Vercel so canonical and alternate links use absolute URLs.
 
-Keep the language versions in sync before releasing content. Store event recaps as `en.mdx` and `zh.mdx` in the same event slug folder. For a Dictionary entry, use `en.md` and `zh.md` in the same slug folder, such as `data/dictionary/blockchain-basics/bitcoin-btc/`. Keep English dictionary terms and acronyms searchable. Resource descriptions and timeline overview copy use locale-keyed fields attached to the shared content record.
+Keep the English and Simplified Chinese versions in sync before releasing content. Resource descriptions and timeline overview copy use locale-keyed fields attached to the shared content record.
 
 UI copy lives in [`i18n/`](i18n), grouped by feature. Add the same message key to both locales. Components select the feature catalog with their route's locale, and message functions format dynamic values such as quiz scores and search result counts.
 
 ### Editing a Learn lesson
 
-Edit `en.md` and `zh.md` together in [data/learn/lessons](data/learn/lessons). Each lesson has its own folder named after its public ID. Add new lesson IDs to `data/learn/lesson-order.ts` in teaching order. Keep existing IDs, question order, and answer positions stable so lesson links and saved answers work in both languages. Chapter keys and their order are in `data/learn/chapters.ts`. Translate chapter titles and descriptions under the same keys in `i18n/learn.ts`.
+1. Create `data/learn/lessons/<lesson-id>/en.md` and `zh.md` in the same folder. Use [why-web3/en.md](data/learn/lessons/why-web3/en.md) and [why-web3/zh.md](data/learn/lessons/why-web3/zh.md) as templates for a standard lesson. Put the localized title and objectives in frontmatter.
+2. Add a record to [lesson-order.ts](data/learn/lesson-order.ts) in teaching order. Set `id` to the folder name and supply `chapter`, `resources`, `demo`, and `correct`. The `correct` array holds one zero-based answer index per quiz question. Keep existing IDs, question order, and answer positions stable so lesson links and saved answers keep working in both languages.
+3. Reuse source IDs from [sources.ts](data/learn/sources.ts) where possible. For each new source, define the shared URL and format there, then add bilingual titles and descriptions in [learn-sources.ts](i18n/learn-sources.ts). If you add a chapter, update its registration in [chapters.ts](data/learn/chapters.ts) and translate its title and description in [learn.ts](i18n/learn.ts).
+4. Run `pnpm test:learn`. Open the lesson from the course outline on `/learn` and `/zh/learn` and check the demo, quiz, and source links in both languages.
 
-For a standard lesson, follow [why-web3/en.md](data/learn/lessons/why-web3/en.md). Keep the localized title and objectives in frontmatter. Set the chapter, source IDs, demo configuration, and zero-based correct-answer positions once in `data/learn/lesson-order.ts`. Define shared source URLs and format keys in `data/learn/sources.ts`. Add titles and descriptions under the same source IDs in both locales in `i18n/learn-sources.ts`. Write the lead and lesson paragraphs in the body with level-two headings, and keep the two closing headings as written in each language.
+Write the lead and lesson paragraphs in the body with level-two headings, and keep the two closing headings as written in each language.
 
 - In the `learn-demo` fence, write a level-three title, a note, and a four-item label list. Give each step a level-three heading in the form `Label | Title`, a body paragraph, a status paragraph, and four list values in label order.
 - In the `learn-quiz` fence, start each question with a level-three heading. List the translated answer choices as Markdown bullets in the order defined by the shared answer key. Follow the list with an explanation.
@@ -50,13 +59,16 @@ Reusable lesson UI lives in `components/learn/`. For shared demo and wallet UI t
 
 ### Adding a new event
 
-Create the English recap at `data/events/YYYY/MM/event-slug/en.mdx`. Follow an existing event’s frontmatter and include links to primary sources.
-
-Before adding an event to the [homepage reading guide](components/timeline/reading-guide.ts), add its Simplified Chinese recap at `data/events/YYYY/MM/event-slug/zh.mdx` and supply both milestone labels. Preserve the English recap’s structure and source URLs while translating headings and link labels. The Chinese homepage build checks that every listed milestone has both recaps.
+1. Create `data/events/YYYY/MM/<event-slug>/en.mdx` and `zh.mdx` in the same folder. Use the event's year, two-digit month, and a unique lowercase, hyphen-separated slug. The Timeline discovers events from these folders.
+2. Follow the [Bitcoin whitepaper recap](data/events/2008/10/bitcoin-white-paper/en.mdx) for the MDX format. Set a localized `title` and use matching `date` and `tags` values in both files. The folder determines where the event appears on the Timeline. Cite primary sources in both recaps and preserve their URLs when translating link labels. Mark scheduled events as scheduled.
+3. To feature the event as a milestone, add its folder slug and both labels to the appropriate era in the [homepage reading guide](components/timeline/reading-guide.ts). The build checks that each featured milestone has both recaps.
+4. Run `pnpm build` and verify that the event appears in the expected month on `/` and `/zh`.
 
 ### Adding a new dictionary term
 
-Follow the [dictionary authoring guide](docs/dictionary-authoring.md) to choose a topic and slug, then use this Markdown format.
+1. Check for an existing term or alias. Choose a topic and a unique slug using the [dictionary authoring guide](docs/dictionary-authoring.md).
+2. Create `data/dictionary/<topic>/<slug>/en.md` and `zh.md` in the same folder. Match the frontmatter `topic` to the folder and keep the slug stable for both public URLs. Translate the term, definition, and article while preserving shared aliases and the section headings specified by the guide.
+3. Run `pnpm build` and check `/dictionary/<slug>` and `/zh/dictionary/<slug>`. Confirm the term appears in its topic and can be found by its name or any aliases.
 
 Keep the frontmatter definition short for the index. Add one or more explanation paragraphs before the first heading and use optional level-two headings for detail. Separate paragraphs, headings, and lists with blank lines. From `en.md`, link to `../entry-slug/en.md` in the same topic or `../../other-topic/entry-slug/en.md` across topics. From `zh.md`, use the matching `zh.md` target. Use optional `aliases` for alternate search terms. The optional **How it works** section uses a numbered list with bold step labels. **Further reading** requires at least two HTTP(S) links.
 
