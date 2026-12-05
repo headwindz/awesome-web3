@@ -32,7 +32,7 @@ Run `pnpm build` to verify the production build and `pnpm test:learn` after chan
 
 English uses unprefixed routes. Simplified Chinese uses the same paths under `/zh`. Both render through the shared `app/[language]/` pages. Next.js rewrites the unprefixed English URLs internally to the `en` segment. Set `NEXT_PUBLIC_SITE_URL` to the public origin when hosting outside Vercel so canonical and alternate links use absolute URLs.
 
-Keep the language versions in sync before releasing content. Match the English path under `data/events-zh/` for an event. For a Dictionary entry, use `en.md` and `zh.md` in the same slug folder, such as `data/dictionary/blockchain-basics/bitcoin-btc/`. Keep English dictionary terms and acronyms searchable. Resource descriptions and timeline overview copy use locale-keyed fields attached to the shared content record.
+Keep the language versions in sync before releasing content. Store event recaps as `en.mdx` and `zh.mdx` in the same event slug folder. For a Dictionary entry, use `en.md` and `zh.md` in the same slug folder, such as `data/dictionary/blockchain-basics/bitcoin-btc/`. Keep English dictionary terms and acronyms searchable. Resource descriptions and timeline overview copy use locale-keyed fields attached to the shared content record.
 
 UI copy lives in [`i18n/`](i18n), grouped by feature. Add the same message key to both locales. Components select the feature catalog with their route's locale, and message functions format dynamic values such as quiz scores and search result counts.
 
@@ -46,7 +46,9 @@ Reusable lesson UI lives in `components/learn/`. Wallet simulation, demonstratio
 
 ### Adding a new event
 
-Create an MDX file at `data/events/YYYY/MM/event-name.mdx`. Follow an existing event’s frontmatter and include links to primary sources.
+Create the English recap at `data/events/YYYY/MM/event-slug/en.mdx`. Follow an existing event’s frontmatter and include links to primary sources.
+
+Before adding an event to the [homepage reading guide](components/timeline/reading-guide.ts), add its Simplified Chinese recap at `data/events/YYYY/MM/event-slug/zh.mdx` and supply both milestone labels. Preserve the English recap’s structure and source URLs while translating headings and link labels. The Chinese homepage build checks that every listed milestone has both recaps.
 
 ### Adding a new dictionary term
 
