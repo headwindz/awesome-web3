@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'IMBA Wallet Agent API & MCP',
+    description: {
+      en: 'MIT open-source Streamable HTTP MCP servers and Ed25519 prepaid Payments API (OpenAPI 3.0.3) for crypto-funded virtual Visa/Mastercard cards, travel eSIMs, and digital gift cards.',
+      'zh-CN': 'MIT 开源 Streamable HTTP MCP 服务器与 Ed25519 预付费支付 API（OpenAPI 3.0.3），支持通过加密资产发行虚拟 Visa/Mastercard 卡、旅行 eSIM 与数字礼品卡。',
+    },
+    url: 'https://github.com/IMBAwallet/agent-mcp',
+    category: Category.DeveloperTools,
+  },
 ]
