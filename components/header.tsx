@@ -83,9 +83,21 @@ export function Header({ locale }: { locale: Locale }) {
               key={href}
               href={localizePath(href, locale)}
               aria-current={pagePath === href ? 'page' : undefined}
-              className="flex h-full items-center px-4 text-[13px] text-muted-foreground decoration-2 underline-offset-[5px] transition-colors hover:text-foreground aria-[current=page]:text-primary aria-[current=page]:underline"
+              className="flex h-full items-center px-4 text-[13px] text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary"
             >
-              {copy.navigation[key]}
+              <span className="relative">
+                {copy.navigation[key]}
+                {pagePath === href && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 72 9"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-x-0 top-full mt-0.5 h-1.5 w-full overflow-visible fill-current"
+                  >
+                    <path d="M0 6.4C10 6 15 1 25 1c8 0 11 4.5 20 4.5 9 0 17-4 27-2.3-10 .1-17 4.4-27 4.4-9 0-13-4.6-20-4.6C15 3 10 7.8 0 6.4Z" />
+                  </svg>
+                )}
+              </span>
             </Link>
           ))}
         </nav>
