@@ -2,6 +2,7 @@ import { shellMessages } from '@/i18n/shell'
 import type React from 'react'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from 'next-themes'
+import { SiteAccountProvider } from '@/components/site-account'
 import { Header } from '@/components/header'
 import { BackToTop } from '@/components/back-to-top'
 import '@/app/globals.css'
@@ -47,15 +48,17 @@ export default function SiteLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <Header locale={locale} />
-          <a
-            href="#main-content"
-            className="sr-only z-[100] rounded-md bg-primary p-3 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-          >
-            {copy.skipToContent}
-          </a>
-          <div id="main-content" tabIndex={-1}>{children}</div>
-          <BackToTop locale={locale} />
+          <SiteAccountProvider locale={locale}>
+            <Header locale={locale} />
+            <a
+              href="#main-content"
+              className="sr-only z-[100] rounded-md bg-primary p-3 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+            >
+              {copy.skipToContent}
+            </a>
+            <div id="main-content" tabIndex={-1}>{children}</div>
+            <BackToTop locale={locale} />
+          </SiteAccountProvider>
         </ThemeProvider>
         <Analytics />
       </body>

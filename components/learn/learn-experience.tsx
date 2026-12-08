@@ -3,11 +3,12 @@
 import { learnText } from '@/i18n/learn-text'
 import { LearnLocaleContext, WalletCourseContext } from './learn-locale'
 
+import { learnAccountMessages } from '@/i18n/learn-account'
 import { learnMessages } from '@/i18n/learn'
 
 import type { Locale } from '@/lib/locale'
 import { SectionMark } from '@/components/section-mark'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ArrowRight, BookOpen } from 'lucide-react'
 import { lessonHref, parseLessonHash } from '@/data/learn/lesson-routes'
 import type { curriculumByLocale } from '@/data/learn/curriculum'
@@ -18,6 +19,9 @@ import { KnowledgeCheck, type QuizState } from './knowledge-check'
 import { CourseDemonstration } from './course-demonstration'
 import { WalletLesson } from './wallet-lesson'
 import { useCourseProgress, blankQuiz } from './use-course-progress'
+import { useSiteAccount } from '@/components/site-account'
+import { getSiteAuthClient } from '@/lib/auth/client'
+import { createCloudCourseProgressStore } from '@/lib/learn/cloud-progress-store'
 const button =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:opacity-50'
 type LearnExperienceProps = {
@@ -26,9 +30,14 @@ type LearnExperienceProps = {
 }
 
 export function LearnExperience({ locale, curriculum }: LearnExperienceProps) {
+  const { user } = useSiteAccount()
   return (
     <LearnLocaleContext.Provider value={locale}>
-      <CourseContent locale={locale} curriculum={curriculum} />
+      <CourseContent
+        key={user?.id ?? 'guest'}
+        locale={locale}
+        curriculum={curriculum}
+      />
     </LearnLocaleContext.Provider>
   )
 }
@@ -39,7 +48,21 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
   const sources = sourcesForLocale(locale)
   const { courseChapters, courseOrder, lessonById, wallet } = curriculum
   const [selected, setSelected] = useState<string | null>(null)
-  const { progress, ready, persistent, setQuiz, setLast } = useCourseProgress(courseOrder)
+  const account = useSiteAccount()
+  const accountId = account.user?.id
+  const lessonIds = useMemo(() => new Set(courseOrder.map(({ id }) => id)), [courseOrder])
+  const cloudStore = useMemo(() => {
+    const client = accountId && getSiteAuthClient()
+    return client ? createCloudCourseProgressStore(client, accountId, lessonIds) : undefined
+  }, [accountId, lessonIds])
+  const { progress, ready: loaded, persistent, setQuiz, setLast, flush } = useCourseProgress(cloudStore)
+  const { registerPendingSave } = account
+  useEffect(() => {
+    if (cloudStore) return registerPendingSave(flush)
+  }, [cloudStore, flush, registerPendingSave])
+  const ready = account.ready && loaded
+  const sync = learnAccountMessages[locale]
+  const saveStatus = account.user ? (persistent ? sync.synced : sync.syncFailed) : sync.guest
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     const sync = () => setSelected(parseLessonHash(location.hash, lessonById))
@@ -118,7 +141,7 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
             <p className="mt-7 border-t border-border pt-5 text-xs leading-6 text-muted-foreground">
               {copy.completedLessons(complete)}
               <br />
-              {persistent ? copy.saved : copy.temporary}
+              {saveStatus}
             </p>
           </aside>
           <div className="min-w-0">
@@ -321,7 +344,7 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
                 </details>
               ))}
             </section>
-            <aside className="space-y-8 text-sm leading-7 text-muted-foreground">
+            <aside className="space-y-8 text-sm leading-7 text-muted-foreground min-[900px]:pt-6">
               <div>
                 <BookOpen size={24} className="mb-4 text-primary" />
                 <h3 className="text-base font-semibold text-foreground">
@@ -367,11 +390,7 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
                 </p>
               </div>
               <p className="border-t border-border pt-5 text-xs leading-6">
-                {persistent
-                  ? t('course.progressSavedLocallyInBrowser')
-                  : t(
-                      'course.localStorageUnavailableProgressTemporary'
-                    )}{' '}
+                {saveStatus}{' '}
                 {t(
                   'course.allSimulationsFictionalNoWallet'
                 )}

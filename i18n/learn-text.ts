@@ -149,10 +149,6 @@ const messages = {
     en: "Lesson understanding checks",
     'zh-CN': "本课理解题",
   },
-  'course.localStorageUnavailableProgressTemporary': {
-    en: "Local storage is unavailable; progress is temporary.",
-    'zh-CN': "浏览器本地存储不可用，学习进度仅在本次会话中保留。",
-  },
   'course.makeYourPredictionBeforeChecking': {
     en: "Make your prediction before checking the example. No submission is needed.",
     'zh-CN': "先预测结果，再对照示例。无需提交答案。",
@@ -176,10 +172,6 @@ const messages = {
   'course.overview': {
     en: "← Overview",
     'zh-CN': "← 课程概览",
-  },
-  'course.progressSavedLocallyInBrowser': {
-    en: "Progress is saved locally in this browser.",
-    'zh-CN': "学习进度保存在此浏览器中。",
   },
   'course.readMechanismStepThroughExample': {
     en: "Read the mechanism, step through an example, then make a prediction. Check your reasoning and revisit the explanation when needed.",
@@ -1502,8 +1494,8 @@ const messages = {
     'zh-CN': "登录",
   },
   'wallet.allBalancesAccountsActionsSimulated': {
-    en: "All balances, accounts, and actions are simulated. Section visits reset when you leave this lesson. Course completion is saved in this browser.",
-    'zh-CN': "余额、账户与操作均为模拟。离开本课会重置小节阅读记录，课程完成状态会保存在浏览器中。",
+    en: "All balances, accounts, and actions are simulated. Section visits reset when you leave this lesson.",
+    'zh-CN': "余额、账户与操作均为模拟。离开本课会重置小节阅读记录。",
   },
   'wallet.courseOverview': {
     en: "Course overview",

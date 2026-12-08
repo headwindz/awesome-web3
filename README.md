@@ -2,12 +2,12 @@
 
 Explore blockchain history, learn how Web3 works, look up unfamiliar terms, and find resources for further study.
 
-| Section | What you can do |
-| --- | --- |
-| Timeline (`/`) | Browse Web3 history by year and follow sources for individual events. |
-| Learn (`/learn`) | Work through a beginner course with interactive demonstrations, knowledge checks, and optional references. Progress is saved in your browser. |
-| Dictionary (`/dictionary`) | Browse by topic or search by term, alias, or definition. Each term has a shareable page at `/dictionary/<slug>`. |
-| Resources (`/resources`) | Filter curated courses, documentation, tools, and other learning materials by category. |
+| Section                    | What you can do                                                                                                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Timeline (`/`)             | Browse Web3 history by year and follow sources for individual events.                                                                                                                         |
+| Learn (`/learn`)           | Work through a beginner course with interactive demonstrations, knowledge checks, and optional references. Sign in to save progress and resume across devices. |
+| Dictionary (`/dictionary`) | Browse by topic or search by term, alias, or definition. Each term has a shareable page at `/dictionary/<slug>`.                                                                              |
+| Resources (`/resources`)   | Filter curated courses, documentation, tools, and other learning materials by category.                                                                                                       |
 
 ## Local development
 
@@ -46,7 +46,7 @@ For a standard lesson, follow [why-web3/en.md](data/learn/lessons/why-web3/en.md
 - In the `learn-quiz` fence, start each question with a level-three heading. List the translated answer choices as Markdown bullets in the order defined by the shared answer key. Follow the list with an explanation.
 - The [wallet walkthrough](data/learn/lessons/wallet-lesson/en.md) uses eight level-two section headings in link order. Each section has a lead and one `<!-- experiment -->` marker. The `wallet-experiments` fence contains translated experiment labels and descriptions. Shared icons, site addresses, and asset symbols are in `shared-experiments.json`. The final quiz uses `learn-quiz`.
 
-Reusable lesson UI lives in `components/learn/`. For shared demo and wallet UI text, call `t()` with a stable message ID and define both languages under that ID in `i18n/learn-text.ts`. Wallet simulation, demonstration calculations, and progress storage live in `lib/learn/`.
+Reusable lesson UI lives in `components/learn/`. For shared demo and wallet UI text, call `t()` with a stable message ID and define both languages under that ID in `i18n/learn-text.ts`. Wallet simulation, demonstration calculations, and progress storage live in `lib/learn/`. See [how Learn stores progress](docs/learn-progress.md) for details on account storage and cross-device sync.
 
 ### Adding a new event
 
@@ -62,10 +62,10 @@ Keep the frontmatter definition short for the index. Add one or more explanation
 
 ```markdown
 ---
-term: "New Term"
-topic: "blockchain-basics"
-definition: "Definition of the new term."
-aliases: ["Alternate name"]
+term: 'New Term'
+topic: 'blockchain-basics'
+definition: 'Definition of the new term.'
+aliases: ['Alternate name']
 ---
 
 Explain how the term applies to a [blockchain](../blockchain/en.md).

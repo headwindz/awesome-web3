@@ -15,26 +15,23 @@ export function SectionMark({ kind }: { kind: SectionMarkKind }) {
       />
       {kind === 'learn' && (
         <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M170 35v150M44 171h252" strokeDasharray="2 6" opacity=".3" />
           <path
-            d="M80 75H65v86h58c21 0 33 5 47 16 14-11 26-16 47-16h58V75h-15"
+            d="M77 112H65v67h54c22 0 38 5 51 15 13-10 29-15 51-15h54v-67h-12"
             className="fill-secondary"
-            opacity=".65"
+            opacity=".55"
           />
           <path
-            d="M170 163c-12-13-26-19-47-19H80V59h43c21 0 35 6 47 19 12-13 26-19 47-19h43v85h-43c-21 0-35 6-47 19Z"
+            d="M170 181c-14-13-30-18-51-18H77V99h42c22 0 37 5 51 17 14-12 29-17 51-17h42v64h-42c-21 0-37 5-51 18Z"
             className="fill-card"
             strokeWidth="1.5"
           />
-          <path d="M170 78v85" opacity=".65" />
-          <path d="M101 82v42m10-42h27m-27 21h35m-35 21h24" opacity=".55" />
-          <path d="m190 119 17-19 13 8 19-24m-13 0h13v13" strokeWidth="2" />
-          <path d="M190 132h49" opacity=".45" />
-          <g className="fill-primary" stroke="none">
-            <circle cx="101" cy="82" r="3" />
-            <circle cx="101" cy="103" r="3" />
-            <circle cx="101" cy="124" r="3" />
-          </g>
+          <path d="M170 116v65M97 124h22c14 0 23 3 32 9m-54 7h22c14 0 23 3 32 9m92-25h-22c-14 0-23 3-32 9m54 7h-22c-14 0-23 3-32 9" opacity=".55" />
+          <path d="m128 66 28-14m28 0 28 14m-42-5v42" strokeDasharray="2 4" opacity=".6" />
+          <path
+            d="m170 28 14 8v16l-14 8-14-8V36l14-8Zm-14 8 14 8 14-8m-14 8v16M118 59l10 6v12l-10 6-10-6V65l10-6Zm104 0 10 6v12l-10 6-10-6V65l10-6Z"
+            className="fill-card"
+            strokeWidth="1.5"
+          />
         </g>
       )}
       {kind === 'resources' && (

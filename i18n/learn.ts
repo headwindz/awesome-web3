@@ -53,10 +53,8 @@ const en = {
   pathIntro: 'Follow the sequence or open a question that interests you.',
   progress: (count: number) => `${count} of 32 complete`,
   remember: 'Remember',
-  saved: 'Progress is saved in this browser.',
   sources: 'Continue with primary sources',
   start: 'Start with the big picture',
-  temporary: 'Storage is unavailable. Progress lasts for this session.',
   title: 'Learn Web3 · Awesome Web3',
 }
 
@@ -112,10 +110,8 @@ const zh = {
   pathIntro: '按顺序学习，或直接打开你感兴趣的问题。',
   progress: (count: number) => `已完成 ${count} / 32 课`,
   remember: '记住这一点',
-  saved: '进度保存在此浏览器中。',
   sources: '继续阅读一手资料',
   start: '从整体概览开始',
-  temporary: '浏览器存储不可用，进度仅保留到本次会话结束。',
   title: '学习 Web3 · Awesome Web3',
 } satisfies typeof en
 

@@ -1,9 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   applyProgressUpdate,
-  createLocalCourseProgressStore,
   emptyProgress,
   type CourseProgressStore,
   type CourseProgressUpdate,
@@ -11,23 +10,16 @@ import {
 } from '@/lib/learn/progress-store'
 
 // Mount this hook anew when switching to another account's store.
-export function useCourseProgress(
-  courseOrder: readonly { id: string }[],
-  customStore?: CourseProgressStore
-) {
-  const localStore = useMemo(
-    () => createLocalCourseProgressStore(new Set(courseOrder.map(({ id }) => id))),
-    [courseOrder]
-  )
-  const store = customStore ?? localStore
+export function useCourseProgress(store?: CourseProgressStore) {
   const [progress, setProgress] = useState(emptyProgress)
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(!store)
   const [persistent, setPersistent] = useState(true)
   const pendingWrite = useRef(Promise.resolve())
 
   useEffect(() => {
+    if (!store) return
     let active = true
-    async function load() {
+    async function load(store: CourseProgressStore) {
       try {
         const saved = await store.load()
         if (active) setProgress(saved)
@@ -37,7 +29,7 @@ export function useCourseProgress(
         if (active) setReady(true)
       }
     }
-    void load()
+    void load(store)
     return () => {
       active = false
     }
@@ -46,6 +38,7 @@ export function useCourseProgress(
   const update = useCallback(
     (change: CourseProgressUpdate) => {
       setProgress((current) => applyProgressUpdate(current, change))
+      if (!store) return
       pendingWrite.current = pendingWrite.current
         .then(() => store.update(change))
         .catch(() => setPersistent(false))
@@ -56,7 +49,9 @@ export function useCourseProgress(
   const setLast = useCallback((last: string) => update({ last }), [update])
   const setQuiz = (lessonId: string, quiz: QuizState) => update({ lessonId, quiz })
 
-  return { progress, ready, persistent, setQuiz, setLast }
+  const flush = useCallback(() => pendingWrite.current, [])
+
+  return { progress, ready, persistent, setQuiz, setLast, flush }
 }
 
 export const blankQuiz: QuizState = {

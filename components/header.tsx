@@ -1,10 +1,11 @@
 'use client'
 
+import { SiteAccountDialog } from '@/components/site-account-dialog'
 import { shellMessages } from '@/i18n/shell'
 
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ArrowUpRight, Box, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Box, Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
@@ -68,7 +69,7 @@ export function Header({ locale }: { locale: Locale }) {
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Box size={21} strokeWidth={1.7} />
           </span>
-          <span className="text-[17px] font-semibold tracking-tight">
+          <span className="hidden text-[17px] font-semibold tracking-tight min-[400px]:inline">
             awesome<span className="text-primary">web3</span>
             <span className="text-primary">.</span>
           </span>
@@ -93,12 +94,16 @@ export function Header({ locale }: { locale: Locale }) {
             href={alternatePath}
             hrefLang={alternateLocale}
             lang={alternateLocale}
+            title={shellMessages[alternateLocale].languageName}
             onClick={(event) => {
               event.currentTarget.href = alternatePath + window.location.search + window.location.hash
             }}
-            className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg px-1.5 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary sm:px-2"
+            className={`${iconButton} gap-1.5 border border-border sm:w-24`}
           >
-            {shellMessages[alternateLocale].languageName}
+            <Globe size={16} aria-hidden="true" />
+            <span className="sr-only text-xs font-medium sm:not-sr-only">
+              {shellMessages[alternateLocale].languageName}
+            </span>
           </a>
           <a
             href="https://github.com/headwindz/awesome-web3"
@@ -124,6 +129,7 @@ export function Header({ locale }: { locale: Locale }) {
               <Moon size={17} />
             )}
           </button>
+          <SiteAccountDialog locale={locale} />
           <button
             className={`${iconButton} lg:hidden`}
             aria-label={open ? copy.closeNavigation : copy.openNavigation}
