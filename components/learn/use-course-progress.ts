@@ -5,7 +5,6 @@ import {
   applyProgressUpdate,
   emptyProgress,
   type CourseProgressStore,
-  type CourseProgressUpdate,
   type QuizState,
 } from '@/lib/learn/progress-store'
 
@@ -35,23 +34,26 @@ export function useCourseProgress(store?: CourseProgressStore) {
     }
   }, [store])
 
-  const update = useCallback(
-    (change: CourseProgressUpdate) => {
-      setProgress((current) => applyProgressUpdate(current, change))
-      if (!store) return
-      pendingWrite.current = pendingWrite.current
-        .then(() => store.update(change))
-        .catch(() => setPersistent(false))
-    },
-    [store]
-  )
+  function advance(lessonId: string, last: string) {
+    if (!store) return
+    const quiz = { ...(progress.quizzes[lessonId] ?? blankQuiz), completed: true }
+    const change = { lessonId, quiz, last }
+    setProgress((current) => applyProgressUpdate(current, change))
+    pendingWrite.current = pendingWrite.current
+      .then(() => store.update(change))
+      .catch(() => setPersistent(false))
+  }
 
-  const setLast = useCallback((last: string) => update({ last }), [update])
-  const setQuiz = (lessonId: string, quiz: QuizState) => update({ lessonId, quiz })
+  function setQuiz(lessonId: string, quiz: QuizState) {
+    setProgress((current) => ({
+      ...current,
+      quizzes: { ...current.quizzes, [lessonId]: quiz },
+    }))
+  }
 
   const flush = useCallback(() => pendingWrite.current, [])
 
-  return { progress, ready, persistent, setQuiz, setLast, flush }
+  return { progress, ready, persistent, setQuiz, advance, flush }
 }
 
 export const blankQuiz: QuizState = {

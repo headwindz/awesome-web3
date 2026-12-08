@@ -158,7 +158,6 @@ export function WalletLesson({
                       questions={questions}
                       value={quiz}
                       onChange={setQuiz}
-                      opened={visited.length}
                     />
                   ) : (
                     <Experiment

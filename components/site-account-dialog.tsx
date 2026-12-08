@@ -4,7 +4,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import * as Popover from '@radix-ui/react-popover'
 import { useRef } from 'react'
 import * as Avatar from '@radix-ui/react-avatar'
-import { UserRound, X } from 'lucide-react'
+import { LogOut, UserRound, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { accountMessages } from '@/i18n/account'
 import { siteAuthEnabled } from '@/lib/auth/client'
@@ -84,11 +84,12 @@ export function SiteAccountDialog({ locale }: { locale: Locale }) {
               if (hoverOpened.current) event.preventDefault()
             }}
             onFocusCapture={() => { hoverOpened.current = false }}
-            className="z-[60] w-60 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-md"
+            className="z-[60] w-max min-w-48 max-w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-md"
           >
-            <p className="break-all px-3 py-2 text-sm">{user.email ?? copy.signedIn}</p>
-            <Button type="button" variant="ghost" className="min-h-11 w-full justify-start"
+            <p className="px-3 py-2 text-start text-sm [overflow-wrap:anywhere]">{user.email ?? copy.signedIn}</p>
+            <Button type="button" variant="ghost" className="min-h-11 w-full cursor-pointer justify-start"
               disabled={busy} onClick={() => void account.signOut()}>
+              <LogOut aria-hidden="true" />
               {copy.signOut}
             </Button>
             {errorMessage && <p role="alert" className="px-3 py-2 text-sm text-destructive">{errorMessage}</p>}

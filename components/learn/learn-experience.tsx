@@ -55,7 +55,7 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
     const client = accountId && getSiteAuthClient()
     return client ? createCloudCourseProgressStore(client, accountId, lessonIds) : undefined
   }, [accountId, lessonIds])
-  const { progress, ready: loaded, persistent, setQuiz, setLast, flush } = useCourseProgress(cloudStore)
+  const { progress, ready: loaded, persistent, setQuiz, advance, flush } = useCourseProgress(cloudStore)
   const { registerPendingSave } = account
   useEffect(() => {
     if (cloudStore) return registerPendingSave(flush)
@@ -70,9 +70,6 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [lessonById])
-  useEffect(() => {
-    if (ready && selected) setLast(selected)
-  }, [ready, selected, setLast])
   useEffect(() => {
     if (ready && selected !== 'wallet-lesson') {
       document.title = selected
@@ -102,7 +99,8 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
           />
         </WalletCourseContext.Provider>
         <div className="mx-auto max-w-5xl px-5 py-8">
-          <a href={lessonHref('accounts-recovery')} className={button}>
+          <a href={lessonHref('accounts-recovery')} className={button}
+            onClick={() => advance('wallet-lesson', 'accounts-recovery')}>
             {copy.continueWallet} <ArrowRight size={16} />
           </a>
         </div>
@@ -216,13 +214,14 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
               {index < courseOrder.length - 1 ? (
                 <a
                   href={lessonHref(courseOrder[index + 1].id)}
+                  onClick={() => advance(lesson.id, courseOrder[index + 1].id)}
                   className={`${button} max-w-full`}
                 >
                   {t('course.nextLesson')}
                   <ArrowRight size={16} />
                 </a>
               ) : (
-                <a href="#overview" className={button}>
+                <a href="#overview" className={button} onClick={() => advance(lesson.id, lesson.id)}>
                   {t('course.reviewYourLearningPath')}
                   <ArrowRight size={16} />
                 </a>
@@ -459,8 +458,6 @@ function LessonBody({
         <KnowledgeCheck
           locale={locale}
           questions={lesson.questions}
-          requiredOpened={1}
-          opened={1}
           value={quiz}
           onChange={setQuiz}
         />

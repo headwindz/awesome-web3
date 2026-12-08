@@ -111,8 +111,6 @@ const recipe: Record<string, string> = {
   correct: 'bg-emerald-600/10 text-emerald-800 dark:text-emerald-200',
   'quiz-results':
     'my-6 flex flex-wrap items-center justify-between gap-4 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mt-2 [&_p]:text-sm [&_p]:leading-7 [&_p]:text-muted-foreground',
-  'completion-box':
-    'my-7 border-t border-border pt-5 [&_p]:mt-3 [&_p]:text-xs [&_p]:leading-6 [&_p]:text-muted-foreground',
   'course-pagination':
     'mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--learn-line)] pt-6 text-xs text-[var(--learn-muted)]',
   'compact-diagram': `${diagramPalette} motion-reduce:[&_*]:animate-none overflow-hidden rounded-xl border border-[var(--diagram-line)] bg-[var(--diagram-ground)] text-[var(--diagram-ink)]`,

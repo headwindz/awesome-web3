@@ -33,9 +33,7 @@ export function createCloudCourseProgressStore(
         : emptyProgress
     },
     update(change) {
-      return save('last' in change
-        ? { quizzes: {}, last: change.last }
-        : { quizzes: { [change.lessonId]: change.quiz }, last: null })
+      return save({ quizzes: { [change.lessonId]: change.quiz }, last: change.last })
     },
   }
 }

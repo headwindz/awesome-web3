@@ -83,7 +83,7 @@ export function Header({ locale }: { locale: Locale }) {
               key={href}
               href={localizePath(href, locale)}
               aria-current={pagePath === href ? 'page' : undefined}
-              className="relative flex h-full items-center px-4 text-[13px] text-muted-foreground transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-transparent hover:text-foreground aria-[current=page]:text-primary aria-[current=page]:after:bg-primary"
+              className="flex h-full items-center px-4 text-[13px] text-muted-foreground decoration-2 underline-offset-[5px] transition-colors hover:text-foreground aria-[current=page]:text-primary aria-[current=page]:underline"
             >
               {copy.navigation[key]}
             </Link>

@@ -9,13 +9,11 @@ export interface CourseProgress {
   last: string | null
 }
 
-export type CourseProgressUpdate =
-  | { lessonId: string; quiz: QuizState }
-  | { last: string }
+export type CourseProgressUpdate = { lessonId: string; quiz: QuizState; last: string }
 
 export interface CourseProgressStore {
   load(): Promise<CourseProgress>
-  // Persist just the changed field so edits to other lessons can be preserved.
+  // Save one lesson and its resume position together.
   update(change: CourseProgressUpdate): Promise<void>
 }
 
@@ -25,9 +23,8 @@ export function applyProgressUpdate(
   progress: CourseProgress,
   change: CourseProgressUpdate
 ): CourseProgress {
-  if ('last' in change) return { ...progress, last: change.last }
   return {
-    ...progress,
+    last: change.last,
     quizzes: { ...progress.quizzes, [change.lessonId]: change.quiz },
   }
 }
