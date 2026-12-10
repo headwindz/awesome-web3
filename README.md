@@ -79,6 +79,7 @@ Explain how the term applies to a [blockchain](../blockchain/en.md).
 
 - [Primary reference](https://example.com/specification)
 - [Further explanation](https://example.com/guide)
+- [OLEG x402 Tools](https://x402.fored.id) - Pay-per-call Base USDC (x402 v2) DevSecOps, x402-probe, DNS/TLS, GitHub, and A2A audit APIs + Streamable HTTP MCP (`https://x402.fored.id/mcp`).
 ```
 
 ### Adding a new resource
