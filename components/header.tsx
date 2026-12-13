@@ -5,12 +5,13 @@ import { shellMessages } from '@/i18n/shell'
 
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ArrowUpRight, Box, Globe, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Box, Check, ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react'
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import { usePathname } from 'next/navigation'
-import { localizePath, otherLocale, unlocalizedPath, type Locale } from '@/lib/locale'
+import { localizePath, unlocalizedPath, type Locale } from '@/lib/locale'
 
 const navItems = [
   { href: '/', key: 'timeline' },
@@ -27,9 +28,7 @@ export function Header({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const copy = shellMessages[locale]
-  const alternateLocale = otherLocale[locale]
   const pagePath = unlocalizedPath(pathname)
-  const alternatePath = localizePath(pagePath, alternateLocale)
   useEffect(() => setMounted(true), [])
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
@@ -69,7 +68,7 @@ export function Header({ locale }: { locale: Locale }) {
           <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Box size={21} strokeWidth={1.7} />
           </span>
-          <span className="hidden text-[17px] font-semibold tracking-tight min-[400px]:inline">
+          <span className="hidden text-[17px] font-semibold tracking-tight min-[460px]:inline">
             awesome<span className="text-primary">web3</span>
             <span className="text-primary">.</span>
           </span>
@@ -102,27 +101,13 @@ export function Header({ locale }: { locale: Locale }) {
           ))}
         </nav>
         <div className="flex items-center gap-1">
-          <a
-            href={alternatePath}
-            hrefLang={alternateLocale}
-            lang={alternateLocale}
-            title={shellMessages[alternateLocale].languageName}
-            onClick={(event) => {
-              event.currentTarget.href = alternatePath + window.location.search + window.location.hash
-            }}
-            className={`${iconButton} gap-1.5 border border-border sm:w-24`}
-          >
-            <Globe size={16} aria-hidden="true" />
-            <span className="sr-only text-xs font-medium sm:not-sr-only">
-              {shellMessages[alternateLocale].languageName}
-            </span>
-          </a>
+          <LanguageSwitcher locale={locale} pagePath={pagePath} />
           <a
             href="https://github.com/headwindz/awesome-web3"
             target="_blank"
             rel="noopener noreferrer"
             aria-label={copy.github}
-            className={`${iconButton} hidden sm:inline-flex`}
+            className={`${iconButton} max-sm:hidden`}
           >
             <GitHubLogoIcon className="size-4" />
           </a>
@@ -174,5 +159,48 @@ export function Header({ locale }: { locale: Locale }) {
         </nav>
       )}
     </header>
+  )
+}
+
+function LanguageSwitcher({ locale, pagePath }: { locale: Locale; pagePath: string }) {
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-muted px-3 text-sm max-[340px]:gap-1 max-[340px]:px-2 max-[340px]:text-xs text-foreground transition-colors hover:bg-muted-foreground/15 focus-visible:outline-2 focus-visible:outline-primary">
+        <Globe size={14} aria-hidden="true" />
+        {locale === 'zh-CN' ? '中文' : shellMessages[locale].languageName}
+        <ChevronDown size={14} aria-hidden="true" />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          align="end"
+          sideOffset={6}
+          collisionPadding={8}
+          className="z-[51] w-36 rounded-xl border border-border/60 bg-popover p-1 text-sm text-popover-foreground shadow-lg"
+        >
+          {(['en', 'zh-CN'] as const).map((language) => (
+            <DropdownMenu.Item key={language} asChild>
+              <a
+                lang={language}
+                hrefLang={language}
+                href={localizePath(pagePath, language)}
+                aria-current={locale === language ? 'true' : undefined}
+                onClick={(event) => {
+                  if (locale === language) {
+                    event.preventDefault()
+                    return
+                  }
+                  event.currentTarget.search = window.location.search
+                  event.currentTarget.hash = window.location.hash
+                }}
+                className="flex h-8 cursor-pointer items-center justify-between rounded-lg px-3 outline-none data-[highlighted]:bg-muted"
+              >
+                {shellMessages[language].languageName}
+                {locale === language && <Check size={14} className="text-rose-500" aria-hidden="true" />}
+              </a>
+            </DropdownMenu.Item>
+          ))}
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   )
 }
