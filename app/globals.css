@@ -132,3 +132,19 @@ html.disable-transitions * {
     transform: translateY(-9px);
   }
 }
+
+@keyframes block-light {
+  0%, 42%, 100% { opacity: .08; }
+  18% { opacity: 1; }
+}
+
+@keyframes file-lift {
+  0%, 36%, 100% { transform: translateY(0); }
+  16%, 21% { transform: translateY(-24px); }
+}
+
+@keyframes lookup-term {
+  0%, 100% { transform: translate(-22px, -56px); }
+  25%, 36%, 80% { transform: translate(0, 0); }
+  54%, 65% { transform: translate(12px, 56px); }
+}

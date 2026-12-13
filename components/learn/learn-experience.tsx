@@ -7,7 +7,7 @@ import { learnAccountMessages } from '@/i18n/learn-account'
 import { learnMessages } from '@/i18n/learn'
 
 import type { Locale } from '@/lib/locale'
-import { SectionMark } from '@/components/section-mark'
+import { Hero } from '@/components/hero'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ArrowRight, BookOpen } from 'lucide-react'
 import { lessonHref, parseLessonHash } from '@/data/learn/lesson-routes'
@@ -230,36 +230,24 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
           </div>
         </div>
       ) : (
-        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:py-14 lg:px-10">
-          <header className="grid items-center gap-6 border-b border-border pb-6 lg:grid-cols-[1fr_380px]">
-            <div>
-              <h1
-                ref={heading}
-                tabIndex={-1}
-                className="text-4xl font-medium leading-[1.08] tracking-[-0.035em] outline-none sm:text-6xl"
-              >
-                {copy.heroFirst}
-                <br />
-                <span className="text-primary">{copy.heroSecond}</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-                {copy.intro}
-              </p>
-              <a
-                href={lessonHref(progress.last ?? courseOrder[0].id)}
-                className={`${button} mt-7`}
-              >
-                {progress.last ? copy.continue : copy.start}
-                <ArrowRight size={16} />
-              </a>
-              <p className="mt-5 text-sm text-muted-foreground">
-                {copy.length}
-              </p>
-            </div>
-            <div className="hidden lg:block">
-              <SectionMark kind="learn" />
-            </div>
-          </header>
+        <div className="mx-auto max-w-[1440px] px-5 pb-10 sm:pb-14 lg:px-10">
+          <Hero
+            kind="learn"
+            headingRef={heading}
+            title={<>{copy.heroFirst}<br /><span className="text-primary">{copy.heroSecond}</span></>}
+            description={copy.intro}
+          >
+            <a
+              href={lessonHref(progress.last ?? courseOrder[0].id)}
+              className={`${button} mt-7`}
+            >
+              {progress.last ? copy.continue : copy.start}
+              <ArrowRight size={16} />
+            </a>
+            <p className="mt-5 text-sm text-muted-foreground">
+              {copy.length}
+            </p>
+          </Hero>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
             <div>
               <h2 className="text-xl font-semibold">{copy.path}</h2>
