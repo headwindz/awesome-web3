@@ -1,9 +1,8 @@
 import { timelineMessages } from '@/i18n/timeline'
-import { localizePath, type Locale } from '@/lib/locale'
-import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react'
-import Link from 'next/link'
+import type { Locale } from '@/lib/locale'
+import { ChevronDown } from 'lucide-react'
 import type { Event as TimelineEvent } from '@/lib/events'
-import { Orbit } from '../orbit'
+import { TimelineVideo } from './timeline-video'
 import { Event } from './event'
 import { eras } from './reading-guide'
 import { RecapOrder } from './recap-order'
@@ -14,31 +13,17 @@ export default function Timeline({ events, locale }: { events: TimelineEvent[]; 
 
   return (
     <main className="mx-auto max-w-[1440px] px-5 lg:px-10">
-      <section className="grid items-center gap-2 border-b border-border py-9 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:py-10">
-        <div className="relative z-10">
+      <section className="grid items-center gap-x-8 gap-y-6 border-b border-border py-9 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:py-10">
+        <div className="md:max-lg:grid md:max-lg:grid-cols-[0.9fr_1.1fr] md:max-lg:items-center md:max-lg:gap-8">
           <h1 className="max-w-2xl text-[clamp(2.8rem,5.6vw,5.25rem)] font-medium leading-[1.04] tracking-[-0.04em]">
             {copy.heroFirst}
             <br />{copy.heroSecond}<span className="text-primary">{copy.heroAccent}</span>
           </h1>
-          <p className="mt-6 max-w-md text-[15px] leading-7 text-muted-foreground">
+          <p className="mt-6 md:max-lg:mt-0 max-w-md text-[15px] leading-7 text-muted-foreground">
             {copy.intro}
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-5">
-            <a
-              href="#timeline"
-              className="inline-flex min-h-11 items-center gap-6 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
-            >
-              {copy.readRecap} <ArrowDown size={16} />
-            </a>
-            <Link
-              href={localizePath('/learn', locale)}
-              className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-primary"
-            >
-              {copy.learn} <ArrowUpRight size={15} />
-            </Link>
-          </div>
         </div>
-        <Orbit />
+        <TimelineVideo locale={locale} />
       </section>
       <section id="timeline" aria-labelledby="timeline-heading" className="mx-auto max-w-4xl scroll-mt-20 py-9 sm:py-12">
         <RecapOrder locale={locale}>
@@ -56,9 +41,10 @@ export default function Timeline({ events, locale }: { events: TimelineEvent[]; 
                       <ChevronDown size={15} aria-hidden="true" className="group-open/era:rotate-180" />
                     </summary>
                     <ul>
-                      {era.milestones.map(({ slug, label }) => {
+                      {era.milestones.map((milestone) => {
+                        const { slug } = milestone
                         const event = eventsBySlug.get(slug)
-                        return event ? <li key={slug}><Event event={event} label={label[locale]} /></li> : null
+                        return event ? <li key={slug}><Event event={event} milestone={milestone} locale={locale} /></li> : null
                       })}
                     </ul>
                   </details>

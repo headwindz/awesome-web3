@@ -6,7 +6,6 @@ import { useState, useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { ResourceCard } from '@/app/resources/resource-card'
 import { CATEGORIES_LIST, RESOURCES, Category } from './constants'
-import { SectionMark } from '@/components/section-mark'
 import type { Locale } from '@/lib/locale'
 import { Hero } from '../../components/hero'
 
@@ -38,12 +37,13 @@ export default function ResourcesPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="bg-background min-h-screen">
-      {/* Hero Section */}
-      <Hero
-        title={copy.title}
-        mark={<SectionMark kind="resources" />}
-        description={copy.intro}
-      />
+      <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+        <Hero
+          kind="resources"
+          title={<>{copy.title}<span className="text-primary">.</span></>}
+          description={copy.intro}
+        />
+      </div>
 
       {/* Sentinel for sticky detection */}
       <div ref={filterRef} className="h-0" />

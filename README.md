@@ -52,7 +52,7 @@ Reusable lesson UI lives in `components/learn/`. For shared demo and wallet UI t
 
 Create the English recap at `data/events/YYYY/MM/event-slug/en.mdx`. Follow an existing event’s frontmatter and include links to primary sources.
 
-Before adding an event to the [homepage reading guide](components/timeline/reading-guide.ts), add its Simplified Chinese recap at `data/events/YYYY/MM/event-slug/zh.mdx` and supply both milestone labels. Preserve the English recap’s structure and source URLs while translating headings and link labels. The Chinese homepage build checks that every listed milestone has both recaps.
+Before adding an event to the [homepage reading guide](components/timeline/reading-guide.ts), add its Simplified Chinese recap at `data/events/YYYY/MM/event-slug/zh.mdx` and supply both milestone labels. Choose a shared topic and a reading level in the guide. Use `landmark` for the core historical narrative, `cultural` for community stories and `major` for the remaining milestones. Keep entries chronological within each era. Preserve the English recap’s structure and source URLs while translating headings and link labels. The Chinese homepage build checks that every listed milestone has both recaps.
 
 ### Adding a new dictionary term
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { Hero } from '@/components/hero'
 import { dictionaryMessages } from '@/i18n/dictionary'
 
 import type { Locale } from '@/lib/locale'
@@ -26,14 +27,12 @@ export function DictionaryIndex({ topics, locale }: { topics: DictionaryIndexTop
 
   return (
     <main className="min-h-screen bg-background selection:bg-primary selection:text-primary-foreground">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:pt-11 lg:px-10">
-        <header className="border-b border-border pb-6 sm:pb-8">
-          <h1 className="text-4xl font-medium tracking-tight sm:text-6xl">
-            {copy.title}<span className="text-primary">.</span>
-          </h1>
-          <p className="mt-3 max-w-[52ch] leading-relaxed text-muted-foreground">
-            {copy.intro}
-          </p>
+      <div className="mx-auto max-w-6xl px-5 pb-16 lg:px-10">
+        <Hero
+          kind="dictionary"
+          title={<>Web3<br /><span className="text-primary">{copy.title.replace(/^Web3 /, '')}.</span></>}
+          description={copy.intro}
+        >
           <div role="search" className="relative mt-5 max-w-xl">
             <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-primary" />
             <input
@@ -59,7 +58,7 @@ export function DictionaryIndex({ topics, locale }: { topics: DictionaryIndexTop
               </button>
             )}
           </div>
-        </header>
+        </Hero>
 
         {normalizedQuery ? (
           <section className="max-w-3xl pt-7" aria-label={copy.results}>

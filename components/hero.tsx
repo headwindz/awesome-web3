@@ -1,26 +1,31 @@
-import type { ReactNode } from 'react'
+import type { ReactNode, Ref } from 'react'
+import { SectionMark, type SectionMarkKind } from './section-mark'
+
 interface HeroProps {
-  title: string
+  kind: SectionMarkKind
+  title: ReactNode
   description: string
-  mark: ReactNode
+  headingRef?: Ref<HTMLHeadingElement>
   children?: ReactNode
 }
-export function Hero({ title, description, mark, children }: HeroProps) {
+
+export function Hero({ kind, title, description, headingRef, children }: HeroProps) {
   return (
-    <section className="mx-auto grid max-w-[1440px] items-center gap-6 border-b border-border px-5 py-10 sm:py-14 lg:grid-cols-[1fr_340px] lg:px-10">
+    <header className="grid items-center gap-4 border-b border-border py-7 sm:py-9 md:grid-cols-[1.1fr_1fr] lg:gap-8 lg:py-10">
       <div>
-        <h1 className="max-w-3xl text-4xl font-medium leading-[1.1] tracking-[-0.035em] text-balance sm:text-6xl">
+        <h1
+          ref={headingRef}
+          tabIndex={headingRef ? -1 : undefined}
+          className={`font-medium leading-[1.04] tracking-[-0.04em] outline-none ${kind === 'learn' ? 'text-[clamp(2.1rem,4.35vw,4.1rem)]' : 'text-[clamp(2.75rem,5.6vw,5.25rem)]'}`}
+        >
           {title}
-          <span className="text-primary">.</span>
         </h1>
-        <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+        <p className="mt-5 max-w-lg text-[15px] leading-7 text-muted-foreground">
           {description}
         </p>
-        {children && <div className="mt-7">{children}</div>}
+        {children}
       </div>
-      <div className="hidden lg:block">
-        {mark}
-      </div>
-    </section>
+      <SectionMark kind={kind} />
+    </header>
   )
 }

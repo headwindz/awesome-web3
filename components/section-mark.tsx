@@ -1,66 +1,99 @@
-type SectionMarkKind = 'learn' | 'resources' | 'dictionary'
+import { CodeXml, FileText, Play } from 'lucide-react'
+
+export type SectionMarkKind = 'learn' | 'resources' | 'dictionary'
+
+function LearningPath() {
+  return (
+    <>
+      <g opacity=".25" strokeDasharray="3 6">
+        <path d="M20 199 386 16M114 324 480 141" />
+        <circle cx="250" cy="170" r="121" />
+        <circle cx="250" cy="170" r="135" />
+      </g>
+      {[-1, 0, 1].map(i => (
+        <g key={i} transform={`translate(${250 + i * 162} ${170 - i * 81})`} strokeWidth="2">
+          <path d="M0-66 60-36V36L0 66-60 36V-36Z" className="fill-card" />
+          <path d="M-60-36 0-6 60-36 0-66Z" className="fill-primary/25" />
+          <path d="M0-6V66L60 36V-36Z" className="fill-primary/10" />
+          <path d="M-60-36 0-6 60-36 0-66Z" className="fill-primary opacity-50 motion-safe:animate-[block-light_4.5s_ease-in-out_infinite]" style={{ animationDelay: `${i * 1.5}s` }} />
+          <path d="M-31-36 0-51 31-36 0-21Z" className="stroke-background" />
+          <g transform="translate(-47 -6) skewY(26.565)">
+            <path d="M0 0h34M0 10h23M0 20h29" opacity=".75" />
+          </g>
+        </g>
+      ))}
+      {[0, 1].map(i => (
+        <g key={i} transform={`translate(${169 + i * 162} ${210.5 - i * 81}) rotate(-26.565)`}>
+          {[-21, 21].map(x => (
+            <g key={x} transform={`translate(${x} 0)`}>
+              <rect x="-32" y="-12" width="64" height="24" rx="12" className="stroke-background" strokeWidth="11" />
+              <rect x="-32" y="-12" width="64" height="24" rx="12" strokeWidth="6" />
+            </g>
+          ))}
+          <path d="M-1 12h5q7 0 7-12" strokeWidth="6" />
+        </g>
+      ))}
+    </>
+  )
+}
+
+function ResourceFolder() {
+  return (
+    <g strokeWidth="2">
+      <circle cx="250" cy="168" r="157" strokeDasharray="1 8" opacity=".35" />
+      <path d="M94 269V135q0-12 12-12h90l23 23h168q12 0 12 12v111Z" className="fill-card" />
+      {[FileText, Play, CodeXml].map((Icon, i) => (
+        <g key={i} transform={`rotate(${(i - 1) * 23} 250 280) translate(${250 + (i - 1) * 36} ${i === 1 ? 42 : 66})`}>
+          <g className="motion-safe:animate-[file-lift_6s_ease-in-out_infinite]" style={{ animationDelay: `${i * 2}s` }}>
+            <rect x="-56" width="112" height="198" rx="10" className="fill-card" />
+            <path d="M-54 14h108" opacity=".5" />
+            <path d="M-43 7h1m7 0h1m7 0h1" />
+            <Icon x="-23" y="32" width="46" height="46" strokeWidth="1.4" />
+            <path d="M-36 98h72m-72 10h49m-49 10h64" opacity=".5" />
+          </g>
+        </g>
+      ))}
+      <path d="M94 269 67 198q-4-14 10-14h114l22 19h213q12 0 8 12l-27 74q-4 12-17 12H117q-13 0-17-12Z" className="fill-card" />
+      <path d="M76 194h111l22 19h216l-29 78H111Z" className="fill-primary/15" stroke="none" />
+      <path d="M230 266l36-36m-30 0h30v30" strokeWidth="5" />
+    </g>
+  )
+}
+
+function TermIndex() {
+  return (
+    <g transform="rotate(-8 250 170)">
+      {[20, 10, 0].map(offset => (
+        <rect key={offset} x={78 + offset} y={45 + offset} width="300" height="225" rx="12" className="fill-card" />
+      ))}
+      <path d="M78 83H378M100 65h5m9 0h5m9 0h5" />
+      {['DAO', 'DeFi', 'DEX'].map((term, i) => (
+        <g key={term} transform={`translate(108 ${123 + 56 * i})`}>
+          <text stroke="none" className="fill-primary font-mono text-[26px] font-medium">{term}</text>
+          <path d="M95-13H242M95-3H212" opacity=".45" strokeWidth="3" />
+        </g>
+      ))}
+      <g className="motion-safe:animate-[lookup-term_8s_ease-in-out_infinite]">
+        <path d="M189 187H278" strokeWidth="5" />
+        <path d="M341 209l70 70" strokeWidth="22" />
+        <path d="M341 209l70 70" className="stroke-background" strokeWidth="15" />
+        <circle cx="296" cy="164" r="68" className="fill-primary/10" strokeWidth="5" />
+        <circle cx="296" cy="164" r="61" />
+        <path d="M249 144q9-20 30-27" strokeWidth="4" />
+      </g>
+    </g>
+  )
+}
 
 export function SectionMark({ kind }: { kind: SectionMarkKind }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 340 220"
-      className="mx-auto block w-full max-w-[380px] text-primary"
-      fill="none"
-    >
-      <path
-        d="M24 53V28h25m242 0h25v25M24 167v25h25m242 0h25v-25"
-        stroke="currentColor"
-        opacity=".35"
-      />
-      {kind === 'learn' && (
-        <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <path
-            d="M77 112H65v67h54c22 0 38 5 51 15 13-10 29-15 51-15h54v-67h-12"
-            className="fill-secondary"
-            opacity=".55"
-          />
-          <path
-            d="M170 181c-14-13-30-18-51-18H77V99h42c22 0 37 5 51 17 14-12 29-17 51-17h42v64h-42c-21 0-37 5-51 18Z"
-            className="fill-card"
-            strokeWidth="1.5"
-          />
-          <path d="M170 116v65M97 124h22c14 0 23 3 32 9m-54 7h22c14 0 23 3 32 9m92-25h-22c-14 0-23 3-32 9m54 7h-22c-14 0-23 3-32 9" opacity=".55" />
-          <path d="m128 66 28-14m28 0 28 14m-42-5v42" strokeDasharray="2 4" opacity=".6" />
-          <path
-            d="m170 28 14 8v16l-14 8-14-8V36l14-8Zm-14 8 14 8 14-8m-14 8v16M118 59l10 6v12l-10 6-10-6V65l10-6Zm104 0 10 6v12l-10 6-10-6V65l10-6Z"
-            className="fill-card"
-            strokeWidth="1.5"
-          />
-        </g>
-      )}
-      {kind === 'resources' && (
-        <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="170" cy="110" r="80" strokeOpacity=".28" />
-          <circle cx="170" cy="110" r="92" strokeOpacity=".38" strokeDasharray="1 7" />
-          <path
-            d="M170 153c-13-10-31-14-53-10a5 5 0 0 1-6-5V83a6 6 0 0 1 5-6c21-4 40 0 54 10 14-10 33-14 54-10a6 6 0 0 1 5 6v55a5 5 0 0 1-6 5c-22-4-40 0-53 10Z"
-            className="fill-secondary"
-            strokeWidth="2.5"
-          />
-          <path d="M170 87v66" strokeWidth="2.5" />
-          <path d="M124 98c12-2 23 0 32 4m-32 9c12-2 23 0 32 4m-32 9c12-2 23 0 32 4" strokeOpacity=".58" strokeWidth="2" />
-          <path d="M186 122l25-25m-13 0h13v13" strokeWidth="3.5" />
-        </g>
-      )}
-      {kind === 'dictionary' && (
-        <>
-          <path d="M46 51h248M46 171h248M71 36v148M269 36v148" stroke="currentColor" strokeDasharray="2 5" opacity=".36" />
-          <rect x="83" y="63" width="174" height="111" rx="5" className="fill-secondary" stroke="currentColor" opacity=".65" />
-          <rect x="77" y="57" width="174" height="111" rx="5" className="fill-card" stroke="currentColor" />
-          <rect x="71" y="51" width="174" height="111" rx="5" className="fill-card" stroke="currentColor" />
-          <path d="M80 61h155v91H80z" stroke="currentColor" opacity=".18" />
-          <path d="m98 132 20-51h8l20 51m-40-18h32" stroke="currentColor" strokeWidth="5" />
-          <path d="M165 86h51m-51 15h37m-37 15h51m-51 15h26" stroke="currentColor" opacity=".55" />
-          <path d="M220 51h15v28l-7.5-5-7.5 5z" fill="currentColor" />
-          <circle cx="269" cy="51" r="3" fill="currentColor" />
-        </>
-      )}
+    <svg aria-hidden="true" viewBox="0 0 500 340" fill="none" stroke="currentColor"
+      strokeLinejoin="round" strokeLinecap="round"
+      className="mx-auto h-auto w-full max-w-[280px] text-primary md:max-w-[500px]">
+      <path d="M56 58h14m-7-7v14M425 267h14m-7-7v14M44 177h8m-4-4v8" opacity=".5" />
+      {kind === 'learn' && <LearningPath />}
+      {kind === 'resources' && <ResourceFolder />}
+      {kind === 'dictionary' && <TermIndex />}
     </svg>
   )
 }
