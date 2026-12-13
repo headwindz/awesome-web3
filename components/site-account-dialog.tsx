@@ -4,7 +4,8 @@ import * as Dialog from '@radix-ui/react-dialog'
 import * as Popover from '@radix-ui/react-popover'
 import { useRef } from 'react'
 import * as Avatar from '@radix-ui/react-avatar'
-import { LogOut, UserRound, X } from 'lucide-react'
+import { GitHubLogoIcon } from '@radix-ui/react-icons'
+import { Box, LogOut, UserRound, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { accountMessages } from '@/i18n/account'
 import { siteAuthEnabled } from '@/lib/auth/client'
@@ -12,6 +13,17 @@ import type { Locale } from '@/lib/locale'
 import { accountProviders, useSiteAccount } from './site-account'
 
 const providerNames = { google: 'Google', github: 'GitHub' }
+
+function GoogleIcon() {
+  return (
+    <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09Z" />
+      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z" />
+      <path fill="#FBBC05" d="M5.84 14.11a6.66 6.66 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9Z" />
+      <path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.54 10.54 0 0 0 12 1a11 11 0 0 0-9.82 6.05l3.66 2.84C6.71 7.29 9.14 5.36 12 5.36Z" />
+    </svg>
+  )
+}
 
 function profileImage(metadata: Record<string, unknown>) {
   for (const value of [metadata.avatar_url, metadata.picture]) {
@@ -107,22 +119,26 @@ export function SiteAccountDialog({ locale }: { locale: Locale }) {
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/55" />
-        <Dialog.Content className="fixed inset-x-4 top-1/2 z-[61] mx-auto max-h-[calc(100dvh-2rem)] max-w-sm -translate-y-1/2 overflow-y-auto rounded-xl border border-border bg-popover p-5 text-popover-foreground sm:p-6">
-          <Dialog.Title className="pr-10 text-xl font-semibold tracking-tight">{copy.signIn}</Dialog.Title>
-          <Dialog.Description className="mt-2 break-words text-sm leading-6 text-muted-foreground">
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-sm" />
+        <Dialog.Content className="fixed inset-x-4 top-1/2 z-[61] mx-auto max-h-[calc(100dvh-2rem)] max-w-sm -translate-y-1/2 overflow-y-auto rounded-2xl border border-border bg-popover px-5 py-8 text-center text-popover-foreground shadow-2xl sm:px-8">
+          <div aria-hidden="true" className="mx-auto mb-4 grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground">
+            <Box size={30} strokeWidth={1.7} />
+          </div>
+          <Dialog.Title className="text-balance text-2xl font-semibold tracking-tight">{copy.title}</Dialog.Title>
+          <Dialog.Description className="mt-1.5 text-balance text-sm leading-5 text-muted-foreground">
             {ready ? copy.intro : copy.loading}
           </Dialog.Description>
           <Dialog.Close asChild>
-            <Button type="button" variant="ghost" size="icon" className="absolute right-2 top-2 size-11" aria-label={copy.close}>
+            <Button type="button" variant="ghost" size="icon" className="absolute right-2 top-2 size-11 cursor-pointer rounded-full text-muted-foreground" aria-label={copy.close}>
               <X aria-hidden="true" />
             </Button>
           </Dialog.Close>
           {ready && (
-            <div className="mt-5 grid gap-2">
+            <div className="mt-6 grid gap-3">
               {accountProviders.map((provider) => (
-                <Button key={provider} type="button" variant="outline" className="min-h-11"
+                <Button key={provider} type="button" variant="outline" className="h-12 cursor-pointer gap-3 rounded-xl transition-colors hover:border-primary/60"
                   disabled={busy} onClick={() => void account.signIn(provider)}>
+                  {provider === 'google' ? <GoogleIcon /> : <GitHubLogoIcon aria-hidden="true" className="size-5" />}
                   {copy.continueWith(providerNames[provider])}
                 </Button>
               ))}
