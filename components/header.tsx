@@ -3,9 +3,10 @@
 import { SiteAccountDialog } from '@/components/site-account-dialog'
 import { shellMessages } from '@/i18n/shell'
 
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ArrowUpRight, Box, Check, ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import Link from 'next/link'
@@ -65,9 +66,7 @@ export function Header({ locale }: { locale: Locale }) {
           aria-label={copy.home}
           className="flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Box size={21} strokeWidth={1.7} />
-          </span>
+          <Image src="/icon.svg" alt="" width={32} height={32} className="scheme-light dark:scheme-dark size-8" />
           <span className="hidden text-[17px] font-semibold tracking-tight min-[460px]:inline">
             awesome<span className="text-primary">web3</span>
             <span className="text-primary">.</span>
