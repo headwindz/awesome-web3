@@ -1,5 +1,7 @@
 'use client'
 
+import { ChevronUp } from 'lucide-react'
+import { useResourceVotes } from './use-resource-votes'
 import { resourcesMessages } from '@/i18n/resources'
 
 import { useState, useEffect, useRef } from 'react'
@@ -10,6 +12,7 @@ import type { Locale } from '@/lib/locale'
 import { Hero } from '../../components/hero'
 
 export default function ResourcesPage({ locale }: { locale: Locale }) {
+  const votes = useResourceVotes()
   const copy = resourcesMessages[locale]
   const [selectedCategory, setSelectedCategory] = useState(Category.All)
   const [isSticky, setIsSticky] = useState(false)
@@ -82,19 +85,48 @@ export default function ResourcesPage({ locale }: { locale: Locale }) {
 
       {/* Resources Grid */}
       <section className="mx-auto max-w-[1440px] px-5 lg:px-10 pb-16">
+        {votes.failed && (
+          <button type="button" onClick={votes.retry} className="mb-4 text-sm text-primary underline">
+            {copy.retry}
+          </button>
+        )}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredResources.map((resource, index) => (
-            <ResourceCard
-              key={index}
-              resource={{
-                ...resource,
-                description: resource.description[locale],
-                category: copy.categories[resource.category],
-              }}
-              index={index}
-              showCategory={selectedCategory === Category.All}
-            />
-          ))}
+          {filteredResources.map((resource) => {
+            const vote = votes.get(resource.url)
+            const label = !votes.signedIn ? copy.signIn : vote?.voted ? copy.removeVote : copy.vote
+            return (
+              <ResourceCard
+                key={resource.category + resource.url}
+                resource={{
+                  ...resource,
+                  description: resource.description[locale],
+                  category: copy.categories[resource.category],
+                }}
+                showCategory={selectedCategory === Category.All}
+                vote={votes.enabled && !votes.failed && (
+                  <div className="absolute bottom-3.5 right-5">
+                    {vote?.failed && (
+                      <span role="alert" className="absolute bottom-full right-0 w-48 rounded-md border bg-card p-2 text-xs shadow">
+                        {copy.failed}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      title={label}
+                      aria-label={`${label} ${resource.title} (${vote?.total ?? '…'})`}
+                      aria-pressed={vote?.voted ?? false}
+                      disabled={!vote || vote.pending}
+                      onClick={() => vote && votes.toggle(resource.url, vote.voted)}
+                      className="inline-flex h-9 min-w-14 cursor-pointer items-center justify-center gap-1 rounded-lg border bg-card px-2 text-sm tabular-nums text-muted-foreground hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                    >
+                      <ChevronUp aria-hidden className="size-4" />
+                      {vote?.total ?? '…'}
+                    </button>
+                  </div>
+                )}
+              />
+            )
+          })}
         </div>
       </section>
     </div>

@@ -1,6 +1,11 @@
 import type { Locale } from '@/lib/locale'
 
 const en = {
+  vote: 'Upvote',
+  removeVote: 'Remove upvote',
+  signIn: 'Sign in to upvote',
+  failed: 'Couldn’t save your vote. Try again.',
+  retry: 'Couldn’t load votes. Retry',
   categories: {
     All: 'All',
     Documentation: 'Documentation',
@@ -19,6 +24,11 @@ const en = {
 }
 
 const zh = {
+  vote: '点赞',
+  removeVote: '取消点赞',
+  signIn: '登录后点赞',
+  failed: '点赞操作失败，请重试。',
+  retry: '点赞数加载失败，点击重试',
   categories: {
     All: '全部',
     Documentation: '文档',

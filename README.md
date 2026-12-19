@@ -24,6 +24,12 @@ Open [the local site](http://localhost:3000).
 
 The site uses Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and Radix UI primitives. Timeline articles use MDX, and dictionary entries use Markdown.
 
+## Resource voting
+
+Configure [Supabase sign-in](docs/supabase-auth.md) and run [resource_votes.sql](supabase/migrations/resource_votes.sql) once in the Supabase SQL editor. Without Supabase configuration, the site hides voting controls.
+
+Anyone can see totals. Signed-in users can upvote each URL once and click again to undo. Categories and languages share votes for identical URLs. Changing a resource URL starts a new count.
+
 ## Contributing
 
 Run `pnpm build` to verify the production build and `pnpm test:learn` after changing Learn content or logic.
