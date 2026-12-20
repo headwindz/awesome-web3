@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronUp } from 'lucide-react'
+import { ThumbsUp } from 'lucide-react'
 import { useResourceVotes } from './use-resource-votes'
 import { resourcesMessages } from '@/i18n/resources'
 
@@ -119,7 +119,7 @@ export default function ResourcesPage({ locale }: { locale: Locale }) {
                       onClick={() => vote && votes.toggle(resource.url, vote.voted)}
                       className="inline-flex h-9 min-w-14 cursor-pointer items-center justify-center gap-1 rounded-lg border bg-card px-2 text-sm tabular-nums text-muted-foreground hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary"
                     >
-                      <ChevronUp aria-hidden className="size-4" />
+                      <ThumbsUp aria-hidden fill={vote?.voted ? "currentColor" : "none"} className="size-4" />
                       {vote?.total ?? '…'}
                     </button>
                   </div>
