@@ -439,15 +439,6 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.mooncatcherwire.com',
     category: Category.NewsAndUpdates,
   },
-
-
-
-
-
-
-
-
-
   {
     title: 'Anders Brownworth Blog',
     description: {
