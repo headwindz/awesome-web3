@@ -2,7 +2,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog'
 import * as Popover from '@radix-ui/react-popover'
-import Image from 'next/image'
+import { SiteIcon } from '@/components/site-icon'
 import { useRef } from 'react'
 import * as Avatar from '@radix-ui/react-avatar'
 import { GitHubLogoIcon } from '@radix-ui/react-icons'
@@ -122,7 +122,7 @@ export function SiteAccountDialog({ locale }: { locale: Locale }) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-sm" />
         <Dialog.Content className="fixed inset-x-4 top-1/2 z-[61] mx-auto max-h-[calc(100dvh-2rem)] max-w-sm -translate-y-1/2 overflow-y-auto rounded-2xl border border-border bg-popover px-5 py-8 text-center text-popover-foreground shadow-2xl sm:px-8">
-          <Image src="/icon.svg" alt="" width={48} height={48} className="scheme-light dark:scheme-dark mx-auto mb-4 size-12" />
+          <SiteIcon className="mx-auto mb-4 size-12" />
           <Dialog.Title className="text-balance text-2xl font-semibold tracking-tight">{copy.title}</Dialog.Title>
           <Dialog.Description className="mt-1.5 text-balance text-sm leading-5 text-muted-foreground">
             {ready ? copy.intro : copy.loading}

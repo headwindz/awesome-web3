@@ -1,10 +1,10 @@
 @keyframes networkCheck {
   0%,
   100% {
-    fill: var(--diagram-tint);
+    fill: var(--accent);
   }
   50% {
-    fill: var(--diagram-blue);
+    fill: var(--primary);
   }
 }
 

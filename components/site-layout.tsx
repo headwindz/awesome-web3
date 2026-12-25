@@ -1,3 +1,4 @@
+import { themeIds } from '@/lib/themes'
 import { shellMessages } from '@/i18n/shell'
 import type React from 'react'
 import { Analytics } from '@vercel/analytics/next'
@@ -44,7 +45,9 @@ export default function SiteLayout({
       >
         <ThemeProvider
           attribute="class"
+          themes={themeIds}
           defaultTheme="dark"
+          enableColorScheme={false}
           enableSystem={false}
           disableTransitionOnChange
         >

@@ -3,10 +3,11 @@
 import { SiteAccountDialog } from '@/components/site-account-dialog'
 import { shellMessages } from '@/i18n/shell'
 
-import Image from 'next/image'
+import { palettes, resolveAppearance } from '@/lib/themes'
+import { SiteIcon } from '@/components/site-icon'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Moon, Palette, Sun, X } from 'lucide-react'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { GitHubLogoIcon } from '@radix-ui/react-icons'
 import Link from 'next/link'
@@ -21,11 +22,12 @@ const navItems = [
   { href: '/dictionary', key: 'dictionary' },
 ] as const
 const iconButton =
-  'inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary'
+  'inline-flex size-11 max-[380px]:w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary'
 
 export function Header({ locale }: { locale: Locale }) {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const { palette, mode } = resolveAppearance(mounted ? resolvedTheme : undefined)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const copy = shellMessages[locale]
@@ -41,8 +43,8 @@ export function Header({ locale }: { locale: Locale }) {
     return () => window.removeEventListener('keydown', close)
   }, [open])
 
-  function toggleTheme() {
-    const nextTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
+  function selectTheme(nextTheme: string) {
+    if (nextTheme === resolvedTheme) return
     const page = document as Document & {
       startViewTransition?: (update: () => void) => unknown
     }
@@ -66,8 +68,8 @@ export function Header({ locale }: { locale: Locale }) {
           aria-label={copy.home}
           className="flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
         >
-          <Image src="/icon.svg" alt="" width={32} height={32} className="scheme-light dark:scheme-dark size-8" />
-          <span className="hidden text-[17px] font-semibold tracking-tight min-[460px]:inline">
+          <SiteIcon className="size-8" />
+          <span className="hidden text-[17px] font-semibold tracking-tight min-[510px]:inline">
             awesome<span className="text-primary">web3</span>
             <span className="text-primary">.</span>
           </span>
@@ -99,7 +101,7 @@ export function Header({ locale }: { locale: Locale }) {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 max-[380px]:gap-0">
           <LanguageSwitcher locale={locale} pagePath={pagePath} />
           <a
             href="https://github.com/headwindz/awesome-web3"
@@ -110,20 +112,44 @@ export function Header({ locale }: { locale: Locale }) {
           >
             <GitHubLogoIcon className="size-4" />
           </a>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger aria-label={copy.theme} className={`${iconButton} cursor-pointer`}>
+              <Palette size={17} />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content
+                align="end"
+                sideOffset={6}
+                collisionPadding={8}
+                className="z-[51] w-44 rounded-xl border bg-popover p-1 text-sm text-popover-foreground shadow-lg"
+              >
+                <DropdownMenu.RadioGroup value={palette[mode]} onValueChange={selectTheme}>
+                  {palettes.map((theme) => (
+                    <DropdownMenu.RadioItem
+                      key={theme.name}
+                      value={theme[mode]}
+                      className="flex h-10 cursor-pointer items-center gap-3 rounded-lg px-3 outline-none data-[highlighted]:bg-muted"
+                    >
+                      <span aria-hidden="true" className={`${theme[mode]} grid size-5 place-items-center rounded-full border border-muted-foreground bg-background`}>
+                        <span className="size-2.5 rounded-full bg-primary" />
+                      </span>
+                      {copy.themes[theme.name]}
+                      <DropdownMenu.ItemIndicator className="ml-auto text-primary">
+                        <Check size={15} />
+                      </DropdownMenu.ItemIndicator>
+                    </DropdownMenu.RadioItem>
+                  ))}
+                </DropdownMenu.RadioGroup>
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
           <button
-            aria-label={
-              mounted && resolvedTheme === 'dark'
-                ? copy.lightTheme
-                : copy.darkTheme
-            }
-            onClick={toggleTheme}
+            type="button"
+            aria-label={mode === 'dark' ? copy.lightMode : copy.darkMode}
+            onClick={() => selectTheme(mode === 'dark' ? palette.light : palette.dark)}
             className={`${iconButton} cursor-pointer`}
           >
-            {mounted && resolvedTheme === 'dark' ? (
-              <Sun size={17} />
-            ) : (
-              <Moon size={17} />
-            )}
+            {mode === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <SiteAccountDialog locale={locale} />
           <button
@@ -191,10 +217,10 @@ function LanguageSwitcher({ locale, pagePath }: { locale: Locale; pagePath: stri
                   event.currentTarget.search = window.location.search
                   event.currentTarget.hash = window.location.hash
                 }}
-                className="flex h-8 cursor-pointer items-center justify-between rounded-lg px-3 outline-none data-[highlighted]:bg-muted"
+                className="flex h-8 cursor-pointer items-center justify-between rounded-lg px-3 outline-none aria-[current=true]:text-primary data-[highlighted]:bg-accent"
               >
                 {shellMessages[language].languageName}
-                {locale === language && <Check size={14} className="text-rose-500" aria-hidden="true" />}
+                {locale === language && <Check size={14} aria-hidden="true" />}
               </a>
             </DropdownMenu.Item>
           ))}

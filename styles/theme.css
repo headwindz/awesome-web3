@@ -1,0 +1,215 @@
+/* Set the theme on <html>. Each palette inherits omitted values from :root. */
+:root, .light {
+  color-scheme: light;
+  --coin: #b3c993;
+  --coin-ink: #19220c;
+  --background: #f3f5ee;
+  --foreground: #17201a;
+  --card: #ffffff;
+  --card-foreground: #17201a;
+  --popover: #ffffff;
+  --popover-foreground: #17201a;
+  --primary: #426b11;
+  --primary-foreground: #ffffff;
+  --secondary: #e3e9da;
+  --secondary-foreground: #294916;
+  --muted: #e9ede3;
+  --muted-foreground: #5b6658;
+  --accent: #e2ebd2;
+  --accent-foreground: #294916;
+  --destructive: #bd344b;
+  --destructive-foreground: #ffffff;
+  --border: #d5dbcf;
+  --input: #d5dbcf;
+  --ring: #426b11;
+
+  --success-foreground: #24654c;
+  --success: #e9f5ef;
+  --danger-foreground: #a63842;
+  --danger: #fcecef;
+  --warning-foreground: #84511a;
+  --warning: #fff2dc;
+  --diagram-green: #327354;
+  --diagram-green-tint: #e9f6ee;
+  --diagram-amber: #94652d;
+  --feedback-success: var(--color-emerald-600);
+  --feedback-success-foreground: var(--color-emerald-800);
+  --feedback-warning: var(--color-amber-500);
+  --feedback-warning-foreground: var(--color-amber-900);
+  --radius: 0.75rem;
+  --chart-1: #6e9c2b;
+  --chart-2: #369d9b;
+  --chart-3: #6879c7;
+  --chart-4: #d6a75c;
+  --chart-5: #b05d88;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark, .binance, .okx, .coinbase {
+  color-scheme: dark;
+  --coin: var(--primary);
+  --coin-ink: var(--primary-foreground);
+  --background: #10120f;
+  --foreground: #eef1e8;
+  --card: #181b16;
+  --card-foreground: #eef1e8;
+  --popover: #1d211a;
+  --popover-foreground: #eef1e8;
+  --primary: #c4f566;
+  --primary-foreground: #19220c;
+  --secondary: #282f21;
+  --secondary-foreground: #c4f566;
+  --muted: #20251d;
+  --muted-foreground: #a0a896;
+  --accent: #2b3420;
+  --accent-foreground: #d5f4a3;
+  --destructive: #f28a95;
+  --border: #30362a;
+  --input: #3c4434;
+  --ring: #c4f566;
+
+  --success-foreground: #93ddba;
+  --success: #203c33;
+  --danger-foreground: #ffa4ae;
+  --danger: #412631;
+  --warning-foreground: #f3c884;
+  --warning: #3d3020;
+  --diagram-green: #a2dbb9;
+  --diagram-green-tint: #294437;
+  --diagram-amber: #e9c592;
+  --feedback-success: var(--color-emerald-600);
+  --feedback-success-foreground: var(--color-emerald-200);
+  --feedback-warning: var(--color-amber-500);
+  --feedback-warning-foreground: var(--color-amber-200);
+}
+
+.binance {
+  --background: #0b0e11;
+  --foreground: #eaecef;
+  --card: #181a20;
+  --card-foreground: var(--foreground);
+  --popover: #1e2329;
+  --popover-foreground: var(--foreground);
+  --primary: #fcd535;
+  --primary-foreground: #181a20;
+  --secondary: #2b3139;
+  --secondary-foreground: var(--foreground);
+  --muted: #202630;
+  --muted-foreground: #a9b2c0;
+  --accent: #392f14;
+  --accent-foreground: #ffe579;
+  --border: #303740;
+  --input: #414b57;
+  --ring: var(--primary);
+  --chart-1: #f0b90b;
+}
+
+.okx {
+  --background: #000;
+  --foreground: #fafafa;
+  --card: #121212;
+  --card-foreground: var(--foreground);
+  --popover: #191919;
+  --popover-foreground: var(--foreground);
+  --primary: #fff;
+  --primary-foreground: #000;
+  --secondary: #282828;
+  --secondary-foreground: var(--foreground);
+  --muted: #1c1c1c;
+  --muted-foreground: #aaa;
+  --accent: #303030;
+  --accent-foreground: #fff;
+  --border: #333;
+  --input: #454545;
+  --ring: var(--primary);
+  --chart-1: #fff;
+}
+
+.binance-light, .okx-light, .coinbase-light {
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --popover: #fff;
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --primary-foreground: #fff;
+  --ring: var(--primary);
+}
+
+.binance-light {
+  --background: #fff;
+  --foreground: #181a20;
+  --primary: #fcd535;
+  --primary-foreground: #181a20;
+  --primary-ink: #886200;
+  --ring: var(--primary-ink);
+  --secondary: #eaecef;
+  --muted: #f0f2f5;
+  --muted-foreground: #596473;
+  --accent: #fff3c2;
+  --accent-foreground: #694900;
+  --border: #dcdfe4;
+  --input: #c3c9d1;
+  --coin: var(--primary);
+  --coin-ink: var(--primary-foreground);
+  --chart-1: #f0b90b;
+}
+
+.okx-light {
+  --background: #fff;
+  --foreground: #111;
+  --primary: #000;
+  --secondary: #eee;
+  --muted: #f5f5f5;
+  --muted-foreground: #606060;
+  --accent: #e6e6e6;
+  --accent-foreground: #111;
+  --border: #dedede;
+  --input: #ccc;
+  --coin: #000;
+  --coin-ink: #fff;
+  --chart-1: #111;
+}
+
+.coinbase-light {
+  --background: #fff;
+  --foreground: #0a0b0d;
+  --primary: #0052ff;
+  --secondary: #e9eef6;
+  --muted: #f5f7fa;
+  --muted-foreground: #526070;
+  --accent: #e5edff;
+  --accent-foreground: #003ec2;
+  --border: #dce1e8;
+  --input: #bcc5d1;
+  --coin: var(--primary);
+  --coin-ink: var(--primary-foreground);
+  --chart-1: var(--primary);
+}
+
+.coinbase {
+  --background: #080b10;
+  --foreground: #f5f8ff;
+  --card: #121720;
+  --card-foreground: var(--foreground);
+  --popover: #191f2a;
+  --popover-foreground: var(--foreground);
+  --primary: #699aff;
+  --primary-foreground: #05122e;
+  --secondary: #212b3d;
+  --secondary-foreground: var(--foreground);
+  --muted: #19202b;
+  --muted-foreground: #a4b1c5;
+  --accent: #10295c;
+  --accent-foreground: #b7d1ff;
+  --border: #293446;
+  --input: #3e506a;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+}

@@ -1,64 +1,8 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '../styles/theme.css';
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --background: #f3f5ee;
-  --foreground: #17201a;
-  --card: #ffffff;
-  --card-foreground: #17201a;
-  --popover: #ffffff;
-  --popover-foreground: #17201a;
-  --primary: #426b11;
-  --primary-foreground: #ffffff;
-  --secondary: #e3e9da;
-  --secondary-foreground: #294916;
-  --muted: #e9ede3;
-  --muted-foreground: #5b6658;
-  --accent: #e2ebd2;
-  --accent-foreground: #294916;
-  --destructive: #bd344b;
-  --destructive-foreground: #ffffff;
-  --border: #d5dbcf;
-  --input: #d5dbcf;
-  --ring: #426b11;
-  --radius: 0.75rem;
-  --chart-1: #6e9c2b;
-  --chart-2: #369d9b;
-  --chart-3: #6879c7;
-  --chart-4: #d6a75c;
-  --chart-5: #b05d88;
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-.dark {
-  --background: #10120f;
-  --foreground: #eef1e8;
-  --card: #181b16;
-  --card-foreground: #eef1e8;
-  --popover: #1d211a;
-  --popover-foreground: #eef1e8;
-  --primary: #c4f566;
-  --primary-foreground: #19220c;
-  --secondary: #282f21;
-  --secondary-foreground: #c4f566;
-  --muted: #20251d;
-  --muted-foreground: #a0a896;
-  --accent: #2b3420;
-  --accent-foreground: #d5f4a3;
-  --destructive: #f28a95;
-  --border: #30362a;
-  --input: #3c4434;
-  --ring: #c4f566;
-}
+@custom-variant dark (&:is(.dark *, .binance *, .okx *, .coinbase *));
 
 @theme inline {
   --font-sans: var(--font-geist), sans-serif;
@@ -70,6 +14,9 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --text-color-primary: var(--primary-ink, var(--primary));
+  --stroke-primary: var(--primary-ink, var(--primary));
+  --outline-color-primary: var(--primary-ink, var(--primary));
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -82,6 +29,19 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger: var(--danger);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-diagram-green: var(--diagram-green);
+  --color-diagram-green-tint: var(--diagram-green-tint);
+  --color-diagram-amber: var(--diagram-amber);
+  --color-feedback-success: var(--feedback-success);
+  --color-feedback-success-foreground: var(--feedback-success-foreground);
+  --color-feedback-warning: var(--feedback-warning);
+  --color-feedback-warning-foreground: var(--feedback-warning-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

@@ -296,7 +296,7 @@ export function MechanismDiagram({
             width={83}
             height={40}
             rx={8}
-            className="fill-amber-500/70"
+            className="fill-feedback-warning/70"
           />
           <Label x={38} y={309} text={v[1]} large />
           <Panel
@@ -312,7 +312,7 @@ export function MechanismDiagram({
             className={
               h < 1
                 ? 'stroke-destructive [stroke-width:12]'
-                : 'stroke-emerald-600 [stroke-width:12]'
+                : 'stroke-feedback-success [stroke-width:12]'
             }
           />
           <path

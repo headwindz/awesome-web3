@@ -315,7 +315,7 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
                           {progress.quizzes[item.id]?.completed ? (
                             <Check
                               size={16}
-                              className="shrink-0 text-emerald-600"
+                              className="shrink-0 text-feedback-success"
                               aria-label={t('course.completed')}
                             />
                           ) : (
