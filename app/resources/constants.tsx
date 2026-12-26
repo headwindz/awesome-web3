@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'Scavenger Security Labs',
+    description: {
+      en: 'Streamable HTTP MCP server and x402 Base USDC security audit APIs for EVM bytecode/EIP-3009 hooks, multi-chain token rug risk, Solana SPL tokens, wallets, MCP servers, and domain takeover checks',
+      'zh-CN': '基于 Streamable HTTP MCP 与 x402 Base USDC 的 Web3 安全审计 API，支持 EVM 字节码与 EIP-3009 钩子、多链代币风险、Solana SPL 代币、钱包、MCP 服务及域名接管检测。',
+    },
+    url: 'https://api.leanupjs.org/docs',
+    category: Category.DeveloperTools,
+  },
 ]
