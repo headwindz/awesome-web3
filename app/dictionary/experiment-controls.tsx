@@ -1,3 +1,4 @@
+import { scenarios } from './scenarios'
 import { useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react'
 import type { Reading } from './experiment'
@@ -505,6 +506,7 @@ export function Allocation(props: Controls) {
 }
 
 export const presentations: Record<string, (props: Controls) => React.JSX.Element> = {
+  ...scenarios,
   FuelBudget: GasReceipt,
   SignatureThreshold: ToggleSet,
   SlotClock: ToggleSet,

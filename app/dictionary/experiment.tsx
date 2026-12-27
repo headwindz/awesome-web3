@@ -59,7 +59,15 @@ export default function Experiment({
       {View ? (
         <div className="mt-5 space-y-4">
           <View key={revision} {...{ name, zh, label, readings, index, select }} />
-          {name !== 'FuelBudget' && (
+          {![
+            'FuelBudget',
+            'SwapLimit',
+            'AtomicLoan',
+            'Insurance',
+            'QueueClock',
+            'EscrowDeadline',
+            'PermitClock',
+          ].includes(name) && (
             <p aria-live="polite" className="border-t border-border pt-3 text-sm leading-relaxed">
               {note}
             </p>
