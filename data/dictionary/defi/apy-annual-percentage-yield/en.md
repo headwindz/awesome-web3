@@ -6,6 +6,8 @@ definition: "Annual percentage yield (APY) estimates how much a balance would gr
 
 Suppose you deposit 100 units and earn 1% each month. Leave the first payment in the account and you start month two with 101. This time you earn 1.01. The extra 0.01 is interest on your first interest payment.
 
+<CompoundInterest />
+
 ## What a year of reinvestment adds
 
 Multiply the balance by 1.01 twelve times and you finish with about 112.68 units. The gain of 12.68 on an initial 100 gives an APY of 12.68%. If you withdraw each payment instead, you collect 12 units over the year and keep your original 100.

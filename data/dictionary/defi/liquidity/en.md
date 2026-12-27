@@ -8,6 +8,8 @@ A buyer offers $10 each for five tokens and another offers $8 each for fifty. Se
 
 A token can have a visible price but little depth at that price. If a large order moves the price significantly, the market has limited [liquidity pool](../liquidity-pool/en.md) reserves or few nearby orders to absorb it.
 
+<PoolDepth />
+
 ## Measuring the capacity to trade
 
 A market can quote a price for a tiny purchase while offering much less favorable terms for a larger one. In an order book, inspect the quantities at nearby prices. In an automated pool, inspect the reserves or active liquidity around the current price.

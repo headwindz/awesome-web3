@@ -8,6 +8,8 @@ You submit a purchase first but the receipt shows another buyer ahead of you. To
 
 A sender may see a transaction waiting to be included and try to have a competing transaction executed first. The opportunity depends on how transaction ordering works, and it is one example of [MEV](../mev-maximal-extractable-value/en.md).
 
+<TransactionOrder />
+
 ## Why order can change a result
 
 Some onchain actions depend on who reaches a contract first. A scarce purchase opportunity or a trade on a moving curve can have a different result after another transaction executes. Public pending requests can reveal the activity before the block records it.

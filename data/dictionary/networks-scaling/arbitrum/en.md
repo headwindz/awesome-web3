@@ -8,6 +8,8 @@ A shop receives ETH on Arbitrum One. Its Ethereum mainnet balance stays unchange
 
 Arbitrum One runs transactions on a separate execution layer and relies on Ethereum to settle its [optimistic rollup](../optimistic-rollup/en.md) results. A transaction can appear confirmed on Arbitrum before a canonical withdrawal back to Ethereum completes, because those steps have different security properties.
 
+<BatchCost />
+
 ## Following a transaction across layers
 
 On Arbitrum One, users submit transactions for execution on the rollup. A sequencer can report an ordering before the transaction data and state commitments reach Ethereum. An application can use the early result for responsiveness while checking stronger settlement evidence separately.

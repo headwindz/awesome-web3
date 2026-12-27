@@ -8,6 +8,8 @@ definition: "A swap exchanges one asset for another. A trading app quotes a rout
 
 A swap specifies what goes in and a minimum of what should come out, or sets a maximum input for a chosen output. The quote comes from the trading venue's current state, and [slippage](../slippage/en.md) settings control how much change the user accepts before execution.
 
+<SwapLimit />
+
 ## Exact input and exact output
 
 With an exact-input swap, the sender fixes how much to spend and can set a minimum receipt. With exact output, the sender asks for a specific amount and can set a maximum input. Those bounds are settlement conditions that the router or pool checks when the transaction runs.

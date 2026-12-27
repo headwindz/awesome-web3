@@ -8,6 +8,8 @@ How can a position double in value and still show a loss? Imagine starting with 
 
 Suppose a pool holds two assets and one rises sharply against the other. Traders rebalance its reserves, leaving a [liquidity provider](../liquidity-provider-lp/en.md) with less of the asset that rose than they would have held outside the pool. Trading fees can offset the difference, and withdrawing can crystallize it.
 
+<PoolReturns />
+
 ## Comparing against the original holdings
 
 Suppose you deposit equal values of two assets into a constant-product pool. If one asset appreciates, arbitrage typically causes the pool to hold fewer units of the appreciating asset. Your share can gain in dollar terms and still be worth less than simply holding the original quantities.

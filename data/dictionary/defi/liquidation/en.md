@@ -9,6 +9,8 @@ Suppose a position owes 90. A liquidator repays 30 and receives collateral worth
 
 A [health factor](../health-factor/en.md) can fall when collateral declines or debt grows. When the position crosses the protocol's threshold, a liquidator may repay part of the debt and receive collateral according to the protocol's rules.
 
+<LiquidationThreshold />
+
 ## How a position becomes eligible
 
 An onchain lending position crosses a defined threshold when recognized collateral value no longer provides enough coverage for its debt. A liquidator can repay an allowed portion in exchange for collateral under the protocol's rules. The borrower can lose part of the collateral even when the debt is only partly repaid.

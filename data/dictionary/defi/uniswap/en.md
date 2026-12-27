@@ -8,6 +8,8 @@ In Uniswap v3 two pools can trade the same pair at different fees. A router comp
 
 In pooled versions of Uniswap, liquidity providers deposit assets and a swap changes the composition of the pool. Concentrated liquidity lets providers select price ranges, so a trader's [price impact](../price-impact/en.md) depends on the liquidity near the current price.
 
+<PoolDepth />
+
 ## Following the route
 
 A Uniswap trade may go directly through a pool or pass through intermediate assets. A router chooses or executes a route subject to the transaction's limits. The protocol version and chain determine which pool and contract are involved.

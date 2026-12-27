@@ -7,6 +7,8 @@ aliases: ["Token Approval","Allowance","Spending Cap"]
 
 你授权商家最多扣 100 枚代币，商家扣了 30 枚。按常见的 ERC-20 授权规则，商家还剩 70 枚额度。最初授权时并没有转走 100 枚。
 
+<SpendingLimit />
+
 ## 授权和扣款怎样分别查
 
 普通 [ERC-20](../../tokens-nfts/erc-20/zh.md) 合约按持有人和支出方这一对地址记录额度。批准额度后，支出方还要调用代扣功能，才会发生实际转移。

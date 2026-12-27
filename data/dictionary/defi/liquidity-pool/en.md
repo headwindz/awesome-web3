@@ -8,6 +8,8 @@ A pool holds 40 A and 80 B. After a trader puts in 10 A and takes out 16 B, it h
 
 A pool with ETH and a stablecoin lets a trader deposit one asset and withdraw the other through a swap. The [AMM](../amm-automated-market-maker/en.md) changes the quote as the pool's reserves change, and a fee usually goes to parties specified by the protocol.
 
+<PoolDepth />
+
 ## Who owns the assets in a pool
 
 A contract holds contributed assets under rules for trading or lending. Providers receive a position representing a claim on some of those assets. The format can be a fungible share or a position with parameters such as a price range.

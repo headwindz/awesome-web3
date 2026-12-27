@@ -6,6 +6,8 @@ definition: "Rollup 在基础链外分批执行交易，把重建结果所需的
 
 一千笔转账可以分摊一次批量提交的成本。就像一张对账单能列出很多笔明细，每个付款人的余额变化仍然单独记录。
 
+<BatchCost />
+
 ## 整批结果怎样核验
 
 [乐观 Rollup](../optimistic-rollup/zh.md) 给观察者留出提出异议的时间。[有效性 Rollup](../zk-rollup-validity-rollup/zh.md) 则提交证明，让基础链检查结果是否按规则计算。

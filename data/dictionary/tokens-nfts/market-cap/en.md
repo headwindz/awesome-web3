@@ -6,6 +6,8 @@ definition: "Market capitalization multiplies a token’s current price by its c
 
 A token has a million circulating units. A small trade moves its quoted price from $2 to $3. Market cap rises by $1 million even though the buyer spent far less.
 
+<MarketCap />
+
 If an asset trades at two dollars and 50 million units circulate, its illustrative market capitalization is 100 million dollars. That calculation multiplies the latest unit price and circulating supply, and selling the whole supply would encounter the market's available [liquidity](../../defi/liquidity/en.md).
 
 ## Interpreting the multiplication

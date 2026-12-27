@@ -8,6 +8,8 @@ Suppose you own a tenth of a simple pool holding 50 A and 64 B. A proportional w
 
 An LP's position represents a claim on part of a [pool](../liquidity-pool/en.md), sometimes across a chosen price range. Its value depends on the assets the pool holds at withdrawal and the fees earned while the position was active.
 
+<PoolReturns />
+
 ## What the provider receives
 
 An LP deposits assets under a pool's rules. In a full-range AMM, the provider can hold a share of the pool. In a concentrated design, the position can specify the prices where its assets participate and earn fees.

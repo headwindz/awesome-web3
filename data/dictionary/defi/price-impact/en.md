@@ -8,6 +8,8 @@ A quote for one token is $10. A quote for ten averages $10.30 each at the same i
 
 Buying from a shallow [liquidity pool](../liquidity-pool/en.md) changes the reserve ratio more for each unit bought. A quote for a large trade therefore reflects a worse average rate than a tiny trade, even if no other transaction moves the market first.
 
+<PoolDepth />
+
 ## Why the last unit costs more
 
 In many pools, buying an asset reduces its reserve and raises the price quoted to the next buyer. A large trade moves farther along that curve than a small one. The average execution price reflects all of those increments rather than the opening spot quote.

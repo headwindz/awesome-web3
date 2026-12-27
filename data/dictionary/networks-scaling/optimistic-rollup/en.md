@@ -9,6 +9,8 @@ A batch claims a balance of 12. An observer who replays the transactions gets 10
 
 A user can see an optimistic rollup transaction quickly while its posted result remains challengeable. If the design permits a valid [fault proof](../fault-proof/en.md) to reject a bad commitment, the withdrawal process needs enough time for that verification.
 
+<BatchCost />
+
 ## How disputed claims are handled
 
 A rollup publishes a claim about the state produced by processing transactions. Its settlement contracts define a period and procedure for challenging a false claim. The mechanism depends on participants having the data and opportunity needed to check the result.

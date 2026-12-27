@@ -9,6 +9,8 @@ A payment in block 800 has three confirmations when the tip reaches 802. Count b
 
 Two competing blocks can share a height because both extend the same parent. A [block explorer](../block-explorer/en.md) generally shows the block from the history it currently follows, while the block hash identifies the specific block.
 
+<ConfirmationCount />
+
 ## Identifying an exact point in history
 
 Suppose two Bitcoin miners produce a block that extends height 900,000. Each candidate has height 900,001, and each has its own hash. If a recipient records an observation from one of those blocks, the height reports its position, while the hash preserves which candidate the recipient checked.

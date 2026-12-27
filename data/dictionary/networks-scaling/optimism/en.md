@@ -8,6 +8,8 @@ A trader sees a quick confirmation on OP Mainnet. A withdrawal through the stand
 
 OP Mainnet uses an [optimistic rollup](../optimistic-rollup/en.md) design, while the OP Stack is the software framework other chains can use. Using the same framework does not make two chains share balances, transaction history, or configuration.
 
+<BatchCost />
+
 ## OP Mainnet and the software stack
 
 OP Mainnet is a specific rollup. The OP Stack is software that can be used to operate other chains. Shared software can give those chains similar development tools, while their bridges, operators, and deployed rules can still differ.

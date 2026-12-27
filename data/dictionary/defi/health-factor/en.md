@@ -8,6 +8,8 @@ At an 80% liquidation threshold, collateral worth 150 counts for 120 in the calc
 
 A lending app may combine collateral values and liquidation thresholds into one health score. Posting more collateral or repaying debt can raise it, while a fall in collateral value can bring the position closer to [liquidation](../liquidation/en.md).
 
+<LiquidationThreshold />
+
 ## What if only the collateral price changes?
 
 Keep the debt at 100 and lower the collateral value from 150 to 125. At the same 80% threshold, 125 times 0.8 gives 100. The health factor reaches 1 through a different route. At a collateral value of 120 it falls to 0.96, below the liquidation threshold in this example.

@@ -6,6 +6,8 @@ definition: "Arbitrum 是一组扩容技术，其中的 Arbitrum One 采用乐�
 
 商店在 Arbitrum One 收到 ETH，以太坊主网余额却没变。对账时要到顾客实际付款的网络上查回执和余额。
 
+<BatchCost />
+
 ## 在两层网络间对账
 
 Arbitrum One 采用[乐观 Rollup](../optimistic-rollup/zh.md)。交易先在二层排序和执行，相关数据及状态声明再提交给以太坊，供外部核验和提出争议。

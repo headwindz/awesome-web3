@@ -8,6 +8,8 @@ A wallet encounters a token it has never seen. It calls balanceOf with your addr
 
 ERC-20 defines what these calls mean. A wallet can use the same interface across contracts, but the standard makes name, symbol and decimals optional. Two contracts can even advertise the same symbol. The network and contract address tell the wallet which ledger to query.
 
+<SpendingLimit />
+
 ## Paying directly or letting an app collect
 
 To send 0.5 tokens to a friend, you call transfer with their address and 500,000 base units. For a standard transfer without fees, your remaining balance is 2,000,000 base units, displayed as 2 tokens.

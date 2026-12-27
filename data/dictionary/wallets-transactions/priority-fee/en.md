@@ -9,6 +9,8 @@ Your fee cap is 30 gwei per gas and your tip cap is 3. With a base fee of 29, on
 
 A sender can offer an inclusion tip on top of the [base fee](../base-fee/en.md). In Ethereum's fee model, the effective tip is bounded by the sender's settings and by what remains under their maximum fee after paying the base fee.
 
+<FeeCap />
+
 ## When the full tip fits
 
 Keep both caps fixed and let the base fee fall to 25 gwei. The total cap now leaves room for 5 gwei, but the tip cap limits payment to 3. The resulting price is 28 gwei per gas, two below the total cap.

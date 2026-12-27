@@ -6,6 +6,8 @@ definition: "Optimism 是以太坊扩容生态，既包括 OP 主网，也包括
 
 交易者在 OP 主网上很快看到了确认。通过标准桥提回资产还要另等一段时间，因为相关结果也得在以太坊上获得认可。
 
+<BatchCost />
+
 ## 为什么提款比付款慢
 
 OP Mainnet 采用[乐观 Rollup](../optimistic-rollup/zh.md)。二层可以先给出执行结果，提交给以太坊的状态声明则需要留出时间接受核验和争议。

@@ -9,6 +9,8 @@ A shop wants three confirmations. After a Bitcoin payment first appears in a blo
 
 In Bitcoin, inclusion gives a transaction one confirmation. Each later block on the same branch adds one. Some services require a minimum count before crediting a deposit. A reorganization can lower the count or remove the transaction’s inclusion entirely. Finality rules and explorer conventions vary by network.
 
+<ConfirmationCount />
+
 ## Counting from the inclusion block
 
 If the payment first appears at height 800, count one at 800, two at 801 and three at 802. The shop can now apply its policy as long as the original block remains on the accepted branch.

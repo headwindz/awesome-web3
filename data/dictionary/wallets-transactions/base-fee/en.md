@@ -9,6 +9,8 @@ Suppose the base fee is 18 gwei per gas and your effective tip is 2. Of the 20 g
 
 Ethereum adjusts the base fee based on how full recent blocks are relative to a target. A transaction must be able to cover the current base fee to be included. The [priority fee](../priority-fee/en.md) serves a separate role.
 
+<FeeCap />
+
 ## How one block influences the next
 
 Ethereum compares the previous block's gas use with a target. Blocks above target push the base fee upward, and blocks below target push it downward under the protocol formula. An individual wallet can set a price ceiling, but the block's base fee comes from the shared rule and applies to eligible transactions in that block.

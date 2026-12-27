@@ -10,6 +10,8 @@ Two calls each use 50,000 gas. At 20 gwei per gas the first costs 0.001 ETH. At 
 
 A receipt reports gas used and the effective gas price. Multiply them to find the execution fee. A rollup may also charge for publishing transaction data to its settlement layer.
 
+<FeeCap />
+
 ## Why failed calls can cost money
 
 Execution can reach a check that fails after the network has already done some work. The chain can roll back the state changes and still charge for gas consumed by the attempt. Check both the receipt's status and its gas figures when diagnosing a failed interaction. The fee records execution cost and the status records the outcome.

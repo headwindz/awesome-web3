@@ -8,6 +8,8 @@ A wallet holds 500 tokens today but held 300 when a proposal took its snapshot. 
 
 A governance token can confer votes over fees, grants, or upgrades. Its practical influence depends on how voting power is counted, who can submit proposals, and whether a [quorum](../quorum/en.md) must be met.
 
+<VoteQuorum />
+
 ## What holding the token may let you do
 
 A governance system can use token balances, delegated votes, or snapshots to decide who participates. A successful vote might change a risk parameter, fund a grant, or authorize an upgrade. The specific voting and execution contracts define the scope of that power.

@@ -8,6 +8,8 @@ A swap page offers a direct route and a route through a third token. The second 
 
 A wallet typically signs a transaction to trade through a DEX. Some exchanges match orders, while an [AMM](../amm-automated-market-maker/en.md) quotes a swap from pool reserves. Either way, the interface and the contracts that settle the trade are separate parts of the system.
 
+<SwapLimit />
+
 ## How different venues match trades
 
 An automated pool computes the exchange terms from a pricing rule. Other DEX designs accept signed orders or use an auction to match buyers and sellers. The settlement contract checks the authorization and the conditions of the fill. The interface may route through several venues in one request.

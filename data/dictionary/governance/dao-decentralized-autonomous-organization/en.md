@@ -8,6 +8,8 @@ A community votes to pay a translator. The vote passes, but who sends the money?
 
 In a DAO, a proposal may call for paying a contributor from the treasury. Voting decides whether it passes, while a contract or a group using a [multisignature wallet](../../wallets-transactions/multi-signature-wallet/en.md) may execute the payment. The governance rules determine who can vote and who can act.
 
+<VoteQuorum />
+
 ## From a proposal to changing state
 
 A community can discuss a proposal offchain, then put it to a vote. An onchain governance contract can enforce voting windows, count eligible voting power, and queue execution. Some groups instead have signers who carry out decisions after a vote.

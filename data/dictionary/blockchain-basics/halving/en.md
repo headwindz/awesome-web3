@@ -6,6 +6,8 @@ definition: "A Bitcoin halving cuts the subsidy for each new block in half every
 
 At Bitcoin [block height](../block-height/en.md) 839,999, a miner could claim up to 6.25 new BTC. One block later, the limit was 3.125 BTC. The fourth halving took effect at height 840,000 in April 2024.
 
+<BlockSubsidy />
+
 ## Who enforces the change?
 
 A miner specifies the payout in the first transaction of the block, called the coinbase transaction. Full nodes calculate the maximum subsidy from the height and add the fees paid by transactions in that block. They reject a block that claims more than the sum, even if the proof of work is valid.

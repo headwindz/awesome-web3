@@ -6,6 +6,8 @@ definition: "1 gwei 等于十亿分之一枚 ETH。钱包用它显示每单位 G
 
 钱包报价每单位 Gas 25 gwei。乘以 21,000 得到 525,000 gwei，再除以十亿，换成 ETH 就是 0.000525。
 
+<FeeCap />
+
 ## 从单价换算到总价
 
 一 gwei 等于十亿 [wei](../wei/zh.md)，一 ETH 又等于十亿 gwei。用 gwei 报单价，就能少写一长串零。

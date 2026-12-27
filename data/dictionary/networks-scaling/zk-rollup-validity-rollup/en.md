@@ -9,6 +9,8 @@ A rollup can publish transaction data openly and still use a zero-knowledge proo
 
 A prover produces evidence that a batch followed the rollup's transition rules, and the settlement contract checks the [validity proof](../validity-proof/en.md). Users also need access to sufficient data to reconstruct the chain state under the rollup's design.
 
+<BatchCost />
+
 ## What the settlement contract checks
 
 A prover produces cryptographic evidence that a batch follows the rules represented by a circuit or proving program. The base-chain verifier checks the proof against public inputs and commitments. A successful verification can authorize the new state without rerunning every operation on the base chain.

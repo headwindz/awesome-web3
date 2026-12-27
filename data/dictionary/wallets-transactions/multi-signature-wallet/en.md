@@ -6,6 +6,8 @@ definition: "A multisignature wallet requires a threshold of approvals, such as 
 
 A club requires two of three officers to approve spending. If one is away, the other two can still pay a bill. If two are away, the remaining officer must wait.
 
+<SignatureThreshold />
+
 In a two-of-three multisig, two approved signers can authorize a transaction and one signer can be unavailable. On an EVM chain this is often implemented as a [smart contract wallet](../smart-contract-wallet/en.md), whose rules can be inspected independently of the website.
 
 ## A two-of-three arrangement

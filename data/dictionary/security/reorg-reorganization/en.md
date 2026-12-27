@@ -8,6 +8,8 @@ Your receipt first shows block 50 and later block 52. If the original block lost
 
 A transaction included on a branch that loses a reorg may return to a pending pool or become invalid if its inputs were spent on the winning branch. More [confirmations](../../wallets-transactions/confirmations/en.md) generally reduce exposure to short reorgs in a proof-of-work system.
 
+<ConfirmationCount />
+
 ## What changes when a node switches branches
 
 A node finds the common ancestor, removes the effects of the departing blocks, and applies the selected branch under its rules. A transaction from the old branch may appear in the new one, remain pending, or conflict with a different transaction already included there.

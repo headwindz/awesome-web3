@@ -7,6 +7,8 @@ aliases: ["UTXO","Unspent Output"]
 
 Your wallet has separate outputs of 4,000 and 7,000 sats. To pay 9,000 with a 500-sat fee it spends both, returning 1,500 sats as a fresh output you control.
 
+<ChangeOutput />
+
 If a wallet spends a 3-unit UTXO to pay 2 units, it can create one output for the recipient and a change output for itself, with inputs minus outputs covering any fee. Those outputs are independently spendable in later [transactions](../transaction/en.md).
 
 ## Reconciling both sides of the payment

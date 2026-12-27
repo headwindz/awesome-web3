@@ -6,6 +6,8 @@ definition: "A Merkle tree combines hashes in pairs until one root represents a 
 
 To check one receipt among eight leaves in a balanced tree, you need just three neighboring hashes along its path. Each step combines two branches until you reach the root recorded in the block.
 
+<MerkleProof />
+
 A proof for one leaf contains neighboring hashes from the path to the root. A verifier can recompute that path with a [hash function](../hash/en.md) and compare the result with a known root, without downloading the entire tree.
 
 ## Checking one item in a large batch

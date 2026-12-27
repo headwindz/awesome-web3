@@ -9,6 +9,8 @@ Borrowing 60 against 100 gives a 60% LTV. When the backing falls to 80, the same
 
 With 100 units of debt against 200 units of collateral value, the LTV is 50%. If the collateral value falls to 160 and debt stays constant, the ratio rises to 62.5%, bringing the position closer to possible [liquidation](../liquidation/en.md).
 
+<LiquidationThreshold />
+
 ## What would restore the original ratio?
 
 With collateral now worth 80, a debt of 48 would put the ratio back at 60%. The difference between 60 and 48 is 12. That calculation assumes the collateral value stays still and no interest accrues in the meantime.

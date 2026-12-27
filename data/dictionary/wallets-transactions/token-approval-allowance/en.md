@@ -9,6 +9,8 @@ You authorize a shop to spend 100 tokens and it collects 30. Under ordinary ERC-
 
 A user can authorize a DEX router to spend up to a chosen amount of their [ERC-20](../../tokens-nfts/erc-20/en.md) token. That grants permission to the specified spender. The balance changes only when a transfer is executed, and unused allowance can remain available.
 
+<SpendingLimit />
+
 ## Why an unused balance can still matter
 
 If your wallet now holds only 10 tokens, the shop cannot immediately collect all 70. A later deposit can make more of that remaining allowance usable. The contract tracks what you own and what the shop may spend separately.

@@ -9,6 +9,8 @@ Two people request seat A1. A sequencer puts one request first. The ticket contr
 
 A sequencer can give users fast feedback about transaction order before the base chain accepts the batch. What happens if it stalls or censors a user depends on the [rollup](../rollup/en.md)'s fallback and forced-inclusion rules.
 
+<TransactionOrder />
+
 ## Where ordering enters a rollup
 
 A sequencer receives transactions and chooses an execution order within the protocol's constraints. It can give users a quick indication that a transaction made it into a proposed sequence. The rollup then publishes data or commitments through its settlement process.

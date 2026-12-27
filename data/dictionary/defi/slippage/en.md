@@ -8,6 +8,8 @@ A quote estimates 200 units. At execution you receive 198. The shortfall is 2 di
 
 If a swap quote promises 100 units and a 1% tolerance is applied to that quote, the resulting minimum is 99 units. [Price impact](../price-impact/en.md) is already reflected in the quote, while the minimum protects against further unfavorable changes before execution.
 
+<SwapLimit />
+
 ## Where the minimum enters the trade
 
 Suppose the order specifies a minimum of 199 units. A route that could deliver only 198 would fail that check. A minimum of 197 would let the same trade go through at 198. The limit sets a boundary without fixing the execution price.

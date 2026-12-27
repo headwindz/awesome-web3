@@ -8,6 +8,8 @@ A wallet quotes 25 gwei per gas. Multiply by 21,000 gas and you get 525,000 gwei
 
 A fee quote of 20 gwei per gas means 20 billion [wei](../wei/en.md) for each gas unit consumed. Gwei is a denomination of ether, while gas measures the work charged to the transaction.
 
+<FeeCap />
+
 ## Why the units cancel
 
 The wallet quotes a price in gwei per gas. Multiplying by gas used leaves an amount in gwei. One gwei is a billion wei and one ETH is a billion gwei, which is why the last step divides by a billion.

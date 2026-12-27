@@ -8,6 +8,8 @@ Two transfers share a block number. Which happened first? On Ethereum the transa
 
 A block combines a header with transactions or references to the data the protocol requires. Nodes check it against prior state and the [consensus rules](../consensus-mechanism/en.md) before accepting it as part of their history.
 
+<TransactionOrder />
+
 ## The header and what it commits to
 
 A block header gives other nodes a compact way to refer to the block and check its relationship to the chain. Commitments in the header let a verifier check whether specific data matches what the producer published. The full block supplies transaction details and the data needed by nodes that independently verify execution under the chain's rules.

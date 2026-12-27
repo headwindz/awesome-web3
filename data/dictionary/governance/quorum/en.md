@@ -6,6 +6,8 @@ definition: "Quorum is the minimum participation a vote needs to count. A propos
 
 A proposal needs 100 votes to reach quorum. With 99 in favor, a single abstention can put it over the line. That depends on the counting rules.
 
+<VoteQuorum />
+
 ## Reading the voting contract
 
 OpenZeppelin’s Governor contracts can describe their rules through COUNTING_MODE. With quorum=for,abstain, the tally is 99 plus 1, so the vote reaches 100. With quorum=bravo, only votes in favor count. The same ballots leave the proposal one vote short.

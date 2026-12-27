@@ -8,6 +8,8 @@ A thousand transfers can share the cost of one batch submission. Each sender sti
 
 A rollup operator batches transactions and posts data or commitments to the base chain according to the rollup's design. An [optimistic rollup](../optimistic-rollup/en.md) provides a challenge process, while a [validity rollup](../zk-rollup-validity-rollup/en.md) proves the correctness of an update.
 
+<BatchCost />
+
 ## Compressing what the base chain needs to do
 
 A rollup executes many user transactions and submits batches or commitments to the base chain. Verification can use a challenge process or a validity proof. The aim is to share base-layer costs across many operations while relying on the settlement layer for specified guarantees.

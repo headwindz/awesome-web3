@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/locale'
 import Experiment, { type Reading } from './experiment'
 
-export default function EntryDemo({ slug, locale }: { slug: string; locale: Locale }) {
+export default function EntryDemo({ name, locale }: { name: string; locale: Locale }) {
   const t = (en: string, zh: string) => (locale === 'zh-CN' ? zh : en)
   const demo = (
     title: string,
@@ -14,7 +14,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
     read: (n: number) => Reading
   ) => (
     <Experiment
-      key={slug}
+      key={name}
       title={title}
       prompt={prompt}
       label={label}
@@ -24,12 +24,8 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
     />
   )
 
-  switch (slug) {
-    case 'amm-automated-market-maker':
-    case 'price-impact':
-    case 'liquidity':
-    case 'liquidity-pool':
-    case 'uniswap':
+  switch (name) {
+    case 'PoolDepth':
       return demo(
         t('How much does pool depth matter?', '池子深度怎样影响买价？'),
         t(
@@ -53,10 +49,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
           ),
         })
       )
-    case 'health-factor':
-    case 'loan-to-value-ltv':
-    case 'liquidation':
-    case 'collateral':
+    case 'LiquidationThreshold':
       return demo(
         t('When can liquidation begin?', '什么时候可以清算？'),
         t(
@@ -86,8 +79,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
                 : t('The loan is above the liquidation boundary.', '健康系数仍高于清算线。')),
         })
       )
-    case 'impermanent-loss':
-    case 'liquidity-provider-lp':
+    case 'PoolReturns':
       return demo(
         t('What does rebalancing cost?', '自动再平衡会带来多少差额？'),
         t(
@@ -114,10 +106,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
             '%',
         })
       )
-    case 'priority-fee':
-    case 'base-fee':
-    case 'gas':
-    case 'gwei':
+    case 'FeeCap':
       return demo(
         t('How much of the tip fits?', '实际能付多少小费？'),
         t(
@@ -147,9 +136,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
                 ),
         })
       )
-    case 'slippage':
-    case 'swap':
-    case 'dex-decentralized-exchange':
+    case 'SwapLimit':
       return demo(
         t('Will the swap settle?', '兑换能成交吗？'),
         t(
@@ -179,9 +166,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
                 ),
         })
       )
-    case 'quorum':
-    case 'governance-token':
-    case 'dao-decentralized-autonomous-organization':
+    case 'VoteQuorum':
       return demo(
         t('Can a majority still fall short?', '赞成票过半就能通过吗？'),
         t(
@@ -211,9 +196,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
                 ),
         })
       )
-    case 'block-height':
-    case 'confirmations':
-    case 'reorg-reorganization':
+    case 'ConfirmationCount':
       return demo(
         t('What happens when a payment moves?', '付款换到另一个区块会怎样？'),
         t(
@@ -237,9 +220,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
             (n > 800 ? t('The shop waits.', '商家仍需等待。') : t('The shop can ship.', '商家可以发货。')),
         })
       )
-    case 'block':
-    case 'sequencer':
-    case 'front-running':
+    case 'TransactionOrder':
       return demo(
         t('Who gets the last ticket?', '最后一张票归谁？'),
         t(
@@ -263,9 +244,7 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
           ),
         })
       )
-    case 'token-approval-allowance':
-    case 'erc-20':
-    case 'token-permit':
+    case 'SpendingLimit':
       return demo(
         t('How much can the spender take?', '扣款方能转走多少？'),
         t(
@@ -289,7 +268,190 @@ export default function EntryDemo({ slug, locale }: { slug: string; locale: Loca
           ),
         })
       )
+    case 'BlockSubsidy':
+      return demo(
+        t('Does the whole payout halve?', '矿工收入也会减半吗？'),
+        t(
+          'Move from block 839999 to 840000. Assume each block pays 0.75 BTC in fees.',
+          '从第 839999 块移到第 840000 块。假设每块手续费都是 0.75 BTC。'
+        ),
+        t('Block height', '区块高度'),
+        839998,
+        840002,
+        1,
+        839999,
+        (n) => {
+          const subsidy = n < 840000 ? 6.25 : 3.125
+          return {
+            input: String(n),
+            bars: [
+              [t('New BTC', '新增 BTC'), subsidy],
+              [t('Maximum payout (BTC)', '最高收入（BTC）'), subsidy + 0.75],
+            ],
+            note: t(
+              'The fee stays fixed, so the payout falls from 7 to 3.875 BTC, a 44.6% drop.',
+              '手续费不变，总收入从 7 降到 3.875 BTC，降幅约为 44.6%。'
+            ),
+          }
+        }
+      )
+    case 'MerkleProof':
+      return demo(
+        t('How fast does a proof grow?', '证明会变长多少？'),
+        t(
+          'Double the leaves from 8 to 16 in a perfect binary tree. Count only sibling hashes.',
+          '把满二叉树的叶子从 8 个增加到 16 个。这里只统计兄弟节点的哈希。'
+        ),
+        t('Leaves', '叶子数'),
+        1,
+        16,
+        1,
+        3,
+        (n) => ({
+          input: String(2 ** n),
+          bars: [
+            [t('Hashes in this proof', '当前证明所需哈希数'), n],
+            [t('After doubling the leaves', '叶子数翻倍后所需哈希数'), n + 1],
+          ],
+          note: t(
+            'Each level contributes one sibling. Doubling the tree adds just one level to the path.',
+            '每层需要一个兄弟节点的哈希。叶子翻倍，验证路径只多一层。'
+          ),
+        })
+      )
+    case 'CompoundInterest':
+      return demo(
+        t('What does reinvesting earn?', '复投能多赚多少？'),
+        t(
+          'Start with 100 units at a fixed 1% per month. Compare the gains after 2 and 12 months, ignoring fees.',
+          '本金 100，假设月利率固定为 1%，不计费用。比较第 2 个月和第 12 个月的累计收益。'
+        ),
+        t('Months', '月数'),
+        1,
+        12,
+        1,
+        2,
+        (n) => ({
+          input: String(n),
+          bars: [
+            [t('Interest reinvested', '复投累计收益'), 100 * (1.01 ** n - 1)],
+            [t('Interest withdrawn', '每月提取的利息合计'), n],
+          ],
+          note: t(
+            'Only reinvested interest earns more interest. At month 12 the gain on 100 gives the APY as a percentage.',
+            '留在账户里的利息也能生息。满 12 个月时，收益除以本金 100，换算成百分比就是 APY。'
+          ),
+        })
+      )
+    case 'MarketCap':
+      return demo(
+        t('What changes with the last trade?', '最新成交价如何影响市值？'),
+        t(
+          'Raise the price from $2 to $3 with one million tokens circulating.',
+          '假设流通量为 100 万枚，把单价从 2 美元调到 3 美元。'
+        ),
+        t('Price per token', '每枚价格'),
+        1,
+        5,
+        0.5,
+        2,
+        (n) => ({
+          input: '$' + n,
+          bars: [
+            [t('Market cap ($ millions)', '市值（百万美元）'), n],
+            [t('At the original price ($ millions)', '按原价计算（百万美元）'), 2],
+          ],
+          note: t(
+            'Every token gets the latest price in this calculation. A $1 rise adds $1 million to the estimate even if only one token traded.',
+            '计算时所有代币都按最新价估值。哪怕只成交一枚，单价涨 1 美元，市值就增加 100 万美元。'
+          ),
+        })
+      )
+    case 'SignatureThreshold':
+      return demo(
+        t('Can the club pay its bill?', '俱乐部能付款吗？'),
+        t(
+          'Take two of three officers offline. Assume everyone available signs the same payment.',
+          '试试让三位负责人中的两位离线。假设在线的人都签署同一笔付款。'
+        ),
+        t('Offline officers', '离线人数'),
+        0,
+        3,
+        1,
+        1,
+        (n) => ({
+          input: String(n),
+          bars: [
+            [t('Signatures collected', '已收集签名数'), 3 - n],
+            [t('Required', '所需签名数'), 2],
+          ],
+          note:
+            n <= 1
+              ? t(
+                  'Two signatures suffice. The third officer can be absent.',
+                  '两人签名就够了，第三人可以缺席。'
+                )
+              : t(
+                  'The payment must wait. Signing twice with one key cannot fill two places.',
+                  '付款还得等。同一把密钥签两次也只算一人。'
+                ),
+        })
+      )
+    case 'BatchCost':
+      return demo(
+        t('Which costs can a batch share?', '批量提交能分摊哪些成本？'),
+        t(
+          'Double a batch from 100 to 200 transfers. Assume 100 fixed cost units per batch plus one per transfer. These are illustrative costs.',
+          '把每批转账从 100 笔加到 200 笔。假设提交一批固定花费 100 个单位，每笔另付 1 个单位。这里用的是示例数字。'
+        ),
+        t('Transfers', '转账笔数'),
+        50,
+        1000,
+        50,
+        100,
+        (n) => ({
+          input: String(n),
+          bars: [
+            [t('Fixed cost per transfer', '每笔分摊的固定成本'), 100 / n],
+            [t('Total cost per transfer', '每笔总成本'), 1 + 100 / n],
+          ],
+          note: t(
+            'Twice as many transfers halve each share of the fixed cost. The extra unit per transfer remains.',
+            '笔数翻倍，每笔分摊的固定成本减半，但每笔单独产生的 1 个单位仍要支付。'
+          ),
+        })
+      )
+    case 'ChangeOutput':
+      return demo(
+        t('Where does the change go?', '零钱去了哪里？'),
+        t(
+          'Spend both outputs worth 11,000 sats in total. Increase the payment to 10,500 sats with a fixed 500-sat fee.',
+          '花掉总计 11,000 聪的两笔输出。手续费固定为 500 聪，把付款额调到 10,500 聪。'
+        ),
+        t('Payment (sats)', '付款（聪）'),
+        5000,
+        10500,
+        500,
+        9000,
+        (n) => ({
+          input: String(n),
+          bars: [
+            [t('Recipient (sats)', '收款人（聪）'), n],
+            [t('Change (sats)', '找零（聪）'), 10500 - n],
+          ],
+          note:
+            n === 10500
+              ? t(
+                  'The payment and fee use both inputs in full. No change output is needed.',
+                  '付款和手续费刚好用完两笔输入，无需找零。'
+                )
+              : t(
+                  'Both old outputs are spent. Your wallet receives the remainder as a new output.',
+                  '原来的两笔输出都已花掉，余额作为一笔新输出回到钱包。'
+                ),
+        })
+      )
     default:
-      return null
+      throw new Error(`Unknown dictionary demo: ${name}`)
   }
 }

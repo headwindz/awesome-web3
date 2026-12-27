@@ -8,6 +8,8 @@ Suppose a lender requires assets worth 150 to secure a loan of 100. If their val
 
 If a lending protocol accepts 200 units of collateral value against a 100-unit debt, the starting [loan-to-value](../loan-to-value-ltv/en.md) is 50%. If the collateral price falls far enough, protocol rules may allow some of it to be sold or transferred to repay the debt.
 
+<LiquidationThreshold />
+
 ## How pledged value supports debt
 
 A lending protocol can lock deposited assets as collateral and let a borrower withdraw another asset. The collateral and debt are valued using the protocol's recognized prices. If the collateral falls or the borrowed asset rises, the same number of token units can support a smaller position.

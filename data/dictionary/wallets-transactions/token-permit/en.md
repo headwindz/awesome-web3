@@ -7,6 +7,8 @@ aliases: ["Permit","ERC-2612","EIP-2612"]
 
 Suppose a checkout needs permission to collect 30 tokens. With a conventional approval you submit a transaction before the checkout can take payment. A token supporting ERC-2612 lets you sign the permission in your wallet and give it to a relayer instead.
 
+<SpendingLimit />
+
 ## Who submits the permission?
 
 Anyone holding the signed permit can submit it, but the signature fixes the owner, spender, amount, nonce and deadline. A relayer can pay for submission without becoming the spender. The token contract checks the authorization and current nonce, sets the [allowance](../token-approval-allowance/en.md) and advances the nonce.
