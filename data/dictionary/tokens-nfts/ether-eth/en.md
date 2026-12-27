@@ -9,6 +9,8 @@ Suppose you send 1 ETH and pay 0.002 ETH in fees. Your balance falls by 1.002 ET
 
 An Ethereum user can hold ETH without interacting with a token contract because the network tracks account balances directly. A [wrapped token](../wrapped-token/en.md) such as WETH represents ETH under a contract interface useful to some applications.
 
+<Receipt />
+
 ## How ETH enters a transaction
 
 On Ethereum, network fees are denominated in ETH. An account can send ETH directly or call contracts that move other assets while using ETH for execution fees. Protocol staking also uses ETH, giving it a role outside application balances and trading pairs.

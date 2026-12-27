@@ -8,6 +8,8 @@ Imagine correcting yesterday’s payment by editing a block. Its fingerprint cha
 
 A new [block](../block/en.md) includes a reference to earlier history. Changing an earlier block changes what later blocks reference, so the network's consensus rules determine which history participants accept. A chain can agree that a transaction was recorded without proving that an offchain statement attached to it was true.
 
+<Parents />
+
 ## How independent nodes reach the same state
 
 Imagine two payments that try to spend the same Bitcoin output. Each can make sense on its own, but the second payment becomes invalid in any history that already includes the first. Nodes start from shared rules, verify blocks independently, and apply transactions in the order those blocks record. That gives a new node a way to derive which outputs are currently spendable.

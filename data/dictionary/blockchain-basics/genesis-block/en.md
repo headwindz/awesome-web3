@@ -8,6 +8,8 @@ Follow the parent link from any Bitcoin block. Eventually you reach height zero.
 
 The genesis block starts the chain and has no ordinary parent block. Nodes use the configured starting history as part of the identity of the network. A different genesis block generally means a different chain even if it uses the same [consensus mechanism](../consensus-mechanism/en.md).
 
+<Parents />
+
 ## What a new node starts from
 
 A node needs an agreed starting point before it can verify subsequent history. Network configuration gives it that starting point. The first ordinary block references the genesis block, and later blocks carry the link forward through their parents. The genesis data may also specify initial state in systems that begin with accounts or a starting validator set.

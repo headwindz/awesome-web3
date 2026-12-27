@@ -7,6 +7,8 @@ aliases: ["Call Data","Transaction Input"]
 
 交易发送了 0 ETH，却转走 50 枚代币。收款人和代币数量写在交易输入数据里，ETH 金额一栏完全可以是零。
 
+<Decode />
+
 ## 怎样读懂输入栏
 
 常见 Solidity 调用的前四个字节用来选择函数，后面的部分按[合约接口](../abi-application-binary-interface/zh.md)规定的类型排列参数。代币地址通常是这次调用的目标，真正的收款人则写在参数里。

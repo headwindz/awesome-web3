@@ -8,6 +8,8 @@ A merchant worries about a recent payment disappearing from the accepted chain. 
 
 When honest miners see two valid histories, [proof of work](../../blockchain-basics/proof-of-work-pow/en.md) gives them a way to choose the one with more accumulated work. A majority can exploit that choice to cause a [reorganization](../reorg-reorganization/en.md), but it still cannot produce a valid signature for somebody else's coins.
 
+<Work />
+
 ## What a majority of work can influence
 
 Bitcoin nodes compare histories that satisfy the validity rules. A participant with sustained majority mining power can make its valid branch grow faster on average and can exclude transactions from the blocks it produces. It still needs authorized spends and cannot make independently verifying nodes accept excess issuance.

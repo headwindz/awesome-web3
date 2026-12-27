@@ -9,6 +9,8 @@ A gallery shows the right owner but a blank thumbnail. Its request for the owner
 
 A token URI may return a name, image reference, and traits. If it points to [IPFS](../../networks-scaling/ipfs-interplanetary-file-system/en.md), a content identifier can make changes detectable. The rules for changing the URI and retaining access to referenced files matter independently.
 
+<Gallery />
+
 ## From token ID to display data
 
 A collection contract can expose a URI for an item. Applications fetch the referenced data for its name, image, and traits. Some contracts return data directly, while others reference an HTTP server or content-addressed file. The URI format and application cache affect what users see.

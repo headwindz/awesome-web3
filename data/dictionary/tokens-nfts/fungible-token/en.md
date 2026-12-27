@@ -8,6 +8,8 @@ A game credits you three gold coins and later five more. When you spend two, the
 
 In a fungible token contract, one unit of a given asset is interchangeable with another unit of the same asset. Quantities matter to the owner, while the identity of each unit generally does not. An [NFT](../nft-non-fungible-token/en.md) instead tracks individually identified tokens.
 
+<Inventory />
+
 ## Equal quantities within a ledger
 
 A fungible token balance counts interchangeable units under one contract or protocol. A holder can receive five units, send two, and retain three without selecting individual token IDs. Wallet display precision can translate the underlying integer into a more readable amount.

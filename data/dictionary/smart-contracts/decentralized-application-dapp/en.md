@@ -8,6 +8,8 @@ A voting website goes offline midway through a poll. If the contract accepts vot
 
 A dApp can combine a website, a wallet, and a [smart contract](../smart-contract/en.md). Its website may still be hosted by one operator, while the contract can be called independently. Decentralization depends on which part of the system you examine.
 
+<VoteView />
+
 ## Which parts run where
 
 A dApp can serve its website conventionally while storing some state or executing important rules on a blockchain. The wallet provides authorization and a node connection carries requests. An independent interface may be able to reach the same contract if its interaction rules and deployment are known.

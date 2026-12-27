@@ -8,6 +8,8 @@ Suppose five shipping companies run a ledger. A sixth can read every delivery re
 
 A proof-of-authority network can restrict block production to known operators selected under its rules. Its trust assumptions depend on how those [validators](../validator/en.md) are chosen and replaced and how much agreement is needed to finalize blocks.
 
+<Authority />
+
 ## An approved signing set
 
 Imagine a consortium whose participating organizations each run a block producer. Nodes know the authorized identities and check signed blocks against that set. A new organization needs approval through whatever governance rule manages membership. Because the network already knows which parties can sign, it can coordinate block production without requiring an open competition for hashing capacity.

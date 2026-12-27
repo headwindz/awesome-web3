@@ -7,6 +7,8 @@ aliases: ["Token URI","Metadata URI"]
 
 画廊能正确显示持有人，缩略图却是空白。归属记录已经查到了，出问题的可能是描述文件，也可能是文件指向的图片。
 
+<Gallery />
+
 ## 从编号追到图片
 
 应用先按合约和编号找到描述文件的位置，再读取其中的名称、属性和图片链接。如果链接使用 [IPFS](../../networks-scaling/ipfs-interplanetary-file-system/zh.md)，还需要有节点能提供对应内容。

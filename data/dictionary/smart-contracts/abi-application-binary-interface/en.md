@@ -8,6 +8,8 @@ A wallet turns a string of bytes into “transfer 25 units to Lin.” The contra
 
 Imagine a wallet displaying a token transfer form. It uses the ABI to turn the recipient and amount into [calldata](../calldata/en.md), then uses the event schema to interpret the resulting [log](../event-log/en.md). The ABI describes the interface, while the deployed bytecode determines what the contract actually does.
 
+<Decode />
+
 ## Decoding needs the right schema
 
 Explorers use an ABI to interpret calldata, return values, and logs. A wrong or missing ABI can obscure what a transaction requested. Verify the contract address, network, and implementation if a proxy is involved. A readable decoded call describes fields rather than guaranteeing successful execution.

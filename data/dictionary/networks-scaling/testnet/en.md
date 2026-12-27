@@ -8,6 +8,8 @@ A developer gives a hundred testers practice coins and resets the game. A test n
 
 A testnet lets developers try contract deployments and transactions with separate funds and state. It can reveal how an app interacts with a live network, while congestion and usage can look different from [mainnet](../mainnet/en.md).
 
+<Network />
+
 ## What a test network can prove
 
 A developer can deploy a contract, call it with test funds, and inspect receipts using similar tooling to production. This checks integration details such as signing, chain configuration, and decoding. The application can experiment without using its production balances.

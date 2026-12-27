@@ -8,6 +8,8 @@ A club publishes a verification key. Members can check a signed notice themselve
 
 A signature verifier uses a public key to check that the signer controlled the corresponding private key. Many chains derive an [address](../address/en.md) from a public key or related data, so the two values are connected but can use different formats.
 
+<Verify />
+
 ## What verification proves
 
 Given a message and signature, a verifier uses the public key to check whether the matching signing key authorized that data. The network can perform the check without receiving the private key. This is how many blockchains allow many independent nodes to check the same payment authorization.

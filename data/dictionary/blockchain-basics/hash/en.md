@@ -8,6 +8,8 @@ Download the same document twice and compare its hashes. Even an invisible extra
 
 A small change to the input produces a different digest with high probability. A node can recompute a [block](../block/en.md) hash to verify a reference, while a hash alone generally cannot recover the data it represents.
 
+<Digest />
+
 ## Commitment and verification
 
 A publisher can share a file separately from its digest. After downloading, you can run the same hash function on your copy and compare the result with the expected digest. This catches accidental changes and makes deliberate substitution hard when the expected digest comes from a trusted source. Replacing both the file and the published digest would bypass that comparison.

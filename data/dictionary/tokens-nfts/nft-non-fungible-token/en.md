@@ -8,6 +8,8 @@ Two tickets cost the same but admit you to different seats. Returning ticket 12 
 
 A collector can verify which address owns an NFT by reading its contract and ID. Its artwork may be referenced through [NFT metadata](../nft-metadata/en.md), and copyright or licensing follows the project's legal terms rather than the ownership field alone.
 
+<Inventory />
+
 ## What the contract tracks
 
 The ledger identifies an NFT through its network, contract, and ID. Transferring it changes the recorded owner. The metadata can point to an image, a ticket, or another identifier. What an application does for the owner depends on the system that recognizes the token.

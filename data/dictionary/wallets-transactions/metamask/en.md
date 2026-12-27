@@ -8,6 +8,8 @@ You import an existing account into MetaMask. Its past transfers appear without 
 
 MetaMask can ask a website which network and account it wants to use, then present signing requests to the user. Its interface helps manage the account, while the underlying authority depends on the [private key](../private-key/en.md) or signing device.
 
+<Network />
+
 ## The wallet's role in an application
 
 A website can ask the wallet to share a selected address, request a transaction, or ask for a message signature. The wallet mediates these requests and displays information about what it has been asked to authorize. A network provider supplies blockchain data and can broadcast the result once the user confirms.

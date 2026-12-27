@@ -9,6 +9,8 @@ A vault keeps the same address after a bug fix. Its proxy can retain deposit rec
 
 A proxy can keep its address and storage while using an implementation that can change. Governance, a [timelock](../../governance/timelock/en.md), or an admin may control upgrades, and new code must interpret existing storage correctly.
 
+<ProxyLab />
+
 ## An address can point to changing logic
 
 A proxy forwards calls to an implementation under a defined pattern. Many designs use delegate calls so the implementation operates on the proxy's state. Updating the implementation can preserve the address users already know and change the code that interprets its stored data.

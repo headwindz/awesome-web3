@@ -9,6 +9,8 @@ A wallet can show both ETH and WETH as separate rows. To read the first balance 
 
 A chain's native coin can exist from genesis or be issued under protocol rules. An [ERC-20](../erc-20/en.md) token is tracked by a contract, even if it represents the native coin of another network.
 
+<Coin />
+
 ## Where a native balance lives
 
 A native asset belongs to the chain's own accounting rules. ETH on Ethereum is tracked at account level, while ERC-20 balances are tracked by token contracts. Bitcoin tracks its native asset through transaction outputs. The ledger model determines which queries reveal the balance.

@@ -8,6 +8,8 @@ A game closes its website. You can still see your item in a public contract, but
 
 A Web3 application may let a user connect a [wallet](../../wallets-transactions/wallet/en.md) and interact with a public contract while still relying on conventional web hosting and databases. The term covers projects with very different levels of user control.
 
+<GameView />
+
 ## Following one action through the stack
 
 Consider a marketplace that reads a token balance from a blockchain. The site serves the interface, a node provides chain data, the wallet shows the action for review, and a smart contract executes the action if it passes the rules. Each component controls a different part of the experience. The site can go offline even when the balance and contract still exist.

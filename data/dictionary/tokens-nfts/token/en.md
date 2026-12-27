@@ -8,6 +8,8 @@ A café issues ten digital stamps. Its contract can record who holds them, while
 
 An application's token can represent voting power, a collectible, or a balance transferable between users. By comparison, a [native coin](../native-coin-native-asset/en.md) is accounted for directly by the network itself and often pays transaction fees.
 
+<Claim />
+
 ## What is being recorded
 
 A contract can record balances for interchangeable units or ownership for distinct items. A protocol can also assign native assets directly in its own state. In each case, applications read the relevant record and use the rules for transferring or exercising the asset's permissions.

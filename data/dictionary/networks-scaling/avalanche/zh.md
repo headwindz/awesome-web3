@@ -6,6 +6,8 @@ definition: "Avalanche 由多条区块链组成。其中的 C 链能运行兼容
 
 用户在 Avalanche 的 C 链看到 AVAX，切到 P 链却找不到同一笔余额。两条链用的资产同名，账却是分开记的。
 
+<Avax />
+
 ## 同一网络里的不同分工
 
 Avalanche 主网络中，C 链支持[以太坊虚拟机](../../smart-contracts/evm-ethereum-virtual-machine/zh.md)，可以运行兼容的智能合约。P 链则负责验证者和质押等事务。

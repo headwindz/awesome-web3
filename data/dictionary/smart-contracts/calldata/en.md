@@ -9,6 +9,8 @@ A call sends zero ETH, yet 50 tokens move. The instructions naming the recipient
 
 The input to an EVM contract call can contain an encoded function selector and arguments. The [ABI](../abi-application-binary-interface/en.md) tells clients how to interpret those bytes. Calldata is read-only input during execution, whereas storage persists contract state.
 
+<Decode />
+
 ## How instructions reach a contract
 
 An Ethereum transaction's data field can contain a function selector followed by ABI-encoded arguments. During a call, the EVM exposes those bytes as read-only input. A router can inspect the arguments and call other contracts to carry out the requested action.

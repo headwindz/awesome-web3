@@ -8,6 +8,8 @@ A domain works in one wallet but another rejects it. The second app may lack sup
 
 A wallet must support the domain's resolution system to turn the name into an [address](../address/en.md). The domains a user can resolve, and where their records are managed, depend on the namespace and integration.
 
+<Resolve />
+
 ## Resolution depends on application support
 
 A blockchain naming service can associate a human-readable name with one or more records. A supporting wallet interprets the relevant record for the asset or chain selected in the payment flow. The transaction still goes to the resolved network address, so the name serves as a lookup step before signing.

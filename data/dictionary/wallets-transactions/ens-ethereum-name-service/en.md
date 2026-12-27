@@ -8,6 +8,8 @@ A friend changes the address linked to their ENS name. Your old receipt still sh
 
 A wallet resolving an ENS name looks up its configured record, such as the receiving [address](../address/en.md). Control of the name and the destination it points to are separate, so changing the address record can redirect future payments made using that name.
 
+<Resolve />
+
 ## From a name to a destination
 
 An application that supports ENS looks up the relevant resolver and asks for the requested record. A name can store records for addresses or other information, and its owner can change them. If you pay an ENS name, inspect the resolved destination in the wallet because the address is what the transaction ultimately uses.

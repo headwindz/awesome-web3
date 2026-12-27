@@ -7,6 +7,8 @@ aliases: ["RWA","Tokenized Real-World Asset"]
 
 一枚代币对应一张咖啡仓单。转手后究竟能得到什么？先看代币如何对应仓单，再看仓库凭什么向持单人交货。
 
+<Coffee />
+
 ## 链上记录如何对应实物
 
 [智能合约](../../smart-contracts/smart-contract/zh.md)可以更新持有人，仓库则负责保管咖啡。两份记录靠发行条款、登记流程和提货规则接起来。

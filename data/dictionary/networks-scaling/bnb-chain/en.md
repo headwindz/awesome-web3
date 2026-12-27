@@ -8,6 +8,8 @@ A wallet shows a token on BNB Smart Chain and ETH on Ethereum. To understand a f
 
 An EVM application can reuse much of its code on BNB Smart Chain, but its balances and deployed contracts are separate from Ethereum's. The wallet chooses the network using its [chain ID](../chain-id/en.md), and users normally pay execution fees in BNB.
 
+<Network />
+
 ## Reading a BNB Smart Chain transaction
 
 BNB Smart Chain uses Ethereum-style addresses and smart contract interfaces. A compatible wallet can add the network, select it, and sign transactions for it. Its contracts and balances belong to BNB Smart Chain, so an Ethereum explorer or Ethereum token address cannot establish the result there.

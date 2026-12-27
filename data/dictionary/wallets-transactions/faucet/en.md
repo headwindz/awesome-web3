@@ -8,6 +8,8 @@ A test wallet has tokens but cannot transfer them because it lacks the test netw
 
 A developer can request test ETH from a faucet to try a deployment on a [testnet](../../networks-scaling/testnet/en.md). The funds pay fees in that test environment. A request limit helps prevent one person from draining the faucet.
 
+<Network />
+
 ## Why developers need test balances
 
 A testnet app still needs users to submit transactions, and those transactions can require fees denominated in the network's test token. A faucet sends a small amount to an address so a developer can deploy a contract or try a wallet flow. The tokens arrive on the test network and appear when the wallet is connected to that network.

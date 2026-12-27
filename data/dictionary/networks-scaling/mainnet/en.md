@@ -8,6 +8,8 @@ A rehearsal deployment and a live deployment use identical code. The first sale 
 
 A wallet can display the same account address on a mainnet and a [testnet](../testnet/en.md). The networks track balances independently. A payment with economic value must be sent on the network the recipient actually uses.
 
+<Network />
+
 ## Identifying the live environment
 
 Mainnet is the production network whose transactions and balances applications treat as real for that chain. A test network may use similar software and the same address format, while keeping separate accounts and state. Selecting the wrong network changes where a transaction can be included.

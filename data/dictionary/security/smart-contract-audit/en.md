@@ -8,6 +8,8 @@ An audit lists a code revision. The app has since upgraded. To see which finding
 
 An audit report applies to a stated code version and scope. An [upgradeable contract](../../smart-contracts/upgradeable-contract-proxy/en.md) can later run different code, and integrations or admin configuration may change the deployed system's risk even after reviewers finish.
 
+<ProxyLab />
+
 ## What the report covers
 
 An audit typically identifies the source version, components reviewed, and assumptions about external dependencies. Findings describe issues observed under that scope. A review of one contract version does not establish whether later code, changed configurations, or connected contracts share the same properties.

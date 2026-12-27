@@ -9,6 +9,8 @@ Two transfers send the same amount to the same person a minute apart. Their tran
 
 Two copies of the same signed transaction usually produce the same identifier on the same chain. To see whether it completed, use the hash to look up its [receipt](../transaction-receipt/en.md) or inclusion status on the intended network.
 
+<Receipt />
+
 ## What the identifier can track
 
 A wallet can compute or return a hash as soon as it has the relevant transaction data. You can use that hash to search an explorer for the right network. A result can move from pending to included. Ethereum users can then inspect the receipt to see execution status, which a hash alone cannot establish.

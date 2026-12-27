@@ -8,6 +8,8 @@ A game wants 500 identical potions and a unique crown. One ERC-1155 contract can
 
 A game could use token ID 1 for thousands of identical potions and ID 2 for a single trophy in the same contract. ERC-1155 supports that mix and can move multiple IDs in one call, whereas [ERC-721](../erc-721/en.md) records one owner per individual token ID.
 
+<Inventory />
+
 ## One contract can manage many token types
 
 A game can represent stackable resources and individually issued items using different IDs in the same contract. An address can hold a quantity for each ID. The contract can process batch transfers, allowing several items to move within one call.

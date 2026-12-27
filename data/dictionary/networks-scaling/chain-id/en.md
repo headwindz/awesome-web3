@@ -9,6 +9,8 @@ The same address can appear on two networks. A wallet preparing an Ethereum tran
 
 Two EVM networks can use the same address format, but distinct chain IDs let transaction signatures be bound to the intended network. Check the chain ID when configuring a [wallet](../../wallets-transactions/wallet/en.md) or RPC connection.
 
+<Network />
+
 ## Why the number is signed
 
 An EVM transaction can include a chain ID so the authorization is bound to that network's identifier under the transaction rules. A wallet uses the selected chain when forming the signed request. A matching address on a second chain still belongs to that chain's separate state.

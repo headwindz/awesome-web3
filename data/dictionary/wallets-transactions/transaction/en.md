@@ -9,6 +9,8 @@ A wallet displays “sent” as soon as it broadcasts a request. To learn whethe
 
 A [digital signature](../digital-signature/en.md) lets the network check authorization, and the transaction payload specifies the requested change. Inclusion records the attempt, while a receipt can distinguish a successful execution from one that failed.
 
+<Receipt />
+
 ## Authorization, inclusion, and result
 
 An Ethereum transaction carries fields such as sender authorization, a nonce, a gas budget, and a destination. Broadcast makes it available to the network. Inclusion establishes its position in a block, then execution can either apply the intended changes or fail under the contract's rules. A receipt records which occurred.

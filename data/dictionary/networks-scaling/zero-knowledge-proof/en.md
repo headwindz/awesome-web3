@@ -8,6 +8,8 @@ Imagine proving that a ticket belongs to the set of valid tickets while keeping 
 
 A zero-knowledge proof can establish a claim, such as knowledge of a value satisfying a rule, while hiding the secret used to prove it. [Validity rollups](../zk-rollup-validity-rollup/en.md) use proofs to establish correct execution, but the rollup can still publish transaction data.
 
+<Ticket />
+
 ## What a proof can establish
 
 Picture a verifier checking a statement about a computation using specified public inputs. A prover supplies a proof and can keep the private witness hidden in a zero-knowledge scheme. The verifier learns that the defined statement holds, subject to the proof system's assumptions.

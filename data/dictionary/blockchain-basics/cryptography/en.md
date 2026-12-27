@@ -8,6 +8,8 @@ A public receipt can reveal the amount while letting strangers check who authori
 
 A [hash](../hash/en.md) helps detect whether data changed. A digital signature helps verify that an instruction was authorized by the holder of a corresponding private key. These tools answer different questions and can both operate on public data.
 
+<Verify />
+
 ## What a recipient can verify
 
 A Bitcoin payment references an earlier output and provides evidence that it can spend it. Where the output requires a signature, nodes verify that signature against the authorized public key and the relevant transaction data. Changing data covered by the signature causes the check to fail. The transaction can circulate publicly while the signing key stays with its holder.

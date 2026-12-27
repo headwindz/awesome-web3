@@ -9,6 +9,8 @@ A restored wallet shows the first account but misses the second. Compatible wall
 
 An HD wallet derives a tree of keys from one seed. When importing a [seed phrase](../seed-phrase/en.md) into another app, the app must use the same derivation path to recreate the addresses a user expects to see.
 
+<Restore />
+
 ## A tree of keys from one backup
 
 A hierarchical deterministic wallet starts with shared root material and derives child keys using defined paths. It can generate a new receive address without requiring a fresh recovery backup for each address. Compatible software can derive those same addresses later if it has the required secret material and follows the same paths.

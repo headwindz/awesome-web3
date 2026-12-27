@@ -8,6 +8,8 @@ A phone breaks and the replacement has a different unlock code. A compatible wal
 
 A wallet can derive many keys and addresses from the same recovery phrase. Restoring it in a compatible [HD wallet](../hd-wallet/en.md) can recreate those accounts, although the derivation paths and any extra passphrase must match.
 
+<Restore />
+
 ## Restoring accounts from a backup
 
 A compatible wallet can use the recovery words and any required passphrase to derive its keys again. Account paths and wallet conventions determine which addresses it shows. If the first visible address differs after restoration, the wallet may be using another derivation path or account index, even when the words are correct.

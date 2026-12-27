@@ -8,6 +8,8 @@ Move a photo to another server without changing its IPFS data and its content id
 
 If a file changes, its IPFS content identifier generally changes too. The identifier tells a client what content to verify, but a peer still has to serve it. This matters when [NFT metadata](../../tokens-nfts/nft-metadata/en.md) points to IPFS and the underlying files need to remain retrievable.
 
+<Gallery />
+
 ## Why an identifier follows the content
 
 With a content identifier, a client can request matching bytes from a peer or through a gateway. A change to the content generally changes the identifier. That makes the identifier useful when a publisher wants readers to verify they retrieved the intended file regardless of which peer supplied it.

@@ -8,6 +8,8 @@ A friend knows your address and sends you money. Spending it requires a separate
 
 A wallet uses a private key to produce a [digital signature](../digital-signature/en.md), which others can verify without learning the key. Anyone who gains control of that key can generally authorize the same actions as its original holder.
 
+<Verify />
+
 ## What stays with the signer
 
 When a wallet signs a payment, the network receives the transaction and signature. Verifiers can check authorization using public information. The signing key stays on the device or in the custody system. This split allows a person to authorize a transfer without handing peers the ability to sign future transfers.

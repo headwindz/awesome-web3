@@ -17,7 +17,9 @@ Leave the first month's interest in the account. How much more will you earn by 
 
 Use one demo per article when changing an input reveals a threshold, comparison or causal relationship. Put it next to the example and keep the explanation understandable without the control. Use plain prose for definitions that need no experiment.
 
-Choose a component from [experiment-data.ts](../app/dictionary/experiment-data.ts) or add a named case there with bilingual labels, assumptions and feedback. The supported syntax is a standalone self-closing tag without props. Keep imports, expressions and executable logic out of the content. The numbered steps and source list retain their existing formats.
+For a nonnumeric interaction, register its bilingual title in [lab-titles.ts](../app/dictionary/lab-titles.ts) and its client component in [concept-lab.tsx](../app/dictionary/concept-lab.tsx). Use shared state for both locales and keep all examples local.
+
+For numerical experiments, choose a component from [experiment-data.ts](../app/dictionary/experiment-data.ts) or add a named case there with bilingual labels, assumptions and feedback. The supported syntax is a standalone self-closing tag without props. Keep imports, expressions and executable logic out of the content. The numbered steps and source list retain their existing formats.
 
 Match the interaction to the question. Use a sequence for message delivery, a choice of execution order for competing payments, a seat map for votes, or a curve for changing rates. Use the default paired bars for a direct comparison. Register custom controls in [experiment-controls.tsx](../app/dictionary/experiment-controls.tsx). For actions such as submitting a permit or publishing a report, see [scenarios.tsx](../app/dictionary/scenarios.tsx). Distinguish editing the input from applying it, and check that Reset restores both. Keep the numerical results in the shared readings so both languages show the same outcome.
 

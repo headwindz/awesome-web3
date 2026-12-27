@@ -8,6 +8,8 @@ Two messages carry the same wall-clock time. If one was recorded earlier in Sola
 
 Proof of History gives Solana a verifiable sequence by repeatedly hashing and inserting event references into that sequence. This helps order events, while [validators](../validator/en.md) still vote under the consensus rules to agree on the accepted chain.
 
+<Sequence />
+
 ## Establishing an ordering reference
 
 A sequential hash computation feeds each result into the next step. Inserting a reference to an event at a step ties it to a position in that sequence. Later, validators can check the recorded sequence and see which event was inserted earlier. The clock gives participants a common reference for ordering protocol work.

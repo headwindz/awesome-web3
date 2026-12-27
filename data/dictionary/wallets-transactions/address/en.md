@@ -8,6 +8,8 @@ A friend sends the same address twice, once for Ethereum and once for a rollup. 
 
 An address tells a chain where to credit funds or which contract to call. Identical-looking addresses can appear on networks with separate state, so the network matters as well. Knowing an address is public information and grants no ability to create a [digital signature](../digital-signature/en.md) for it.
 
+<Network />
+
 ## Where a payment goes
 
 On Ethereum, a wallet shows a destination address together with a selected network. The address identifies an account on that network. The same string can correspond to separate balances on two chains. For a token transfer, the token's contract keeps the balance record, so the sending network and contract identify which version of the asset is being moved.

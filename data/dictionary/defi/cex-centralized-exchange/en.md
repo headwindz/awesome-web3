@@ -8,6 +8,8 @@ You buy half a coin and see the balance immediately. The exchange can update two
 
 A trade on a CEX can update the exchange's internal balances without a public onchain transaction. A withdrawal to a [wallet](../../wallets-transactions/wallet/en.md) usually crosses that boundary, so an exchange trade ID and an onchain transaction hash identify different records.
 
+<Custody />
+
 ## Trading on the operator's ledger
 
 An exchange may credit a cryptocurrency deposit after a confirmation policy is met. Orders then match on the operator's systems, which update customer balances. A trade can change your balance immediately without producing an onchain transaction for each match. A withdrawal asks the operator to send funds to an external address.

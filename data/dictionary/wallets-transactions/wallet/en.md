@@ -8,6 +8,8 @@ Two wallet apps show the same 3 ETH after you restore an account. You still have
 
 A wallet can display balances by reading the chain and authorize a transfer by signing data. The assets are recorded by the chain or token contract, while access depends on the wallet's keys or [contract rules](../smart-contract-wallet/en.md).
 
+<WalletView />
+
 ## A wallet manages authority over ledger entries
 
 A wallet checks chain data to calculate balances and uses a signer to authorize a requested operation. In Bitcoin, that balance reflects outputs it can spend. On Ethereum, balances may come from native account state or from token contracts. An interface can display all three without keeping copies of the assets inside the application.

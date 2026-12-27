@@ -8,6 +8,8 @@ An offline signer sits in a drawer while an online app shows a new deposit. Rece
 
 A hardware signing device can keep a [private key](../private-key/en.md) isolated while a connected app prepares the transaction. The device signs the data it is shown. Isolation protects the key, while reviewing the recipient and amount protects against signing the wrong instruction.
 
+<Signer />
+
 ## Keeping signing separate from networking
 
 A cold setup can construct a transaction on a connected computer and carry the unsigned data to an offline device. The offline device shows the fields it can interpret and signs after authorization. Only the signed transaction returns to the online computer for broadcasting. This reduces the number of systems that handle the private key.

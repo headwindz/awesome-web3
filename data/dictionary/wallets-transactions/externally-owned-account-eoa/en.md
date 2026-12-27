@@ -9,6 +9,8 @@ A wallet app disappears from your phone. If you can restore the same signing key
 
 An EOA authorizes transactions through a [private key](../private-key/en.md). Ethereum supports ways for EOAs to delegate executable behavior, so the practical behavior of an account can depend on additional rules it has authorized.
 
+<Verify />
+
 ## What starts an account transaction
 
 An externally owned account can submit an Ethereum transaction authorized by its signing key. The protocol checks fields such as the signature and nonce before it can execute. A contract account normally acts when code executes in response to a call. Both use address strings, so the address format itself does not explain how the account acts.

@@ -8,6 +8,8 @@ A Solana wallet holds the same token in two accounts. The accounts have differen
 
 On Solana, a mint account identifies a token and records settings such as decimals and mint authority. Separate token accounts hold balances for owners, and a [Solana program](../../smart-contracts/solana-program/en.md) applies the token rules when a transaction requests a transfer.
 
+<Accounts />
+
 ## Why authorities and extensions matter
 
 A mint can have authorities that control issuance or freezing. Token program versions and extensions can add behavior that applications need to handle. Check the mint address and the program before comparing balances or deciding how a transfer will work.

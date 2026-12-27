@@ -1,3 +1,4 @@
+import { labTitles, isLab } from './lab-titles.ts'
 import assert from 'node:assert/strict'
 import { globSync, readFileSync } from 'node:fs'
 import test from 'node:test'
@@ -13,7 +14,12 @@ test('paired articles use the same experiment and numerical readings', () => {
     if (name) demos.add(name)
   }
   assert.ok(demos.size)
+  for (const [name, [en, zh]] of Object.entries(labTitles)) {
+    assert.ok(demos.has(name), name)
+    assert.notEqual(en, zh, name)
+  }
   for (const name of demos) {
+    if (isLab(name)) continue
     const en = getExperiment(name, 'en')
     const zh = getExperiment(name, 'zh-CN')
     assert.ok(en.readings.length > 1 && en.readings[en.initial], name)

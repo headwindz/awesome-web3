@@ -8,6 +8,8 @@ A validator misses a vote during a power cut. Another signs conflicting votes. E
 
 A slashing rule can penalize specified behavior such as conflicting votes. The protocol may handle ordinary downtime through smaller penalties or missed rewards. A delegator's exposure depends on the network's [staking](../../blockchain-basics/staking/en.md) rules.
 
+<Votes />
+
 ## When a penalty requires evidence
 
 A proof-of-stake protocol can specify particular conflicting messages as slashable offenses. If valid signed evidence is included, the protocol applies the penalty defined by its rules. Ordinary downtime may reduce rewards or cause separate penalties, depending on the chain.

@@ -8,6 +8,8 @@ A guide says “deploy on Polygon.” Before looking up a contract, identify the
 
 Polygon PoS and other Polygon-associated networks can have separate transaction histories and security models. A wallet user should check which network is selected and which [bridge](../bridge/en.md) route a transfer uses.
 
+<Network />
+
 ## One brand can refer to several networks
 
 Polygon PoS and Polygon-based rollup deployments have different protocols and settlement arrangements. Similar wallet tooling or branding does not merge their account histories. Use the chain name and identifier when checking a token balance or deployment.

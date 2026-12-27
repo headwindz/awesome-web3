@@ -8,6 +8,8 @@ An Avalanche user sees AVAX on the C-Chain and looks for the same funds on the P
 
 Avalanche supports networks with different rules. Its C-Chain runs [EVM](../../smart-contracts/evm-ethereum-virtual-machine/en.md) contracts, which lets Ethereum-style applications use familiar interfaces. A wallet still needs the correct network for the asset it holds, even if the receiving address looks identical.
 
+<Avax />
+
 ## Which network handles the transaction
 
 Avalanche's C-Chain runs an Ethereum-compatible execution environment. Other Avalanche chains can serve different protocol functions or application needs. A wallet connected to the C-Chain reads its accounts and fees from that chain, even when it uses the same address format as an Ethereum wallet.

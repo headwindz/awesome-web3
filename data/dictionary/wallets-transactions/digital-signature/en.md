@@ -9,6 +9,8 @@ A signed instruction says “pay Lin 5.” Replace 5 with 50 and the original si
 
 A signer authorizes the message that was actually encoded. A wallet can verify a signature against a [public key](../public-key/en.md) without seeing the secret key. Reviewing message contents matters because a valid signature can still approve an unintended action.
 
+<Verify />
+
 ## The signature is specific to data
 
 A wallet signs a representation of a transaction or message. A verifier checks the signature against that data and a key associated with the signer. Altering a covered field, such as the destination, invalidates the check. Systems define exactly which fields are covered, so the meaning comes from the format being signed as well as the cryptography.

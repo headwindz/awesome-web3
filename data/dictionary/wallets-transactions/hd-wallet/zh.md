@@ -7,6 +7,8 @@ aliases: ["Hierarchical Deterministic Wallet","Derivation Path"]
 
 恢复钱包后只看到第一个账户，第二个去哪了？一份备份可以派生许多账户，软件还得沿相同编号的分支去找。
 
+<Restore />
+
 ## 一份备份如何生成多个账户
 
 钱包从[助记词](../seed-phrase/zh.md)和可能使用的附加口令得到种子，再按派生路径逐层生成密钥。路径里的编号决定沿哪一条分支走到具体账户。

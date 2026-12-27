@@ -8,6 +8,8 @@ Imagine an operator stops sharing payment records. In a Plasma system, the last 
 
 A Plasma system posts commitments to a base chain while keeping many transactions outside it. Users need to detect invalid behavior and may have to use an exit mechanism. [Data availability](../data-availability/en.md) matters because missing transaction data makes it harder to demonstrate rightful ownership during an exit.
 
+<ExitLab />
+
 ## Why historical designs centered on exits
 
 A Plasma child chain can post commitments to Ethereum while much of its transaction data stays with the operator or users. If a dishonest or unavailable operator causes trouble, users rely on an exit mechanism and their evidence to recover assets.

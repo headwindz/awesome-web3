@@ -8,6 +8,8 @@ Your phone signs a payment while connected to the internet. Locking the app betw
 
 A hot wallet can sign promptly because its signing keys are available to a connected device or service. That convenience also gives malicious software or a compromised session more opportunities to reach the signer than in a [cold wallet](../cold-wallet/en.md) setup.
 
+<Signer />
+
 ## Why the signer stays online
 
 A phone wallet or browser extension often keeps a signer ready to approve transactions while the rest of the device is connected to the internet. That makes routine interactions convenient. It also means software on the device can influence what the person sees or try to reach the signing environment.

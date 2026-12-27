@@ -8,6 +8,8 @@ A Solana game needs one score account per player. Using the player’s address a
 
 A program derives a PDA from seeds and its program ID, such as a user's address and an application-specific label. The resulting [address](../../wallets-transactions/address/en.md) has no corresponding private key, and the runtime lets the program authorize actions for it under defined rules.
 
+<Pda />
+
 ## Deriving a deterministic address
 
 A Solana program can use seeds and its program ID to derive an address that lies off the signing-key curve. The derivation can be repeated by anyone, allowing applications to locate state associated with a known user or purpose. A bump helps find a valid result for the derivation.

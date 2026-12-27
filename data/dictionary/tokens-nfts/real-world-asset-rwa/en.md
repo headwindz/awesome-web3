@@ -9,6 +9,8 @@ A token tracks a warehouse receipt for coffee. To understand what a transfer del
 
 A token can refer to a treasury bill or another offchain asset, but custody and legal documents determine the holder's actual claim. The [smart contract](../../smart-contracts/smart-contract/en.md) can track who owns the token, while those arrangements determine who can redeem it.
 
+<Coffee />
+
 ## How an external claim is represented
 
 A token can point to an interest in securities, invoices, or another offchain asset. Custodians or legal entities can hold the underlying property. They define which token holders are recognized and how income, transfers, or redemption are processed.

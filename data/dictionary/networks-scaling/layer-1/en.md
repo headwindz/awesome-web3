@@ -8,6 +8,8 @@ A payment app disappears. If the transfer settled directly on a base chain, anot
 
 An L1 defines the rules that its nodes use to validate and settle transactions. An application that moves execution into a [layer 2](../layer-2/en.md) still needs a way to use the base chain for settlement or dispute resolution.
 
+<WalletView />
+
 ## The layer that settles its own state
 
 Ethereum and Bitcoin are Layer 1 networks because their protocol and participants determine which base-chain transactions settle. A system built above a base chain can choose which functions to inherit from it. Some use the base chain to check proofs or resolve disputes over state updates.

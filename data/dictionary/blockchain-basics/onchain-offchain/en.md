@@ -9,6 +9,8 @@ A ticket site changes your display name instantly but asks for a signature to tr
 
 An exchange can match an order in an offchain database, then use an [onchain transaction](../../wallets-transactions/transaction/en.md) when funds are withdrawn. Keeping work offchain can improve speed or cost, while later settlement still depends on how the system proves the result.
 
+<GameView />
+
 ## Tracing where the evidence lives
 
 Suppose an application matches orders on its server and settles the final transfers in a smart contract. The server can process matching quickly, while anyone can inspect the transfers on the chain. A transaction record may still leave the original order history or the reason a trade was matched available only through the operator.

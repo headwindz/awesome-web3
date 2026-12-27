@@ -7,6 +7,8 @@ aliases: ["Blob","EIP-4844"]
 
 You can still find a [rollup](../rollup/en.md) transaction on Ethereum months after your node stops serving the batch it carried. The transaction and the batch bytes have different lifetimes.
 
+<BlobLab />
+
 ## What a contract can see
 
 With ordinary calldata, the receiving contract can read the input bytes as it runs. With a blob, the contract can use the BLOBHASH instruction to read a versioned hash that refers to the data. The full payload travels separately. A rollup node downloads it to reconstruct the batch.

@@ -6,6 +6,8 @@ definition: "Polygon 是一组区块链技术。其中的 Polygon PoS 由自己�
 
 教程写着“部署到 Polygon”，查合约前先弄清它指哪张网络。Polygon PoS 和 Polygon zkEVM 各有自己的历史，交易结算方式也不同。
 
+<Network />
+
 ## 先把网络全名写清楚
 
 Polygon 这个名字可以指一组扩容技术。阅读旧教程时，找出它列出的链 ID、区块浏览器和部署地址，才能判断示例适用于哪个环境。

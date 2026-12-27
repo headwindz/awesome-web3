@@ -8,6 +8,8 @@ An artist writes rules for drawing a forest. One seed places a tree beside a lak
 
 A generative collection can use a seed to select colors, shapes, or rules each time an artwork is produced. An [NFT](../nft-non-fungible-token/en.md) project may store the seed or output onchain, but where the program and the artwork live depends on the project.
 
+<Forest />
+
 ## How a seed becomes a work
 
 A creator writes a program that maps an input seed to choices such as shapes, colors, or layout. A collection can derive a seed at issuance and use the same program to reproduce the result. The project decides how much variation the algorithm permits and how seeds are selected.

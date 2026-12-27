@@ -8,6 +8,8 @@ You reset an exchange password and regain access to your balance. The service ca
 
 With a custodial account, your login authorizes a request to the provider. The provider uses the [private key](../private-key/en.md) to authorize an onchain withdrawal. Account recovery and withdrawal availability therefore depend on that provider's processes.
 
+<Custody />
+
 ## Why a balance can move without an onchain transaction
 
 A custodian can credit two customers on its own ledger when they transfer value inside the service. The customer sees account entries while the custodian controls the keys used when money is deposited or withdrawn onchain. One public address can hold funds that the service accounts for on behalf of many customers.

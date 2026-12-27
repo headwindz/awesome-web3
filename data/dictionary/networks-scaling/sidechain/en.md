@@ -8,6 +8,8 @@ A sidechain stops producing blocks while its parent network runs normally. New p
 
 A sidechain validates its own blocks and can connect to another chain through a [bridge](../bridge/en.md). Moving assets to it can introduce reliance on its own validators and bridge rules even when it supports the same wallet or contract tooling as the base chain.
 
+<Sidechain />
+
 ## Separating consensus from connectivity
 
 A sidechain runs its own consensus and can connect to another chain through a bridge. Bridge contracts move or represent claims across the boundary. If the sidechain's validators accept a disputed history, the main chain does not automatically recalculate the sidechain's transactions.

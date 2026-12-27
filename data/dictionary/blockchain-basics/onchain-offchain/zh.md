@@ -7,6 +7,8 @@ aliases: ["Onchain","Offchain","On-chain","Off-chain"]
 
 票务网站改昵称马上生效，转让门票却要签名。昵称存在网站自己的数据库里，门票归谁则由链上合约记录。
 
+<GameView />
+
 ## 改错时该找谁
 
 要改昵称，可以请网站更新数据库。要转让门票，通常得由当前持有人授权一笔[交易](../../wallets-transactions/transaction/zh.md)，等网络把结果写入合约。

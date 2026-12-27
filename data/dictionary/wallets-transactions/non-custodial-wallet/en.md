@@ -8,6 +8,8 @@ A wallet company shuts down. A user with a compatible backup can still authorize
 
 When using a non-custodial wallet, recovery depends on the wallet's setup, such as a [seed phrase](../seed-phrase/en.md), a hardware signer, or smart contract recovery rules. The application can stop operating without necessarily removing the user's ability to access the account elsewhere.
 
+<WalletView />
+
 ## How to tell who can authorize an action
 
 A self-custody wallet puts the decisive signing authority with the user or the signers they designate. The interface can still use hosted services to display balances or broadcast. If the interface shuts down, continued access depends on whether the relevant keys or account recovery mechanism work with another way to reach the chain.
