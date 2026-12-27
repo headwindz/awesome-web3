@@ -8,6 +8,8 @@ Your wallet shows yesterday’s balance while a friend sees today’s payment. C
 
 One node may serve application requests, while another keeps the full chain and checks every new block. A [validator](../validator/en.md) has additional consensus duties, so a network can have nodes that verify and relay data without voting on blocks.
 
+<NodeLag />
+
 ## What a full node checks
 
 A full node can verify an incoming block from its peers against protocol rules and the state it has already checked. For a payment, that can include verifying the signature and checking that the inputs are still spendable. A remote wallet service can give you the result of its own checks, while operating a node lets you query software you control.

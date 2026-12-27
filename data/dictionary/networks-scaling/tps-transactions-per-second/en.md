@@ -8,6 +8,8 @@ A network records 6,000 transactions in one minute. That averages 100 TPS. It co
 
 To interpret a TPS figure, check the measurement interval and what the source counted as a [transaction](../../wallets-transactions/transaction/en.md). One transaction can bundle many app actions, and two networks may count different activity even when they report the same unit.
 
+<Throughput />
+
 ## Counting comparable work
 
 A throughput figure can count simple payments, contract calls, internal votes, or all submitted transactions depending on the source. A benchmark may use independent transactions that can run in parallel, while production workloads can contend for the same state. The numerator needs a definition.

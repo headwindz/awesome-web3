@@ -8,6 +8,8 @@ A central bank holds 100 in bonds. Ten mature and it buys only four in replaceme
 
 A central bank can allow bonds to mature without replacing them, shrinking its holdings over time. The effect on financing conditions depends on wider market conditions, and [quantitative easing](../qe-quantitative-easing/en.md) describes the opposite direction of balance-sheet policy.
 
+<BondRunoff />
+
 ## Runoff or sales
 
 A central bank can let securities mature without fully replacing them or actively sell holdings. Both paths can shrink the asset side of its balance sheet, and the liability changes depend on how payments flow through the financial system.

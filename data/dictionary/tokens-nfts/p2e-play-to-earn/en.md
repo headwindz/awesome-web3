@@ -8,6 +8,8 @@ A game awards ten tokens per match. If twice as many matches are played while sp
 
 A P2E game can reward play with a token or transferable item. Receiving it in a [wallet](../../wallets-transactions/wallet/en.md) makes transfer possible if the contract permits it, but market demand determines whether the reward can be exchanged at a meaningful price.
 
+<SupplyChange />
+
 ## How play becomes an in-game claim
 
 A game can grant a token or item for completing activities. If withdrawals and transfers are supported, a player may move that reward to a wallet or list it in a market. Fees, waiting periods, and the game's rules affect what can actually be realized.

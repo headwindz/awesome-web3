@@ -8,6 +8,8 @@ Two blocks name the same parent. Nodes can briefly disagree about which child to
 
 Two miners can create different valid blocks at the same height, creating a temporary fork. A [hard fork](../hard-fork/en.md) concerns incompatible validation rules. The same word describes both events, but their causes and consequences differ.
 
+<RuleChange />
+
 ## A branch can emerge during routine operation
 
 When two valid blocks extend the same parent, nodes can temporarily follow different tips. Their fork-choice rules may resolve the divergence as new blocks or votes arrive. This kind of fork can happen while everyone runs the same rules.

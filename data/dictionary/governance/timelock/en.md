@@ -9,6 +9,8 @@ A vote ends Monday but the action enters a 48-hour queue on Tuesday at noon. The
 
 A passed upgrade can be queued for execution after a delay. In an [upgradeable contract](../../smart-contracts/upgradeable-contract-proxy/en.md), that gives users time to inspect the pending change, though its protection depends on whether any administrator can bypass the queue.
 
+<QueueClock />
+
 ## From approval to execution
 
 After governance approves an action, a timelock can queue the exact calls for a defined delay. Once the delay expires, an authorized executor or any eligible caller can execute the queued operation, depending on the contract.

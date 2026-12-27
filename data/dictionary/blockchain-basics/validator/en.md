@@ -8,6 +8,8 @@ A validator can spend a round checking somebody else’s block. Its signed vote 
 
 A validator's duties can include proposing a block or voting on blocks received from others. Many participants run regular [nodes](../node/en.md) that independently check those blocks without holding validator duties.
 
+<StakeWeight />
+
 ## Proposals, attestations, and keys
 
 A validator selected to propose a block provides a candidate for the network. Other validators can attest to the chain they see, while ordinary nodes still check the block independently. A validator uses a signing key for these messages. Keeping that key safe matters because two live copies can produce conflicting signed messages if their software falls out of sync.

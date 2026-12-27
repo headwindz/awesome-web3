@@ -9,6 +9,8 @@ An issuer accepts 100 tokens and pays out 99 currency units after a one-unit fee
 
 Selling a stablecoin on a [DEX](../../defi/dex-decentralized-exchange/en.md) exchanges it with another market participant or pool. Redemption instead invokes an issuer's or protocol's rules to turn it into the referenced asset, subject to any minimums, checks, and fees.
 
+<PegGap />
+
 ## Following a token back to the backing asset
 
 Some contracts accept a token and release an underlying asset from reserve. An issuer can instead require an account, identity checks, and an offchain settlement process. Either path can return value to a holder, with terms set by the issuer or protocol.

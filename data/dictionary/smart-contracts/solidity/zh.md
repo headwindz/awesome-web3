@@ -6,6 +6,8 @@ definition: "Solidity 是编写智能合约的编程语言，编译器把源代�
 
 用 Solidity 的无符号整数把五张票均分给两队，每队得到两张。整数除法舍去小数，剩下那张怎么处理得由开发者另写规则。
 
+<IntegerSplit />
+
 ## 从源代码到执行结果
 
 Solidity 编译器把合约转成[以太坊虚拟机](../evm-ethereum-virtual-machine/zh.md)能执行的字节码。变量类型决定哪些数值可以表示，也会影响运算结果。

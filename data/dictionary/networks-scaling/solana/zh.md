@@ -6,6 +6,8 @@ definition: "Solana 是一条由程序读写账户数据的区块链。对账户
 
 两笔 Solana 转账涉及不同账户，彼此都用不到对方要改的数据，就有机会并行执行。如果都要从同一账户扣款，就会发生冲突。
 
+<AccountConflict />
+
 ## 为什么交易要列出账户
 
 调用 [Solana 程序](../../smart-contracts/solana-program/zh.md)时，指令会指出要访问的账户，并标明哪些可以写入。运行时能提前看出哪些操作会互相影响。

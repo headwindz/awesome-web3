@@ -8,6 +8,8 @@ Suppose a Chainlink feed reports 123450000 with eight decimal places. An app div
 
 A lending contract cannot browse the web to look up an asset price. It can read a Chainlink [oracle](../../smart-contracts/oracle/en.md) feed that publishes price data onchain. The feed has its own sources and update conditions, which matter when an application uses it to make decisions.
 
+<FeedScale />
+
 ## From an outside observation to a contract input
 
 An application can read a Chainlink feed contract instead of querying a website during execution. An oracle network gathers observations and publishes a result under the feed's rules. The consuming application chooses the feed and decides how to interpret the reported value and update time.

@@ -8,6 +8,8 @@ A buyer deposits payment before a parcel ships. If the parcel never arrives, wha
 
 In a sale, an escrow can release funds after the agreed event or return them when a timeout expires. A [smart contract](../smart-contract/en.md) can enforce conditions it can observe, but a dispute about a physical delivery may still require an external decision maker.
 
+<EscrowDeadline />
+
 ## Putting settlement conditions into custody
 
 In a simple onchain sale, a buyer deposits funds and a contract releases them after specified evidence or approval. The contract can also define a refund path if a deadline passes. While funds are held, the parties' options depend on these written conditions.

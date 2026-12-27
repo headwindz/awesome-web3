@@ -8,6 +8,8 @@ Would splitting a stake of 100 units across ten identities give someone ten time
 
 A validator commits stake and may be chosen to propose or vote on blocks. Some protocols apply [slashing](../../security/slashing/en.md) to specified conflicting actions, making dishonest votes carry a potential cost.
 
+<StakeWeight />
+
 ## How stake enters block decisions
 
 In Ethereum, the protocol assigns validators opportunities to propose blocks and duties to attest to the chain they see. Voting decisions carry effective stake weight. Nodes verify those messages and apply the consensus rules to choose a head and finalize checkpoints. A validator can earn rewards for participation and lose rewards or stake for behavior covered by the respective penalty rules.

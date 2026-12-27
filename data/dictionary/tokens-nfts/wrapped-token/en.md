@@ -6,6 +6,8 @@ definition: "A wrapped token represents another asset in a form that a different
 
 A trading contract expects every asset to support ERC-20 transfers and allowances. Native ETH doesn’t provide those methods. Wrapping 2 ETH gives you 2 WETH that the trading contract can handle in the same way as other ERC-20 balances.
 
+<Relay />
+
 ## Who can get the ETH back?
 
 In the standard Ethereum wrapper, the contract holds the deposited ETH. Suppose you send 0.5 WETH to a friend. You can now unwrap 1.5 WETH and your friend can unwrap 0.5 WETH. The right to withdraw follows the token, even though you made the original deposit.

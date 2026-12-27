@@ -8,6 +8,8 @@ One address holds a tenth of the supply. If it belongs to an exchange serving th
 
 A trade of a given size can have little effect in a deep market and large [price impact](../../defi/price-impact/en.md) in a shallow one. A whale is therefore relative to the asset or venue, and an address with a large balance may represent many customers.
 
+<PoolDilution />
+
 ## Size depends on the market
 
 A holder can be described as a whale when its balance or typical trade size is large relative to the asset's supply or market liquidity. The same amount can be insignificant in one market and move prices in another. Its relevance depends on concentration and depth.

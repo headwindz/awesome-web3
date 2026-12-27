@@ -8,6 +8,8 @@ Two wallets show the same stake. One user runs a validator, the other holds a to
 
 A staking protocol can assign duties and reward participation based on committed funds. Some systems let holders delegate stake to a [validator](../validator/en.md), while lockups, rewards, and penalties depend on the network's rules.
 
+<StakeWeight />
+
 ## Who performs the work
 
 Some holders operate their own validator, while others use delegation or a pool where another party runs the software. The protocol and arrangement determine who can sign, who can request withdrawal, and how rewards are shared. A liquid staking token can add another layer by representing a claim whose market price can move independently of the underlying asset.

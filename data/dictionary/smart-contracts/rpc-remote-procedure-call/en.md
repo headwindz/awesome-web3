@@ -8,6 +8,8 @@ Two apps report different balances for the same address. Ask each node for its l
 
 A wallet can ask an RPC endpoint for a balance, send a signed transaction, or look up a [receipt](../../wallets-transactions/transaction-receipt/en.md). The endpoint reports what its node sees. Independent verification can matter when an application depends on the answer.
 
+<NodeLag />
+
 ## The interface between a wallet and a node
 
 A wallet can use RPC calls to query a balance, simulate a call, or broadcast an already signed transaction. Nodes return structured responses that applications can decode. A remotely hosted endpoint can make setup easier while becoming a dependency for the application's view of the network.

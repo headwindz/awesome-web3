@@ -8,6 +8,8 @@ A dollar stablecoin stays near $1 while the dollar moves against the euro. A eur
 
 A stablecoin's price can leave its target when redemption becomes difficult or demand moves faster than supply. How it returns to its [peg](../peg-depeg/en.md) depends on its mechanisms, such as reserve-backed redemptions or protocol incentives.
 
+<PegGap />
+
 ## How different designs target stability
 
 One stablecoin can depend on an issuer holding reserves and redeeming eligible tokens. Another can be minted against onchain collateral and use liquidation rules. Other designs use incentives with different assumptions. The market price reflects how traders value those mechanisms and their ability to use them.

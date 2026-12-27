@@ -8,6 +8,8 @@ Two people try to buy the last ticket from an Ethereum contract. Both see one ti
 
 Ethereum maintains shared account and contract state, and users send transactions to change it. The [EVM](../../smart-contracts/evm-ethereum-virtual-machine/en.md) executes contract instructions while Ethereum's consensus rules determine which blocks of state changes become accepted history.
 
+<TransactionOrder />
+
 ## What happens when a contract is called
 
 A wallet prepares a transaction, validators participate in agreeing on blocks, and execution clients run the included instructions. Contract code can update state or call other contracts. Nodes verify the resulting execution, which lets applications inspect a common ledger without relying on a particular app server for its account records.

@@ -9,6 +9,8 @@ A token targets $1 but trades at $0.97. The gap is three cents per token, or 3% 
 
 If a dollar-targeting token trades below one dollar, traders may buy and [redeem](../redemption/en.md) it for the target value if that right is available and reliable. Restrictions or uncertainty about redemption can weaken that route back toward the peg.
 
+<PegGap />
+
 ## How a market price returns toward a target
 
 A redemption or conversion path can create an incentive to buy below the target and redeem, or issue near the target and sell above it. Fees, access requirements, and time affect whether that trade is feasible. The observed exchange price can still move away from the reference.

@@ -8,6 +8,8 @@ A vault holds one collectible and issues 100 equal shares. Buying 20 gives you a
 
 A contract can hold an [NFT](../nft-non-fungible-token/en.md) and issue separate tokens that represent shares under its rules. The share tokens' rights depend on the design, such as whether holders can vote on a sale or combine shares to redeem the original asset.
 
+<Backing />
+
 ## How claims are divided
 
 A contract or custodian can hold an asset while issuing fungible units that represent some agreed rights or economic interest. The units can be transferred separately. A holder's legal or practical claim depends on the arrangement's rules, not just the fraction of tokens in their wallet.

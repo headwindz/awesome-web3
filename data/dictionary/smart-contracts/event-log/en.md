@@ -9,6 +9,8 @@ A ticket changes hands twice. Asking the contract for its current owner gives on
 
 A token can emit a Transfer log after updating balances. An explorer decodes the fields using the contract's [ABI](../abi-application-binary-interface/en.md). Application code can index those logs, while the contract's actual state still determines the current balance.
 
+<TicketHistory />
+
 ## Where a transfer notification lives
 
 A contract can emit an event during execution with indexed topics and other encoded fields. Logs from successful execution appear in the transaction receipt. An indexer can filter by contract address and topics to build a history for a particular event or account.

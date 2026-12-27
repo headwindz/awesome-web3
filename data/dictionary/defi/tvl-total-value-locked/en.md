@@ -8,6 +8,8 @@ A vault holds 20 coins at $5 each. Ten coins leave while the price doubles to $1
 
 If the price of deposited assets doubles while their quantities stay constant, dollar-denominated TVL can double without a new deposit. Reporting methods also vary in how they count shared [liquidity pools](../liquidity-pool/en.md) and assets reused by several protocols.
 
+<VaultValue />
+
 ## From token balances to a dollar value
 
 An analytics service identifies contracts it counts for a protocol and values their balances using chosen prices. If token prices move, TVL can change without any deposits or withdrawals. Some services treat borrowed assets, staking positions, or bridge deposits differently.

@@ -8,6 +8,8 @@ Two markets briefly quote different prices. Only the first trade can capture the
 
 MEV can come from choosing which transactions appear and their order. For example, trading between two venues after a price-changing swap can capture a temporary price gap. The term also covers harmful behavior such as a [sandwich attack](../sandwich-attack/en.md).
 
+<TransactionOrder />
+
 ## Why a block is more than a transaction list
 
 A block producer or builder can have choices about inclusion and ordering. A searcher can identify a profitable opportunity tied to those choices, such as bringing two market prices closer through arbitrage. The relevant value comes from how the operations fit together in a particular state.

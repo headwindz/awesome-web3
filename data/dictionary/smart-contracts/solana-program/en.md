@@ -8,6 +8,8 @@ A game updates scores for two players with the same Solana program. Each instruc
 
 A Solana program processes instructions using the accounts listed in the transaction. Account state normally lives outside the program's executable code, and a [PDA](../program-derived-address-pda/en.md) can give that program a predictable address to manage particular state.
 
+<AccountConflict />
+
 ## Code and data travel through different accounts
 
 A transaction instruction names the program, supplies input bytes, and lists accounts involved in the call. The program can check the signatures, ownership, and writable status of those accounts before applying changes. A single transaction can combine several instructions.

@@ -8,6 +8,8 @@ A deposit is confirmed on chain A, but the balance on B is unchanged. Look for a
 
 One bridge design locks an asset on its original chain and issues a [wrapped token](../../tokens-nfts/wrapped-token/en.md) on the destination. Users can later return the representation to release the locked asset. The security question is who or what verifies those instructions across the two chains.
 
+<Relay />
+
 ## How a transfer creates a destination balance
 
 In one common design, a source contract locks an asset, then a destination contract issues a corresponding representation after it accepts evidence of the deposit. Some paths burn an existing representation or pay out from a liquidity reserve instead. Trace both halves to see what backs the destination token.

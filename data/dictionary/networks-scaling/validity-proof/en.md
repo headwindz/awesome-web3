@@ -8,6 +8,8 @@ A batch begins with 30 units split between two accounts and ends with 35. If the
 
 A validity proof lets a verifier check a result without re-executing the full batch. The proof establishes the rules encoded by its verifier, while [data availability](../data-availability/en.md) determines whether other participants can obtain the information needed to reconstruct state.
 
+<Conservation />
+
 ## Checking the transition through a proof
 
 A validity proof verifies that a state transition follows an encoded rule set. For a rollup, the statement can tie a previous commitment, batch inputs, and an updated commitment together. The verifier checks the proof instead of repeating all of the original computation.

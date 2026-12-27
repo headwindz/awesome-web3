@@ -8,6 +8,8 @@ A vote on one chain changes a setting on another. No coins have to move. The des
 
 A [bridge](../bridge/en.md) can move a representation of an asset, while another cross-chain service may pass a message that triggers an action. Each destination contract has to decide what evidence it trusts about what happened on the source chain.
 
+<Relay />
+
 ## Two ledgers have separate state
 
 A transaction on one chain can emit an event that prompts an action elsewhere. The second chain needs a supported way to verify that message or trust whoever relays it. The two transactions can settle at different times, with separate fees and failure conditions.

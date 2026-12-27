@@ -8,6 +8,8 @@ An exchange sees a deposit in the latest block but waits to credit it. The open 
 
 A transaction can be included before the network gives its block stronger settlement assurances. Proof-of-work systems accumulate [confirmations](../../wallets-transactions/confirmations/en.md), while some voting protocols explicitly finalize checkpoints when enough voting weight agrees.
 
+<ConfirmationCount />
+
 ## Why inclusion comes first
 
 A wallet may report a successful transaction as soon as the receipt is available. At that point the receipt describes execution in a particular block. If the accepted history reorganizes, the same transaction could appear later, execute with a different result, or remain pending. Finality is the assurance a recipient has that the block will remain part of the accepted history.

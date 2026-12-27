@@ -8,6 +8,8 @@ One explorer sees a pending payment and another cannot find it. Each may be aski
 
 Nodes may learn about different pending transactions at different times. Once a [block](../../blockchain-basics/block/en.md) includes a transaction, nodes remove it from their pending view as they update to the new chain state.
 
+<NextNonce />
+
 ## Why two observers see different pending transactions
 
 A node can store a valid unconfirmed transaction while it waits for inclusion. Propagation takes time and nodes have their own policies for accepting or evicting pending transactions. A producer can also receive transactions privately. Those facts explain why a wallet and explorer may have different views even if both follow the same accepted chain.

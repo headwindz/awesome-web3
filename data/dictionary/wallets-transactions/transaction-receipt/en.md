@@ -9,6 +9,8 @@ A transaction appears in a block with status 0 on Ethereum. The receipt proves i
 
 A receipt can show that a transaction was included but failed. It records execution information such as gas used and [logs](../../smart-contracts/event-log/en.md) that survived execution, whereas the signed transaction records what the sender asked to do.
 
+<FuelBudget />
+
 ## Where to look after inclusion
 
 The Ethereum receipt associates the transaction with a block and reports execution status, gas used, and logs. For a swap, the submitted call describes what the sender requested. The receipt and resulting state show what happened. This is how an explorer can report a failed execution even though the transaction has a block number and paid a fee.

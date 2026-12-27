@@ -8,6 +8,8 @@ A wallet still displays a million tokens after the trading pool empties. The bal
 
 An apparent project can attract deposits and then remove the pool's liquidity or use administrative privileges to take funds. A [smart contract audit](../smart-contract-audit/en.md) may help reveal admin powers, but the identity and incentives of those who hold them also matter.
 
+<SaleDepth />
+
 ## Which control can make the loss possible
 
 A project team may control pooled liquidity, token creation, or an administrator key. The ability to remove reserves or change transfer settings can matter more than public statements about the launch. Products can also fail without a deliberate exit, so evaluate the evidence for each case.

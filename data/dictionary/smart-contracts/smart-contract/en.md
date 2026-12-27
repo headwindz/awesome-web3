@@ -8,6 +8,8 @@ A counter starts at seven. Two people each call “increment” once. The second
 
 A loan contract might record a deposit and release borrowing power when its rules are satisfied. It runs when called by a [transaction](../../wallets-transactions/transaction/en.md) or another contract. Scheduled behavior depends on someone or something submitting that call.
 
+<Insurance />
+
 ## Code processes calls against shared state
 
 A deployed contract can hold data and apply rules when called by a transaction or another contract. Every verifier can check the execution according to the chain's rules. The code generally cannot schedule its own execution without an external transaction or another call triggering it.

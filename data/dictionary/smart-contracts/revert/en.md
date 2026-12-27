@@ -7,6 +7,8 @@ aliases: ["Execution Reverted"]
 
 A checkout marks a seat sold, then discovers the payment failed. If the checkout call reverts, the seat becomes available again. A later failure can undo an earlier write within the same call.
 
+<FuelBudget />
+
 ## Where the rollback stops
 
 Suppose the checkout calls a separate discount service before taking payment. That service reverts because a coupon has expired. Its changes and logs disappear. If the checkout catches the failure and the customer has authorized the full price, it can continue without the discount. Otherwise it can let the failure unwind the booking.

@@ -8,6 +8,8 @@ Thousands of computers run a ticket sale. Given the same earlier state, transact
 
 Every validating node needs to compute the same result when it executes the same transaction from the same starting state. The EVM defines that execution and charges [gas](../../wallets-transactions/gas/en.md) for operations so computation uses a bounded amount of network resources.
 
+<FuelBudget />
+
 ## Executing the same instructions independently
 
 EVM bytecode runs under rules for input, memory, storage, calls, and gas. Given the same state and transaction context, verifying nodes execute the same instructions and check the same output state. A developer usually writes in a higher-level language and compiles to this bytecode.

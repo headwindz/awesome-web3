@@ -8,6 +8,8 @@ Alice can pay Ben and Ben can pay Chen. A routed Lightning payment can link thos
 
 Lightning routes payments through connected [state channels](../state-channel/en.md). Each hop needs enough liquidity in the payment direction, so a route can fail even when the payer has enough bitcoin in their own channel.
 
+<RouteCapacity />
+
 ## Updating payment channels
 
 A Lightning channel locks bitcoin using a base-chain transaction and allows participants to exchange updated payment states offchain. A payment may cross a route of channels between sender and recipient. Each hop needs enough liquidity in the direction the payment takes.

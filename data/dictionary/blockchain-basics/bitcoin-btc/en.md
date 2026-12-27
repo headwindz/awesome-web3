@@ -9,6 +9,8 @@ A book costs 100,000 satoshis. If your wallet spends a single 120,000-satoshi ou
 
 Bitcoin records spendable amounts as [unspent transaction outputs](../../wallets-transactions/unspent-transaction-output-utxo/en.md). Each one must be spent in full. Your wallet creates two new outputs worth 119,500 satoshis together, one for the bookstore and one for you. One bitcoin contains 100 million satoshis.
 
+<ChangeOutput />
+
 ## What happens when you pay someone
 
 Your wallet signs the payment and sends it to nearby nodes. They can relay it to a miner who includes it in a block. Full nodes independently check that the input was still available, that the signature authorizes the payment and that the outputs do not exceed the input.

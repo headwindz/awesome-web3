@@ -8,6 +8,8 @@ A swap receipt shows a worse price than expected. Nearby trades may help explain
 
 A sandwich relies on ordering trades around a victim's swap so the victim receives a worse rate within their allowed [slippage](../../defi/slippage/en.md). It is a specific kind of [MEV](../mev-maximal-extractable-value/en.md) tied to the way trades change pool prices.
 
+<SwapLimit />
+
 ## How ordering affects the swap's terms
 
 A swap's result depends on available liquidity at execution. When activity before it moves the price and activity after it reverses much of that movement, the middle swap can settle at worse terms. A minimum-output condition limits the poorest output the transaction will accept.

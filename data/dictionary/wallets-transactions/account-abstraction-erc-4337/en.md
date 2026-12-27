@@ -8,6 +8,8 @@ A new user sends a token without owning ETH. In an ERC-4337 flow a sponsor can c
 
 Say a wallet wants to sponsor a user's first transaction. In ERC-4337, the wallet produces a signed user operation, a bundler submits it to the EntryPoint contract, and a paymaster can cover the fee if its rules permit. A [smart contract wallet](../smart-contract-wallet/en.md) can also define its own authorization or recovery rules.
 
+<WalletPolicy />
+
 ## From a signed request to execution
 
 A wallet prepares a UserOperation, which describes an action and the data the account uses to authorize it. A bundler can package several operations into an Ethereum transaction that calls the EntryPoint contract. The EntryPoint coordinates validation and execution. A paymaster can agree to cover fees under its own rules, which is how some apps sponsor a user's initial interaction.

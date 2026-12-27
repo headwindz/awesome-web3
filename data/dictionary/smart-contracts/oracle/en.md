@@ -8,6 +8,8 @@ A flight insurance contract promises payment after a two-hour delay. The chain r
 
 A lending contract can use an oracle's price to check whether a position is still adequately backed by [collateral](../../defi/collateral/en.md). If the price is stale or unreliable, even correct contract code can apply the rules to bad inputs.
 
+<Insurance />
+
 ## Bringing an outside observation onchain
 
 A contract cannot fetch a live price from a website during deterministic execution. An oracle system can publish observations to a contract, where other programs can read them as part of shared state. The published value may aggregate data or arrive in a signed report.

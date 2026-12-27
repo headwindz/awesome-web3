@@ -8,6 +8,8 @@ Imagine a central bank buys a bond directly from a bank. The selling bank gives 
 
 A central bank can buy securities to add reserves to the banking system and put downward pressure on longer-term yields. That can influence borrowing conditions across markets. It is one possible influence on crypto markets alongside risk appetite and trading [liquidity](../liquidity/en.md).
 
+<ReserveSwap />
+
 ## How the purchases enter the financial system
 
 A central bank can purchase securities, paying through the banking system and expanding reserves. The purchase changes the composition of assets held by the public and banks. Its intended effects can include lowering longer-term yields or easing financial conditions.

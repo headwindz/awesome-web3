@@ -8,6 +8,8 @@ A farm distributes 100 tokens a day in proportion to deposits. With 10 of 100 sh
 
 A user might supply assets to a [liquidity pool](../liquidity-pool/en.md) and receive trading fees and incentive tokens. The realized yield depends on trading activity, reward prices, and how the deposited asset mix changes.
 
+<RewardShare />
+
 ## Where the yield comes from
 
 An app might combine swap fees with token incentives to attract deposits. A farmer can deposit into a pool, receive a position, and use that position to qualify for additional rewards. Each step introduces its own conditions for claiming or withdrawing.

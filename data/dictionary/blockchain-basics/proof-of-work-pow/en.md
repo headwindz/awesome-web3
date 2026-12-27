@@ -8,6 +8,8 @@ A miner may try millions of candidates before finding a qualifying block. A node
 
 Miners search for hashes that satisfy a target. Nodes can check the result cheaply and compare valid histories by accumulated work. A network with a higher [hash rate](../hash-rate/en.md) generates more attempts under the same time budget.
 
+<MiningShare />
+
 ## From a target to cumulative work
 
 A block header is acceptable when its hash falls below the required target. A smaller target makes acceptable hashes rarer, so the associated block represents more expected work. Nodes use the protocol's calculation for each valid block and add that work across a branch. The resulting sum gives each node the same basis for comparing histories it knows about.

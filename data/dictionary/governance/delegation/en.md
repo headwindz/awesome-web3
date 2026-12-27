@@ -9,6 +9,8 @@ You delegate 40 votes to a researcher who already has 60. Under simple vote dele
 
 A token holder can delegate voting weight to a representative who follows proposals more closely. The delegate usually gains voting power under the governance contract, while ownership of the [governance tokens](../governance-token/en.md) can stay with the holder.
 
+<VotingPower />
+
 ## Moving voting power without moving the token
 
 In some token governance systems, the holder assigns voting weight to a delegate while keeping the tokens. The delegate uses that weight to vote under the system's rules. A snapshot can fix which delegation state counts for a particular proposal.

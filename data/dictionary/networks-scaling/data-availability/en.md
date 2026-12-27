@@ -9,6 +9,8 @@ A teacher publishes a class total and a fingerprint of the spreadsheet. You can 
 
 A state commitment can show which data a system committed to while revealing little about the data itself. A rollup needs [data published](../blob-eip-4844/en.md) in a form that participants can obtain and verify when they reconstruct state or check results.
 
+<RowsAvailable />
+
 ## Why a commitment is insufficient on its own
 
 A commitment gives someone a way to check data after receiving it. It does not supply the data needed to reconstruct balances or check the claimed update. If a rollup depends on independent observers, those observers need access to the relevant material at the time their duties must be performed.

@@ -7,6 +7,8 @@ aliases: ["Time Lock","Governance Timelock"]
 
 周一投票结束，周二中午操作才进入 48 小时的等待队列。最早执行时间是周四中午，因为倒计时从入队开始。
 
+<QueueClock />
+
 ## 等待期间能做什么
 
 以[可升级合约代理](../../smart-contracts/upgradeable-contract-proxy/zh.md)为例，管理员先登记新实现地址。观察者可以在生效前查看代码，核对地址是否与表决结果一致。

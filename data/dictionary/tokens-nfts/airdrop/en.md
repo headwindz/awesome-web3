@@ -8,6 +8,8 @@ A project rewards everyone who held a pass on Friday. Buying the pass on Saturda
 
 An airdrop can use a snapshot of earlier activity to decide which addresses qualify. The recipient may get the tokens directly or have to claim them through a [smart contract](../../smart-contracts/smart-contract/en.md). Eligibility and delivery are distinct steps, even when an announcement calls both an airdrop.
 
+<Snapshot />
+
 ## How eligibility becomes a balance
 
 A project may compute eligibility from a snapshot and publish a list or commitment. An eligible address can receive tokens directly or make a claim under the distribution contract's rules. Eligibility, claim deadlines, and token value are separate properties.

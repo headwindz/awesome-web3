@@ -8,6 +8,8 @@ A shop sees three identical payments from the same address. Searching by amount 
 
 Enter a [transaction hash](../../wallets-transactions/transaction-hash-txid/en.md) to see whether a transaction was included, which addresses it touched, and whether it succeeded. An explorer indexes public chain data and presents it through a website. Its labels and decoded descriptions are interpretations of the underlying records.
 
+<NodeLag />
+
 ## Following a payment through the explorer
 
 Suppose a wallet marks a transfer as sent and gives you a hash. Search for that hash on an explorer for the same chain. A pending result means the explorer has heard about the transaction. Once a block includes it, the page can show the block number and the fee. On Ethereum, a failed receipt means the transaction consumed gas without completing the requested action.

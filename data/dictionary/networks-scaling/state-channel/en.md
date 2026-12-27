@@ -8,6 +8,8 @@ Two players sign a new score after every round. After ten rounds they can settle
 
 Channel participants can exchange signed balance updates privately after locking funds onchain. When closing, they can submit the appropriate final state for settlement. [Lightning](../lightning-network/en.md) connects payment channels so a payment can travel through multiple participants.
 
+<ChannelBalance />
+
 ## Updating a balance without publishing each step
 
 Two participants can open a channel and sign successive balances under its rules. An updated signed state can record a service payment while leaving previous updates offchain. Closing the channel submits evidence to the base chain so its contract or scripts can distribute the locked funds.

@@ -8,6 +8,8 @@ Split 10 wei equally among three accounts using whole units. Each receives 3 wei
 
 One [ether](../../tokens-nfts/ether-eth/en.md) equals 10^18 wei. Contracts can therefore account for tiny fractions using integers, and a wallet can convert those integers into a decimal display for the user.
 
+<IntegerSplit />
+
 ## Reading the integer behind an ETH value
 
 Ethereum represents native amounts as integers in wei. A display of 0.01 ETH corresponds to 10,000,000,000,000,000 wei. Code that prepares an amount should parse the decimal input into an integer representation. Ordinary floating-point arithmetic can round values that need to remain exact for signatures, fees, and balances.

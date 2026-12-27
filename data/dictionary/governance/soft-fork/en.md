@@ -8,6 +8,8 @@ Imagine lowering a block size cap from two units to one. Every block within the 
 
 A soft fork tightens rules so blocks accepted by upgraded nodes remain acceptable under old rules. Upgraded nodes can reject some blocks that older nodes would accept. [Hard forks](../hard-fork/en.md) change compatibility in the other direction or introduce rules old nodes cannot follow.
 
+<RuleChange />
+
 ## How the accepted set becomes smaller
 
 A soft fork tightens validity rules. A block meeting the newer, stricter rules also meets the older rules, but older clients may still accept blocks upgraded nodes reject. Compatibility therefore depends on the direction in which the rules changed.

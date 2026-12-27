@@ -8,6 +8,8 @@ An index climbs from 100 to 150 over a year but falls from 160 in the last month
 
 A rising market across many assets over a period is different from one token briefly rising on thin [liquidity](../../defi/liquidity/en.md). Traders can also describe the same market differently when one is looking at a week and another at a year.
 
+<PriceWindow />
+
 ## The trend needs a time frame
 
 People describe a market as bullish when prices rise broadly or for a sustained period. A small token can fall within a strong overall market, and a brief rally may occur within a declining trend. The label depends on the assets and period being discussed.

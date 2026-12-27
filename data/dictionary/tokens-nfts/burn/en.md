@@ -8,6 +8,8 @@ A token starts with 1,000 units. Its contract burns 100 and mints 150 in the sam
 
 A burn can be implemented by reducing supply in a [token](../token/en.md) contract or sending units to an address whose key is believed inaccessible. In the latter case, an explorer may still report the original total supply, even though the units are treated as out of circulation.
 
+<SupplyChange />
+
 ## What supply change is verifiable
 
 A token contract may implement a burn function that reduces balances and reported total supply. Some projects instead send assets to an address believed to be unspendable, which can leave the contract's total supply field unchanged. The ledger reveals which mechanism actually occurred.

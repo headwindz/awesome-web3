@@ -8,6 +8,8 @@ A game records a hundred moves on a rollup. The base chain may show just one bat
 
 A [rollup](../rollup/en.md) can process many user transactions outside the base chain and post what the base chain needs to verify results. The label L2 alone does not tell users who orders transactions or what they must wait for to withdraw.
 
+<BatchCost />
+
 ## How execution moves above the base chain
 
 A rollup can process a batch of actions and send the base chain a commitment along with the data or proof required by its design. A payment-channel system instead updates balances among participants and uses the base chain when opening, closing, or resolving a dispute.

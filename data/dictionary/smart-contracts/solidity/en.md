@@ -8,6 +8,8 @@ A Solidity function divides five tickets equally between two teams using unsigne
 
 Solidity is compiled into bytecode for the [EVM](../evm-ethereum-virtual-machine/en.md). The compiler also produces an ABI, which tells apps how to encode calls. Once deployed, the network executes the bytecode rather than the original source file.
 
+<IntegerSplit />
+
 ## From source code to deployment
 
 A compiler translates Solidity into EVM bytecode and produces an ABI that explains how other software can call it. The deployment transaction creates a contract under network rules. A block explorer may verify published source against deployed bytecode using the specified compiler configuration.

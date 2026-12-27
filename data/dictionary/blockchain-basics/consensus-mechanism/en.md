@@ -8,6 +8,8 @@ Two individually valid payments spend the same coin. Different computers hear ab
 
 When two valid blocks arrive at similar times, participants may temporarily see different histories. The consensus mechanism defines how they converge and when a choice becomes [final](../finality/en.md). The rules can use resource expenditure, stake, or other forms of participation.
 
+<VoteOverlap />
+
 ## From competing blocks to a shared history
 
 Two nodes might each see a different valid block first. Both can check the transactions against the same prior state and still disagree about which payment happened first. Fork choice lets each node revise its view as it receives new blocks or votes. Some protocols add explicit finalization so a recent head can change while an older checkpoint remains stable.

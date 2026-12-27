@@ -8,6 +8,8 @@ A sale admits 500 addresses for 300 items. Getting on the list lets an address p
 
 A mint contract can check whether a wallet is on an allowlist before accepting the transaction. For large sets, it can use a [Merkle proof](../../blockchain-basics/merkle-tree/en.md) to verify membership against a root without storing each address onchain.
 
+<SupplyRace />
+
 ## Who can pass an eligibility check
 
 A sale can maintain an explicit set of allowed addresses or publish a commitment and require each participant to show membership. The contract can combine eligibility with per-address limits or deadlines. The list grants only the action its rules allow.

@@ -9,6 +9,8 @@ Two people offer the same total fee. One transaction needs twice as much room. A
 
 Many users may want inclusion when a popular launch opens. Since a block has limited capacity, [base fees](../../wallets-transactions/base-fee/en.md) and ordering incentives can rise as demand exceeds the space available.
 
+<FeeDensity />
+
 ## How transactions compete for capacity
 
 On Ethereum, execution gas measures work against a per-block limit. A call that updates several contract records can use more of the budget than a plain native-asset payment. During a burst of demand, some transactions wait for future blocks. Fees affect whether a transaction is eligible and how appealing it is to the producer, within the chain rules.

@@ -8,6 +8,8 @@ An Ethereum account has sent transactions numbered 0 through 6. Its next ordinar
 
 On Ethereum, a [transaction](../transaction/en.md) from an account normally uses its next nonce. If a lower-nonce transaction is still pending, later transactions from that account can wait behind it. In mining, the same word also refers to a value varied during hashing.
 
+<NextNonce />
+
 ## Keeping transactions from one account in order
 
 Suppose an Ethereum account has already used nonces zero through four. A transaction with nonce five can execute next. A transaction signed with nonce six waits until five has been used, even if six offers a higher fee. This gives later transactions an ordering constraint tied to their sender.

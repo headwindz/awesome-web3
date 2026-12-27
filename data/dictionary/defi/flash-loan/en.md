@@ -8,6 +8,8 @@ Imagine borrowing 1,000 units with a fee of one. If the final step can return on
 
 A flash loan is repaid, including any required fee, within the same transaction that borrowed it. If repayment fails, the transaction [reverts](../../smart-contracts/revert/en.md), rolling back the loan and the intermediate actions in that transaction.
 
+<AtomicLoan />
+
 ## Why the lending contract can enforce repayment
 
 A flash lender delivers funds during a transaction and checks that the required amount has been returned before the call completes. If the final balance check fails, execution reverts and the intermediate state changes do not persist. The sender can still pay the network fee for execution.

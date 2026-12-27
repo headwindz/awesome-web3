@@ -8,6 +8,8 @@ Your computer sends a transaction to three neighbors. Each can relay it to neigh
 
 In a peer-to-peer blockchain network, peers can relay blocks and transactions to one another. [Nodes](../node/en.md) may still have different roles and use services to discover peers. The term describes how they communicate rather than every detail of how the system is governed.
 
+<PeerRelay />
+
 ## How a message travels
 
 A Bitcoin transaction reaches the network when a wallet or intermediary sends it to connected peers. Those peers may verify and relay it, allowing the message to reach participants far beyond the original connections. Each peer has its own partial view of pending transactions. Two explorers can therefore disagree about a pending payment while remaining in agreement about accepted blocks.

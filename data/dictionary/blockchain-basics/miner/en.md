@@ -8,6 +8,8 @@ A miner can leave your payment out of its block. Another miner can still include
 
 A miner assembles candidate transactions and attempts to find a valid proof before competitors do. Other [nodes](../node/en.md) independently verify the winning block, so proposing history and checking that it follows the rules are separate jobs.
 
+<MiningShare />
+
 ## From transaction selection to a block
 
 A Bitcoin miner can choose among transactions available to it and build a candidate that fits the block limits. Fees matter because the miner can claim them if the rest of the network accepts the block. The candidate also includes a special transaction for the permitted reward. Once the miner finds a valid header, it broadcasts the block for peers to check.

@@ -8,6 +8,8 @@ Two Solana transfers touch different accounts. If neither needs data the other c
 
 On Solana, state lives in accounts that a transaction lists when invoking a [program](../../smart-contracts/solana-program/en.md). Transactions with nonconflicting account access can be executed in parallel, while transactions that use the same writable accounts may have to wait.
 
+<AccountConflict />
+
 ## Reading a transaction with several instructions
 
 A Solana wallet action may bundle multiple instructions, such as creating a token account and transferring tokens. An explorer can show the programs and accounts each instruction used. The transaction's status helps you distinguish a successful bundle from a failure during one of its steps.

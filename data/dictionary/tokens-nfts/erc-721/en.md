@@ -8,6 +8,8 @@ Two collections each sell token 42 on the same chain. To identify the one you me
 
 With ERC-721, ownership is tracked by token ID within a contract. An app can ask who owns a specific ID and may separately load its [metadata](../nft-metadata/en.md). Two collections can both have a token numbered 42 because the contract is part of the identity.
 
+<TicketHistory />
+
 ## A contract and ID identify the item
 
 An ERC-721 collection can track who owns each token ID and who can transfer it. Two IDs in the same collection are separate entries even if their metadata points to similar artwork. The combination of chain, contract address, and ID identifies the item.

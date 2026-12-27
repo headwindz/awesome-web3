@@ -8,6 +8,8 @@ A family wallet allows one signature for groceries and requires two for larger p
 
 A contract wallet can enforce spending limits, accept multiple signers, or add recovery rules. On Ethereum, [ERC-4337](../account-abstraction-erc-4337/en.md) provides a way for users to submit wallet operations through bundlers, while the wallet contract still defines authorization.
 
+<WalletPolicy />
+
 ## Code defines authorization
 
 A smart contract wallet can require two owners to approve a call, let a key operate within a spending limit, or support account recovery. The signer submits evidence that the contract can verify. When the wallet executes a call, the contract's rules decide whether that evidence can authorize the movement of assets.

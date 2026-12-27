@@ -7,6 +7,8 @@ aliases: ["Transaction Log"]
 
 门票转手两次，向合约查询当前持有人只能得到一个名字。查看两条转让日志，还能找出中间经手的人。
 
+<TicketHistory />
+
 ## 应用怎样还原历史
 
 合约执行时可以主动记录事件。应用用[合约接口](../abi-application-binary-interface/zh.md)解读事件名、原持有人、新持有人和票号，再按区块及日志顺序排列。

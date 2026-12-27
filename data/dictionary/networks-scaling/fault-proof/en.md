@@ -9,6 +9,8 @@ Two computers replay a batch and disagree on the final balance. A dispute proces
 
 A verifier can reconstruct disputed execution to show that a posted result violates the rollup's rules. A fault proof requires a challenge mechanism and access to enough underlying [transaction data](../data-availability/en.md) to establish the fault.
 
+<DisputeSteps />
+
 ## What gets disputed
 
 A fault-proof system lets a participant challenge a claim about rollup execution. Designs can narrow a disagreement until the settlement system can adjudicate the relevant step. The applicable contracts define who can participate, what evidence they need, and when they must act.

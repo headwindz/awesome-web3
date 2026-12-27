@@ -8,6 +8,8 @@ A café and a bookshop each see a payment spending the same Bitcoin output. Each
 
 If a payer broadcasts two transactions that spend the same [UTXO](../../wallets-transactions/unspent-transaction-output-utxo/en.md), a node can see both, but a valid chain history can include at most one. A recipient waiting for confirmations is reducing the chance that its accepted payment disappears from the eventual history.
 
+<SpendConflict />
+
 ## Why a ledger needs one accepted ordering
 
 A Bitcoin output is available until a valid transaction consumes it. If a wallet signs two conflicting spends, both may be visible as pending to different observers. Only one can appear in a valid history. A node applying that history rejects any later attempt to use the consumed output again.

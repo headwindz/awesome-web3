@@ -8,6 +8,8 @@ A hundred people compete for ten tickets in one block. Paying for faster inclusi
 
 During a sought-after mint, many transactions may compete for the same [blockspace](../../blockchain-basics/blockspace/en.md). Users can raise their fee offers, and some will still pay fees for transactions that execute after the mint has filled and fail its rules.
 
+<SupplyRace />
+
 ## Why demand spikes alter inclusion
 
 A limited sale can attract many transactions in the same window. Users compete for limited block capacity even when the sale will fill after only a few successes. On Ethereum, the base fee responds to usage across blocks, while tips can affect which eligible transactions producers choose for a particular block.

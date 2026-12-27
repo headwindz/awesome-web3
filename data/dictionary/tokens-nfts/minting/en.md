@@ -8,6 +8,8 @@ A collection reserves numbers 1 through 100. When the first buyer claims number 
 
 Minting an NFT assigns ownership to a token ID under the contract's rules. In a [fungible token](../fungible-token/en.md) contract, minting instead increases a balance and typically increases total supply. A later transfer changes ownership of units that already exist.
 
+<SupplyChange />
+
 ## Issuing a new token balance or item
 
 A fungible token can increase an account's balance and total supply through an authorized mint function. An NFT mint can assign a new ID to an owner and establish its metadata reference. Each contract decides who can mint and what checks happen before issuance.

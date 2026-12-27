@@ -8,6 +8,8 @@ A project caps supply at 1,000 and has 200 circulating. Unlocking another 100 in
 
 Two tokens can issue the same total supply but circulate very different amounts if one locks most units for later release. Unlock schedules, issuance, and demand for the token affect how useful [market capitalization](../market-cap/en.md) is as a snapshot.
 
+<Unlock />
+
 ## Following issuance into circulation
 
 An allocation chart can assign tokens to a team, community, or reserve. A vesting schedule determines when some become available for transfer. Protocol rewards and burns can further change the supply. A useful reading combines the allocation and the schedule rather than relying on either alone.

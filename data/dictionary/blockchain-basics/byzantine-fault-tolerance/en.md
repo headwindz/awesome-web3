@@ -8,6 +8,8 @@ Imagine four voters and a rule requiring three signatures. Any two groups of thr
 
 A distributed system must account for participants that send conflicting information or fail to respond. A protocol's Byzantine fault tolerance depends on stated assumptions about faulty voting weight and network communication, and it shapes when [finality](../finality/en.md) can be reached.
 
+<VoteOverlap />
+
 ## Why conflicting messages are hard to handle
 
 Imagine several replicas maintaining the same account ledger. A faulty replica tells one group that a debit was approved and tells another that it was rejected. Waiting for every replica would let a single silent participant halt progress. Accepting a handful of messages could let two groups act on incompatible decisions. Quorum thresholds allow replicas to decide while requiring groups of voters to overlap.

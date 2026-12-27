@@ -17,6 +17,8 @@ Leave the first month's interest in the account. How much more will you earn by 
 
 Use one demo per article when changing an input reveals a threshold, comparison or causal relationship. Put it next to the example and keep the explanation understandable without the control. Use plain prose for definitions that need no experiment.
 
-Choose a component from [entry-demo.tsx](../app/dictionary/entry-demo.tsx) or add a named case there with bilingual labels, assumptions and feedback. The supported syntax is a standalone self-closing tag without props. Keep imports, expressions and executable logic out of the content. The numbered steps and source list retain their existing formats.
+Choose a component from [experiment-data.ts](../app/dictionary/experiment-data.ts) or add a named case there with bilingual labels, assumptions and feedback. The supported syntax is a standalone self-closing tag without props. Keep imports, expressions and executable logic out of the content. The numbered steps and source list retain their existing formats.
 
 Check the initial reading, endpoints and reset in both languages. Verify the arithmetic against the article and try keyboard controls and a narrow touchscreen.
+
+Run `node --experimental-strip-types --test app/dictionary/experiment-data.test.mjs` from the repository root to check paired demos, translated readings and worked examples.

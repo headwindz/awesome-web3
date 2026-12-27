@@ -8,6 +8,8 @@ A token rises from 1 to 5 on a handful of trades. A holder multiplies their enti
 
 Organizers can buy first, publicize a token to attract later buyers, and then sell into the new demand. Thin [liquidity](../../defi/liquidity/en.md) can amplify both moves, particularly when buyers try to exit after the organizers have sold.
 
+<SaleDepth />
+
 ## How promotion can distort a thin market
 
 A sudden burst of publicity can bring buyers into a market with limited sell-side depth. Prices can rise quickly as orders consume the available supply. When earlier holders sell, buyers may find that depth has disappeared and that the last reported price is unavailable for a meaningful sale.

@@ -8,6 +8,8 @@ Imagine raising a block size cap from one unit to two. The first block measuring
 
 A hard fork changes what blocks upgraded software accepts in a way old rules cannot follow. If participants adopt the new rules together, a single chain can continue. A lasting split occurs when both rule sets keep attracting participants, unlike a compatible [soft fork](../soft-fork/en.md) upgrade.
 
+<RuleChange />
+
 ## Where compatibility breaks
 
 A hard fork can introduce a block rule that older clients reject. Upgraded nodes can continue applying the new rules when activation arrives. Operators coordinating the upgrade aim to keep the network on a shared history after activation.

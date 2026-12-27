@@ -8,6 +8,8 @@ Two miners start with the same pending payments and reach different results. Eac
 
 In [proof-of-work](../proof-of-work-pow/en.md) mining, hardware repeatedly changes candidate data and hashes it. Finding an acceptable hash takes repeated attempts, while checking the winning result is much cheaper. That asymmetry lets nodes verify the claimed work.
 
+<MiningShare />
+
 ## Why large amounts of computation go into a small proof
 
 A miner has no shortcut to a winning hash. It changes candidate data, computes the hash, and compares the result with the target. Whoever receives the resulting block can verify the header in a small amount of work. The chain uses that difference to attach a costly, independently checkable signal to block production.

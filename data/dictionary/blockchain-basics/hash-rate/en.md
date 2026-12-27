@@ -8,6 +8,8 @@ A miner doubles its computing speed while the rest of the network also doubles t
 
 A miner trying more hash computations per second has more chances to find a valid [proof of work](../proof-of-work-pow/en.md). Network hash rate is typically estimated from the pace of block discovery and the current difficulty, since nodes cannot see every unsuccessful attempt.
 
+<MiningShare />
+
 ## Relating attempts to time
 
 A mining device checks candidate headers at a measurable pace. Suppose a device produces one out of every hundred attempts on a network. Given the same target for everyone, it has roughly one percent of the chance of finding each block. Short stretches can look very different because valid hashes arrive randomly.

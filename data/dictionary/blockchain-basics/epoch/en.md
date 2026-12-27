@@ -8,6 +8,8 @@ Think of a timetable with numbered slots. If a proposer misses its turn, the clo
 
 An epoch groups smaller units of protocol time, such as slots. A [validator](../validator/en.md) may receive duties on an epoch schedule, while transactions can still be included at the finer slot or block cadence.
 
+<SlotClock />
+
 ## How an epoch organizes validator work
 
 In Ethereum proof of stake, a slot is a chance for a validator to propose a block. A slot can pass without a proposal. The epoch groups slots for duties and checkpoint voting, so a missed block leaves the clock running. An explorer may therefore report a block height, slot, and epoch that describe three different positions.

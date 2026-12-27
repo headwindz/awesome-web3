@@ -8,6 +8,8 @@ You allow a call up to 80,000 gas and its receipt reports 52,000 used. The remai
 
 A wallet may estimate a [gas](../gas/en.md) limit before the transaction runs. The limit is a ceiling on execution units, while the fee settings determine what those units cost. Running out of gas can fail execution while still consuming fees.
 
+<FuelBudget />
+
 ## Setting a ceiling on execution
 
 A wallet estimates the gas required by simulating the transaction against a recent state. The signed gas limit gives the network a ceiling. With an ordinary Ethereum transaction, unused gas stays unspent. If the call needs more than its limit, the execution fails and the affected state changes are rolled back.
