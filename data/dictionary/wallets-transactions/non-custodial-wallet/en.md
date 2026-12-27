@@ -1,10 +1,10 @@
 ---
 term: "Non-Custodial Wallet"
 topic: "wallets-transactions"
-definition: "A wallet whose user controls how transactions are authorized."
+definition: "A non-custodial wallet leaves control of transaction authorization with the user. Recovery depends on the keys or recovery rules the user has set up."
 ---
 
-The user controls authorization directly or through an account policy they manage. Recovery may rely on a seed phrase, multiple signers, or guardians, depending on the wallet design.
+A wallet company shuts down. A user with a compatible backup can still authorize payments through another app because the company’s server never had to approve each transfer.
 
 When using a non-custodial wallet, recovery depends on the wallet's setup, such as a [seed phrase](../seed-phrase/en.md), a hardware signer, or smart contract recovery rules. The application can stop operating without necessarily removing the user's ability to access the account elsewhere.
 
@@ -19,6 +19,10 @@ A conventional wallet may restore access from a recovery phrase and the appropri
 ## Moving to compatible wallet software
 
 A user can recover a self-custodied account in compatible software if they have the required key material and account settings. The blockchain record remains at the same address. A smart account may use other recovery mechanisms, so the backup procedure depends on the wallet design.
+
+## Testing independence from a wallet vendor
+
+A mobile wallet might rely on one company for balance queries while signing locally. A service outage can hide balances without changing control. Determine whether a compatible client can locate the same public address and submit a signed transaction through a different provider. Contract accounts may also depend on recovery or relay services.
 
 ## Further reading
 

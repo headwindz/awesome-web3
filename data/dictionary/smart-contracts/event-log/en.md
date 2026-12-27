@@ -1,11 +1,11 @@
 ---
 term: "Event Log"
 topic: "smart-contracts"
-definition: "A record added to an EVM transaction receipt when contract execution emits an event."
+definition: "An event log is a record a contract emits during execution. Apps read logs from transaction receipts to track activity such as token transfers."
 aliases: ["Transaction Log"]
 ---
 
-Each log includes the emitting contract address, indexed topics, and data. Applications can filter logs by address and topics to track events such as token transfers. Logs emitted during a reverted call are discarded with that call’s changes.
+A ticket changes hands twice. Asking the contract for its current owner gives one name. Reading both transfer logs also reveals the intermediate owner.
 
 A token can emit a Transfer log after updating balances. An explorer decodes the fields using the contract's [ABI](../abi-application-binary-interface/en.md). Application code can index those logs, while the contract's actual state still determines the current balance.
 
@@ -20,6 +20,10 @@ The log carries information declared by its emitting contract. A token-like even
 ## Following a transfer into an explorer
 
 A token contract updates balances and emits a Transfer event during a successful transaction. An indexer reads that event and uses it to build an address's activity feed. The event helps observers track what the contract reported. A balance query reads the contract's current state directly.
+
+## Indexing several transfers in one call
+
+A payout transaction emits three Transfer events from the same token contract. A database keyed only by transaction hash would overwrite two records. Include the log index and chain identity, and save the block hash so the importer can remove records if that block later leaves the canonical chain.
 
 ## Further reading
 

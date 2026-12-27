@@ -1,10 +1,10 @@
 ---
 term: "Proof of History (PoH)"
 topic: "blockchain-basics"
-definition: "Solana’s cryptographic sequence that helps validators establish the order and timing of events."
+definition: "Solana’s proof of history provides a verifiable sequence for ordering events. Validators use that sequence as a clock when reaching consensus."
 ---
 
-Solana’s design uses a sequential hash chain as a verifiable clock. Participants can check that events were inserted at specific positions in that sequence. A separate voting mechanism determines which history validators accept.
+Two messages carry the same wall-clock time. If one was recorded earlier in Solana’s sequence, a verifier can still tell their recorded order. The sequence alone cannot tell when each sender pressed Send.
 
 Proof of History gives Solana a verifiable sequence by repeatedly hashing and inserting event references into that sequence. This helps order events, while [validators](../validator/en.md) still vote under the consensus rules to agree on the accepted chain.
 
@@ -20,7 +20,11 @@ A verifiable sequence can say how a leader ordered the data it included. Differe
 
 Think of a sequence that repeatedly feeds the previous hash into the next calculation. An event can be mixed in at a known position. A verifier can check that placement by recomputing the corresponding sequence. Solana uses this ordering mechanism alongside validator voting.
 
+## Reading an event sequence
+
+Suppose a leader incorporates an order and later its cancellation into a sequence. A verifier can replay the intervening computations and check their recorded order. To determine whether the order filled, an exchange also needs the accepted transaction history and the trading program’s execution result.
+
 ## Further reading
 
 - [Solana whitepaper](https://solana.com/solana-whitepaper.pdf)
-- [Solana Proof of History explainer](https://www.youtube.com/watch?v=rywOYfGu4EA)
+- [Solana on Tower BFT and the Proof of History clock](https://solana.com/news/tower-bft--solana-s-high-performance-implementation-of-pbft)

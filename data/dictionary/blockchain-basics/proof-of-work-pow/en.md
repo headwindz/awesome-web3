@@ -1,10 +1,10 @@
 ---
 term: "Proof of Work (PoW)"
 topic: "blockchain-basics"
-definition: "A mechanism that makes block production require costly computation while keeping the result easy to verify."
+definition: "Proof of work makes block producers demonstrate computational effort. Bitcoin nodes use accumulated work to choose between valid branches."
 ---
 
-Bitcoin nodes compare valid branches by cumulative expected work. A fork with more blocks can still lose if those blocks add up to less work because they were mined at lower difficulty.
+A miner may try millions of candidates before finding a qualifying block. A node checking the winning hash can skip all those failed guesses. That difference makes independent checking affordable.
 
 Miners search for hashes that satisfy a target. Nodes can check the result cheaply and compare valid histories by accumulated work. A network with a higher [hash rate](../hash-rate/en.md) generates more attempts under the same time budget.
 
@@ -19,6 +19,10 @@ An attacker could invest computing power in a branch that creates coins beyond t
 ## Why work is slow to find and quick to check
 
 In a toy network, a miner could search for a hash starting with four zeroes by changing a value and trying again. A node can check a successful attempt with one hash calculation. Real networks compare the hash as a number with a target, which the protocol can adjust over time.
+
+## Comparing branches across a difficulty change
+
+Start at the last shared block. In a simplified example, one branch adds three blocks worth two units of work each. Another adds four worth one each. A Bitcoin node comparing valid histories would prefer the six units over the four. Explorers can expose this accumulated figure as chainwork.
 
 ## Further reading
 

@@ -1,28 +1,20 @@
 ---
 term: "GMI (Gonna Make It)"
 topic: "crypto-culture"
-definition: "An expression of confidence that someone will succeed in crypto. Often used to encourage or acknowledge smart decisions and positive behavior in the crypto community."
+definition: "GMI means “gonna make it.” People use it to encourage someone or praise a promising choice."
 ---
 
-A reply such as “you're gmi” offers encouragement, often playfully. Adding a W turns that individual reassurance into the collective expression WAGMI.
+“You fixed the bug on your first day? GMI.” A teammate is predicting a bright future for the new contributor. The previous sentence supplies the missing subject.
 
-GMI expresses optimism about an individual or project. Its counterpart [NGMI](../ngmi-not-gonna-make-it/en.md) expresses doubt or teasing disapproval. Neither abbreviation indicates that an outcome has been assessed.
+## Who’s going to make it?
 
-## Encouragement and in-group shorthand
+Under a first working demo, GMI might mean “you’ve got what it takes.” After a team ships a long-awaited update, it can mean “this project has a chance.” In both cases it’s a quick way to encourage someone without writing a full review.
 
-A reply of GMI can mean that someone expects a friend, builder, or community to succeed. It often rewards a behavior the group admires, such as sharing useful information or staying with a project. The tone can be earnest or exaggerated.
+Change the reply to [NGMI](../ngmi-not-gonna-make-it/en.md) and the literal meaning flips. Between friends, a laughing reaction after a harmless mistake may signal teasing. Directed at a newcomer asking for help, the same reply can sound dismissive.
 
-## Success can mean several things
+## Encouragement after a setback
 
-One group may use it for building a product, another for a speculative outcome. Read nearby messages to determine the goal being implied. The phrase establishes a social expectation. Evidence about whether the project can meet it comes from the project itself.
-
-## An example from a build thread
-
-Someone posts a first working demo and receives a GMI reply. In that context the reply probably encourages the person to keep building. It does not tell readers what the demonstration covers or whether deployment is ready. The demo and its release information are the relevant evidence for those questions.
-
-## How gmi is used in a reply
-
-Someone posts a fix that helps their community recover from a rough launch. A reply of “gmi” expresses confidence in that person or project. The phrase is informal encouragement and can also be used ironically after a lucky outcome.
+A first-time contributor posts that a reviewer returned their patch with twelve comments. “You’re GMI, start with the failing test” combines encouragement with a concrete suggestion. In a release summary, keep the test result and review status separate from that expression of confidence.
 
 ## Further reading
 

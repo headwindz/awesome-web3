@@ -1,10 +1,10 @@
 ---
 term: "Double Spending"
 topic: "security"
-definition: "An attempt to spend the same funds in two conflicting transactions."
+definition: "Double spending means trying to use the same funds for conflicting payments. Consensus determines which payment can become part of the accepted history."
 ---
 
-Two transactions may try to spend the same Bitcoin output. A valid chain can contain only one spend. The recipient's confidence grows as more work accumulates after inclusion.
+A café and a bookshop each see a payment spending the same Bitcoin output. Each payment might look valid in isolation. Once one spends the output, the other can no longer use it on that history.
 
 If a payer broadcasts two transactions that spend the same [UTXO](../../wallets-transactions/unspent-transaction-output-utxo/en.md), a node can see both, but a valid chain history can include at most one. A recipient waiting for confirmations is reducing the chance that its accepted payment disappears from the eventual history.
 
@@ -19,6 +19,10 @@ A pending notice can make a payment visible before the network resolves a confli
 ## Why two payments can conflict
 
 Imagine two transactions both try to spend the same unspent output to different shops. Each might circulate before the conflict is resolved. In one valid history, only one can spend that output. Waiting for settlement gives a merchant more evidence about which transaction the network will recognize.
+
+## Why a replacement may still pay the merchant
+
+A Bitcoin wallet can replace a pending payment with a higher-fee transaction spending the same inputs. If the new outputs still pay the invoice address in full, the merchant can credit the confirmed replacement once. A settlement system should inspect outputs and the invoice status before treating a changed transaction ID as a lost sale.
 
 ## Further reading
 

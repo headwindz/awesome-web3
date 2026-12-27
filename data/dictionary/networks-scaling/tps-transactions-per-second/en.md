@@ -1,10 +1,10 @@
 ---
 term: "TPS (Transactions Per Second)"
 topic: "networks-scaling"
-definition: "A throughput measure that counts transactions processed per second under a given workload."
+definition: "Transactions per second (TPS) measures throughput by dividing a transaction count by elapsed seconds. Comparisons depend on which transactions count."
 ---
 
-Read the counting rule before comparing TPS figures. A network might report submitted transactions, successfully executed user transactions, or transactions that include validator votes. The elapsed time to finality is a separate measurement.
+A network records 6,000 transactions in one minute. That averages 100 TPS. It could have processed most of them in a burst, so the average tells you little about any one user’s wait.
 
 To interpret a TPS figure, check the measurement interval and what the source counted as a [transaction](../../wallets-transactions/transaction/en.md). One transaction can bundle many app actions, and two networks may count different activity even when they report the same unit.
 
@@ -16,9 +16,13 @@ A throughput figure can count simple payments, contract calls, internal votes, o
 
 A chain can process many transactions per second while a particular action still waits for a block or stronger finality. Sustained throughput, latency, failure rate, and workload mix answer different questions. Use the measurement closest to the activity being compared.
 
-## Comparing two throughput claims
+## Seeing a burst in the average
 
-A system processing 600 transactions over 10 seconds averages 60 TPS during that interval. Another system may count bundled operations or internal votes differently. Meaningful comparisons identify what was counted, the time window and the workload.
+If all 6,000 transactions landed in the first ten seconds, the active interval would average 600 TPS and the next fifty seconds would have none. The full minute would still average 100 TPS. A peak figure needs its measurement window.
+
+## Comparing completed work
+
+One chain records 100 transactions per second, each paying ten recipients. Another records 500 single-recipient payments per second. Assuming all succeed, the first delivers 1,000 payouts per second. A payroll service should also track failures and time to settlement when comparing the two systems.
 
 ## Further reading
 

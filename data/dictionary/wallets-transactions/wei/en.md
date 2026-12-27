@@ -1,10 +1,10 @@
 ---
 term: "Wei"
 topic: "wallets-transactions"
-definition: "The smallest denomination of Ether, named after Wei Dai, a cryptography pioneer. 1 ETH equals 1,000,000,000,000,000,000 Wei (10^18 Wei). Wei is used for precise calculations in smart contracts."
+definition: "Wei is the smallest unit of ether. Ethereum applications use whole numbers of wei to represent exact amounts, with 10¹⁸ wei in one ETH."
 ---
 
-Ethereum RPC responses can return balances as hexadecimal integers denominated in wei. Using integers lets applications represent tiny values with exact arithmetic before formatting them as ETH.
+Split 10 wei equally among three accounts using whole units. Each receives 3 wei and 1 remains. A contract needs an explicit rule for handling that remainder.
 
 One [ether](../../tokens-nfts/ether-eth/en.md) equals 10^18 wei. Contracts can therefore account for tiny fractions using integers, and a wallet can convert those integers into a decimal display for the user.
 
@@ -19,6 +19,10 @@ A JSON-RPC response may encode a wei amount as a hexadecimal integer. A fee pric
 ## Reading balances returned by software
 
 An Ethereum RPC response can report a balance of 1,500,000,000,000,000,000 wei. A wallet divides by one quintillion to display 1.5 ETH. Working in whole wei gives software an exact integer representation for the smallest amount.
+
+## Preventing rounding in an invoice
+
+A payment of 1.000000000000000001 ETH equals 1000000000000000001 wei. A floating-point conversion may discard the last wei. Parse the decimal text directly into an integer, compare it with the onchain amount and round only the display. Test with two invoices that differ by one wei.
 
 ## Further reading
 

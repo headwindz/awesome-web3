@@ -1,10 +1,10 @@
 ---
 term: "Soulbound Token (SBT)"
 topic: "tokens-nfts"
-definition: "A non-transferable NFT that is permanently bound to a wallet address. Proposed by Vitalik Buterin, SBTs represent identity, credentials, achievements, or reputation that cannot be sold or transferred, enabling decentralized identity and social reputation systems."
+definition: "A soulbound token ties a credential or other record to an account by restricting transfers. Revocation and recovery depend on the implementation."
 ---
 
-Non-transferability can be implemented in more than one way. Some schemes let a holder burn or revoke an association. A credential app also has to decide whether and how to reissue an item when a user changes wallets.
+A school issues a nontransferable badge to a graduate. If the graduate changes wallets, an ordinary transfer cannot move it. The school needs a recovery or reissue process.
 
 A community might issue an SBT for completing a course. The holder can show that an address received it, while the credential is only as meaningful as its issuer and the link between the address and person. Its transfer rules distinguish it from a typical [NFT](../nft-non-fungible-token/en.md).
 
@@ -19,6 +19,10 @@ People can lose keys or need to change wallets. A credential system needs a poli
 ## Issuing a credential that stays with an account
 
 A course provider could issue a nontransferable completion token to a learner's wallet. A verifier can check who issued it and which address received it. The credential's reliability also depends on how the issuer checked identity and whether its design allows revocation or reissue after account loss.
+
+## Replacing a lost credential
+
+A school issues a nontransferable diploma to a graduate’s address. If the graduate changes wallets, the issuer can verify identity and, where its rules permit, invalidate the earlier credential and issue a replacement. A verifier should check issuer and revocation status as well as the token’s locked flag.
 
 ## Further reading
 

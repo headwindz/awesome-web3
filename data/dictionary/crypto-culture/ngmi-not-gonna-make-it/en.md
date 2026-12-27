@@ -1,10 +1,10 @@
 ---
 term: "NGMI (Not Gonna Make It)"
 topic: "crypto-culture"
-definition: "An expression suggesting someone made a poor decision or lacks understanding. The opposite of GMI, NGMI is used (often jokingly) to criticize bad investment decisions or negative behavior."
+definition: "NGMI means “not gonna make it.” It can be a put-down or a joke about one’s own mistake."
 ---
 
-A community member may use NGMI to tease a friend or criticize a risky action. Its tone can range from playful to dismissive, depending on context.
+“Forgot my demo password. NGMI.” The speaker is making fun of a setback. Directed at a newcomer asking for help, the same reply could be dismissive.
 
 People may use NGMI to mock selling too early or to criticize a project decision. The mirror phrase [GMI](../gmi-gonna-make-it/en.md) conveys optimism. Both signal the speaker's attitude and can be used ironically.
 
@@ -20,9 +20,9 @@ If one person uses NGMI after another declines a risky action, the discussion ma
 
 A friend can use NGMI after a harmless typo as a joke. A promoter might use the same letters to ridicule someone who asks for proof of backing. In a disagreement, translate the reply into the underlying evidence question and see whether the evidence was actually supplied.
 
-## Recognizing an ironic or dismissive reply
+## Turning criticism into a bug report
 
-If someone forgets to check which network a demo runs on, a friend might joke “NGMI.” In a heated community thread the same phrase may dismiss a person who disagrees. Read the tone and relationship before taking it as literal judgment.
+“Mobile users are NGMI” under a wallet demo gives the developer little to reproduce. “The confirmation button disappears when the keyboard opens on a small screen” identifies a condition and a symptom. A moderator can ask for device details and retain the useful observation without repeating the insult.
 
 ## Further reading
 

@@ -1,11 +1,11 @@
 ---
 term: "Peg / Depeg"
 topic: "tokens-nfts"
-definition: "A peg is an asset’s target price relationship. A depeg is a deviation from that target."
+definition: "A peg is a target exchange rate against a reference asset. A depeg occurs when the market price moves away from that target."
 aliases: ["Peg","Depeg","De-pegging"]
 ---
 
-A dollar-pegged stablecoin targets one US dollar per token. Market trades can clear above or below that level, even when an issuer offers eligible customers redemption at a fixed rate. Market liquidity and access to the redemption process affect how closely the traded price follows the target.
+A token targets $1 but trades at $0.97. The gap is three cents per token, or 3% below target. The chart measures the gap without explaining its cause.
 
 If a dollar-targeting token trades below one dollar, traders may buy and [redeem](../redemption/en.md) it for the target value if that right is available and reliable. Restrictions or uncertainty about redemption can weaken that route back toward the peg.
 
@@ -20,6 +20,10 @@ A temporary imbalance in one pool and a failure of the underlying redemption mec
 ## When a price moves away from its target
 
 A stablecoin aiming for $1 might trade at $0.97 on a venue during heavy selling. If eligible traders can redeem it for $1 and trust that process, buying and redeeming can help narrow the difference. Fees, delays and limits can keep an apparent arbitrage from closing the gap.
+
+## How fees can leave a price gap
+
+Buying 1,000 tokens at $0.997 costs $997. An eligible holder redeeming for $1,000 but paying $5 in total costs receives $995 net. The apparent $3 spread becomes a $2 loss. Smaller orders can therefore trade away from the peg even when redemption is operating.
 
 ## Further reading
 

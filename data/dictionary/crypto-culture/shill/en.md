@@ -1,10 +1,10 @@
 ---
 term: "Shill"
 topic: "crypto-culture"
-definition: "To aggressively promote a cryptocurrency or NFT project, often for personal gain. While sharing legitimate excitement is common, shilling typically implies exaggerated or misleading promotional tactics."
+definition: "To shill is to promote a project aggressively, often while standing to benefit if others buy in."
 ---
 
-A paid token promotion and an unsolicited pitch can both be called shilling. Disclosure, ownership, and independently checkable claims help readers interpret the pitch.
+“Shill me your project” invites a pitch. “You’re shilling” questions the speaker’s motives. The invitation changes the tone of the same verb.
 
 A shill may post about a token while receiving payment or already holding a large position. The term signals concern about an incentive to persuade, making it a cue for [independent research](../dyor-do-your-own-research/en.md) into the claims.
 
@@ -20,11 +20,12 @@ Look for holdings, compensation, referral links, or a relationship to the issuer
 
 A post can say a token is widely used and include an affiliate link. The link gives the author a potential incentive. Actual usage can be explored through deployed applications and transaction activity, with a clear definition of what counts as use. The incentive and the evidence are evaluated separately.
 
-## Looking for the incentive behind a post
+## Tracing a wave of recommendations
 
-A creator repeatedly promotes a token and shares a referral link. Readers may call it shilling because the promotion and its incentive are visible. Even when a promoter sounds sincere, disclosed holdings, compensation and supporting evidence give the praise more context.
+Five accounts describe a feature with the same unusual wording and link to one announcement. Follow the links back to the original release. If none of the accounts tested the feature independently, the five posts provide evidence of distribution. Count the underlying announcement once when checking the feature claim.
 
 ## Further reading
 
 - [CFTC guide to digital asset fraud](https://www.cftc.gov/LearnAndProtect/digitalassetfrauds)
 - [CFTC advisory on crypto pump-and-dump schemes](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/beware_virtual_currency_pump_dump.html)
+- [CoinMarketCap on shilling](https://coinmarketcap.com/academy/glossary/shilling)

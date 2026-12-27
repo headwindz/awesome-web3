@@ -1,11 +1,11 @@
 ---
 term: "Chain ID"
 topic: "networks-scaling"
-definition: "A numeric identifier used to distinguish Ethereum-compatible chains in transaction signing."
+definition: "A chain ID identifies a network. Ethereum-style wallets include it in transaction signatures to limit reuse on other chains with different IDs."
 aliases: ["Chain Identifier"]
 ---
 
-EIP-155 introduced the chain ID into protected legacy transaction signatures, and newer transaction types carry it as a field. Two networks can have similar-looking addresses and different chain IDs. Including the chain ID makes a signature for one chain unsuitable for replay on another with a different ID.
+The same address can appear on two networks. A wallet preparing an Ethereum transaction includes a numeric network identifier so the signature can be tied to the intended chain.
 
 Two EVM networks can use the same address format, but distinct chain IDs let transaction signatures be bound to the intended network. Check the chain ID when configuring a [wallet](../../wallets-transactions/wallet/en.md) or RPC connection.
 
@@ -20,6 +20,10 @@ Some structured signatures also carry a chain ID in their domain. An application
 ## How a wallet distinguishes two EVM networks
 
 Two networks can use the same account address format, so a wallet also tracks their chain IDs. A transaction signed for one chain ID is rejected on a chain using a different ID under the corresponding replay-protected signing rules. The balance shown still depends on which network the wallet is querying.
+
+## Keeping deployment records separate
+
+A developer stores contract addresses under the application name alone. Deploying a test version overwrites the production entry. Keying the registry by chain ID and application version lets the interface select the right deployment after checking the connected provider. Private networks that reuse an ID need an additional identifier.
 
 ## Further reading
 

@@ -1,10 +1,10 @@
 ---
 term: "Optimism"
 topic: "networks-scaling"
-definition: "An Ethereum scaling ecosystem that includes OP Mainnet and the open-source OP Stack."
+definition: "Optimism is an Ethereum scaling ecosystem that includes the OP Mainnet rollup and the OP Stack software used to build similar chains."
 ---
 
-OP Mainnet runs on Ethereum using the OP Stack. Other chains can run the same stack, so the software name alone does not identify which chain holds a balance or which withdrawal rules apply.
+A trader sees a quick confirmation on OP Mainnet. A withdrawal through the standard bridge follows a separate timetable because Ethereum must also accept the relevant result.
 
 OP Mainnet uses an [optimistic rollup](../optimistic-rollup/en.md) design, while the OP Stack is the software framework other chains can use. Using the same framework does not make two chains share balances, transaction history, or configuration.
 
@@ -23,6 +23,10 @@ Start with the OP Mainnet receipt for the call. If the action initiates a withdr
 ## Reading the name in a wallet or article
 
 A wallet listing “OP Mainnet” refers to a specific Ethereum layer 2. An article discussing the OP Stack may refer to software used to build additional chains. Each chain has its own balances and transactions, even when the chains share parts of their technical design.
+
+## Locating a pending OP Mainnet withdrawal
+
+A standard withdrawal starts with an L2 transaction. Once the relevant state claim is available, someone submits evidence of the withdrawal on Ethereum. Finalization requires the applicable waiting and dispute conditions to be satisfied. Record both Ethereum transactions separately to distinguish a missing proof from a withdrawal that is ready to finalize.
 
 ## Further reading
 

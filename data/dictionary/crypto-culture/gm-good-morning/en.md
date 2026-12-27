@@ -1,28 +1,20 @@
 ---
 term: "GM (Good Morning)"
 topic: "crypto-culture"
-definition: "A friendly greeting commonly used in Web3 communities regardless of time of day. GM has become a cultural staple in crypto Twitter and Discord, symbolizing community and positivity."
+definition: "GM means “good morning.” In a global chat it works as a casual hello at any hour."
 ---
 
-A short “gm” often opens a post or acknowledges a community member across time zones. It can appear at any hour as a greeting or check-in.
+Someone posts “gm” at your midnight. You can reply “gm” without waiting for sunrise. In a global [Discord](../discord/en.md) server, the greeting often means “I’m here for the day.”
 
-GM is often a general greeting in a project's [Discord](../discord/en.md), even if participants live in different time zones. It can be a lightweight way to acknowledge the group before getting into project discussion.
+## Reading a thread
 
-## A greeting in a global community
+Imagine an artist posts “gm, here’s the first sketch.” A row of gm replies acknowledges the artist. “I like the second color better” gives feedback on the work. If you’re collecting reactions to the sketch, counting every greeting as a vote would exaggerate support.
 
-Crypto users post GM as a simple acknowledgment in chats or social feeds. With participants in different time zones, it can function more like saying hello than reporting when someone woke up. A project may also use it as a recurring way to welcome participants.
+The same familiarity can make an unsolicited message feel trustworthy. If a greeting leads straight to a wallet request, check who sent it and where the link goes before acting.
 
-## What context adds
+## Opening a daily thread
 
-A plain GM can be friendly small talk. Combined with a claim link or a wallet prompt, the greeting remains separate from the action being requested. Read who sent the message and what it asks you to do, especially in an unfamiliar direct message.
-
-## How the greeting travels
-
-A community manager can post GM and receive replies hours later from people elsewhere in the world. The message opens a conversation without assigning a time or task. In a thread about a release, the actual release time comes from the schedule, even if the announcement starts with GM.
-
-## Joining a conversation with gm
-
-A contributor might post “gm” before sharing a project update, and others may answer from different time zones. In that context the term works as a casual greeting and a sign that someone is around. It rarely needs a literal reading of the local time.
+A host posts “gm, what are you building today?” The greeting makes it easy for newcomers to join without preparing a formal introduction. A useful reply adds one concrete detail, such as “gm, testing wallet recovery on Android.” That gives another tester a reason to start a conversation.
 
 ## Further reading
 

@@ -1,25 +1,21 @@
 ---
 term: "Unspent Transaction Output (UTXO)"
 topic: "wallets-transactions"
-definition: "A transaction output that remains available to spend under the rules attached to it."
+definition: "An unspent transaction output (UTXO) is an amount from an earlier transaction that remains available to spend. Spending it consumes the whole output and can create change."
 aliases: ["UTXO","Unspent Output"]
 ---
 
-A Bitcoin transaction consumes selected outputs in full, creates new outputs for recipients, and often returns the excess to a new change output. The difference between total inputs and total outputs becomes the transaction fee. Wallets calculate spendable balances by identifying UTXOs whose spending conditions they can satisfy.
+Your wallet has separate outputs of 4,000 and 7,000 sats. To pay 9,000 with a 500-sat fee it spends both, returning 1,500 sats as a fresh output you control.
 
 If a wallet spends a 3-unit UTXO to pay 2 units, it can create one output for the recipient and a change output for itself, with inputs minus outputs covering any fee. Those outputs are independently spendable in later [transactions](../transaction/en.md).
 
-## Making change from existing outputs
+## Reconciling both sides of the payment
 
-Suppose a Bitcoin wallet controls a 10,000-sat output and needs to pay 6,000 sats with a 500-sat fee. The transaction can consume the entire input, create a 6,000-sat output for the recipient, and return 3,500 sats as change. The original output becomes spent, and the new outputs can be spent under their own conditions.
+The inputs total 11,000 sats. The two new outputs total 10,500 sats, leaving 500 as the fee. The wallet must consume both old outputs in full, so the 1,500 sats coming back to you have a new identity in the transaction history.
 
 ## Why wallet balance and inputs look different
 
 A wallet adds its spendable outputs to show a balance. Its next transaction may use one large output or several small ones. More inputs can affect transaction size and fees. Explorers show these individual inputs and outputs, so a large input should not be mistaken for the amount paid to the recipient.
-
-## Paying with one output and receiving change
-
-Suppose a wallet spends a 1 BTC output to pay 0.3 BTC and the fee is 0.001 BTC. The transaction can create one output for 0.3 BTC to the recipient and another for 0.699 BTC back to the sender. The original 1 BTC output becomes spent.
 
 ## How it works
 
@@ -27,7 +23,12 @@ Suppose a wallet spends a 1 BTC output to pay 0.3 BTC and the fee is 0.001 BTC. 
 2. **Create new outputs**: One pays the recipient and another can return the change.
 3. **Account for the fee**: The input value minus the output values is the transaction fee.
 
+## Choosing between one input and many
+
+One wallet holds a single 100,000 sat output. Another holds twenty outputs of 5,000 each. Funding an 80,000 sat payment plus fees from the second wallet requires at least seventeen inputs. With comparable script types the extra inputs increase transaction size, so the same fee rate produces a larger total fee.
+
 ## Further reading
 
 - [Bitcoin developer guide to transactions](https://developer.bitcoin.org/devguide/transactions.html)
 - [Bitcoin developer guide to the block chain](https://developer.bitcoin.org/devguide/block_chain.html)
+- [Bitcoin transaction costs](https://developer.bitcoin.org/devguide/payment_processing.html)

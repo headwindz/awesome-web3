@@ -1,10 +1,10 @@
 ---
 term: "WAGMI (We're All Gonna Make It)"
 topic: "crypto-culture"
-definition: "An optimistic rallying cry expressing confidence in collective success. WAGMI embodies the community spirit and shared belief in Web3's long-term potential, often used during market downturns."
+definition: "WAGMI means “we’re all gonna make it.” People use it to express confidence in the group or keep spirits up during a setback."
 ---
 
-A group may say WAGMI after a shared milestone or during a market downturn. It expresses solidarity and optimism about the group.
+A team misses a deadline and someone replies “WAGMI.” The “we” includes the people facing the setback. It offers encouragement while leaving the new date open.
 
 WAGMI expresses collective encouragement, often when a community is building or facing a setback. It is related to [GMI](../gmi-gonna-make-it/en.md), which can describe a single person or project as well as a group.
 
@@ -20,9 +20,9 @@ A project can succeed by one definition while participants have different result
 
 After a difficult release, a team can post WAGMI to thank everyone for continuing the work. A trading chat can use the same phrase after a price rise. In the first setting it signals solidarity, while in the second it may express shared confidence in a market outcome.
 
-## Using wagmi after a setback
+## Making room for different outcomes
 
-After a test deployment fails, a contributor might post “wagmi” while the team starts debugging. The “we” turns the expression into collective encouragement. In a trading thread it can also express shared optimism, with no concrete prediction implied.
+After a project wins a grant, “WAGMI” can thank volunteers who helped prepare the application. The award might fund only hosting and a single development role. A community update can preserve the celebration while linking the budget so contributors know which expenses will actually be reimbursed.
 
 ## Further reading
 

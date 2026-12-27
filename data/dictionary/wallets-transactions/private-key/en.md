@@ -1,10 +1,10 @@
 ---
 term: "Private Key"
 topic: "wallets-transactions"
-definition: "A secret value used to create digital signatures that can authorize actions for an account."
+definition: "A private key is secret data used to sign messages or transactions. Anyone with a copy can produce signatures for that key."
 ---
 
-A key can authorize a spend by producing a signature valid for the account. Wallet recovery may regenerate the key from a backup or allow a recovery policy to replace a signer.
+A friend knows your address and sends you money. Spending it requires a separate ability to produce a valid signature. In a conventional single-key wallet that ability comes from the private key.
 
 A wallet uses a private key to produce a [digital signature](../digital-signature/en.md), which others can verify without learning the key. Anyone who gains control of that key can generally authorize the same actions as its original holder.
 
@@ -19,6 +19,10 @@ A recovery phrase can derive a sequence of private keys in a typical determinist
 ## What possession of a key allows
 
 A wallet uses a private key to authorize a spend with a signature. The network can verify that signature using public information. Someone who copies the key can create signatures too, so safeguarding the key matters even if an account is already visible in an explorer.
+
+## Separating account recovery from app recovery
+
+A wallet password may protect a locally encrypted copy of a key. Changing the password protects that copy under a new password. Another device already holding the same private key can still sign for the account. Moving control of an ordinary key-based account’s assets requires a new key and an authorized transfer.
 
 ## Further reading
 

@@ -1,10 +1,10 @@
 ---
 term: "Sandwich Attack"
 topic: "security"
-definition: "A transaction-ordering attack that places trades before and after another user's swap, worsening its execution price."
+definition: "A sandwich attack places trades around another user’s swap to profit from the price movement, leaving that user with a worse execution price."
 ---
 
-For a trader, the visible effect is often a worse execution price than the initial quote. Understanding the minimum acceptable output helps explain the boundary between a valid fill and a rejected swap.
+A swap receipt shows a worse price than expected. Nearby trades may help explain the change, but a bad fill alone cannot establish that anyone deliberately surrounded the order.
 
 A sandwich relies on ordering trades around a victim's swap so the victim receives a worse rate within their allowed [slippage](../../defi/slippage/en.md). It is a specific kind of [MEV](../mev-maximal-extractable-value/en.md) tied to the way trades change pool prices.
 
@@ -23,6 +23,10 @@ If the swap paid more per token than the interface initially quoted, read the ac
 ## Why a swap can execute near its limit
 
 A swap can land between two related trades that move the price against it and then reverse much of the move. The trader might still receive at least their minimum amount while getting a worse result than the earlier quote. Reviewing the surrounding transactions helps distinguish the pattern from general market movement.
+
+## Estimating the effect on a buyer
+
+A buyer receives 96 tokens. Replaying the same order from the state immediately before the suspected opening trade gives 99 after the same fees. The difference is three tokens under that comparison. To attribute the gap, check for unrelated trades in between and trace whether the surrounding positions actually offset each other.
 
 ## Further reading
 

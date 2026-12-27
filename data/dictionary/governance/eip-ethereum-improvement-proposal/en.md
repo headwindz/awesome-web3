@@ -1,10 +1,10 @@
 ---
 term: "EIP (Ethereum Improvement Proposal)"
 topic: "governance"
-definition: "A design document providing information to the Ethereum community about a proposed new feature or process. EIPs describe standards for the Ethereum platform, including core protocol changes (EIP-1559 fee market, EIP-4844 proto-danksharding), client APIs, and contract standards like ERC-20 and ERC-721."
+definition: "An Ethereum Improvement Proposal (EIP) documents a proposed change or convention so others can review its design and implementation requirements."
 ---
 
-An EIP is a written specification with a documented process for review and status. Acceptance of a standards document and activation of a protocol change are separate events.
+A wallet developer cites EIP-20 and a network engineer cites EIP-1559. One describes a token interface, the other changed transaction fees. The shared numbering system covers several kinds of proposals.
 
 An EIP records a proposal for others to inspect, debate, and implement. Some EIPs propose Ethereum protocol changes, while ERCs such as [ERC-20](../../tokens-nfts/erc-20/en.md) specify shared conventions that applications and contracts can adopt.
 
@@ -23,6 +23,10 @@ A developer decoding a permit can start with ERC-2612 for the fields that belong
 ## What a proposal number tells you
 
 A wallet developer looking up EIP-712 can read the proposed data format and compare it with what wallets actually support. The number identifies a document. Check its type, status and implementation because publication in the EIP repository alone does not activate any changes on a network.
+
+## From specification to acceptance test
+
+A wallet developer implementing a transaction format can turn each required field into a test case. Start with a valid example, omit a required field and record the expected rejection. Then check the target network’s upgrade history. A published specification alone says little about which historical blocks support the format.
 
 ## Further reading
 

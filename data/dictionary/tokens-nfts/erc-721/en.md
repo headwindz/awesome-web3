@@ -1,10 +1,10 @@
 ---
 term: "ERC-721"
 topic: "tokens-nfts"
-definition: "An Ethereum standard for tracking distinct token IDs and transferring ownership of those tokens."
+definition: "ERC-721 defines how contracts track ownership and transfers of distinct tokens. A token ID identifies one item within a contract."
 ---
 
-Within an ERC-721 contract, a token ID identifies a specific NFT. Ownership and transfer are standard interfaces. Metadata is optional and can point to a separate resource.
+Two collections each sell token 42 on the same chain. To identify the one you mean, pair the number with the collection’s contract address.
 
 With ERC-721, ownership is tracked by token ID within a contract. An app can ask who owns a specific ID and may separately load its [metadata](../nft-metadata/en.md). Two collections can both have a token numbered 42 because the contract is part of the identity.
 
@@ -19,6 +19,10 @@ A wallet can ask for a metadata URI and use it to display a name or image. Stora
 ## How a marketplace identifies one collectible
 
 An ERC-721 collection can contain tokens numbered 1 through 100. The contract address and token ID together identify a collectible on a given chain. A marketplace can ask who owns ID 34, then load its metadata to show the image and attributes.
+
+## Sending an NFT to a contract
+
+When safeTransferFrom sends an NFT to a contract with code, the recipient must return the expected value from onERC721Received. A vault can use that callback to record the depositor and token ID. An incompatible response reverts the transfer, helping avoid deposits into contracts unable to handle them.
 
 ## Further reading
 

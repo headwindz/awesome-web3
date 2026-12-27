@@ -1,10 +1,10 @@
 ---
 term: "Quantum Computing"
 topic: "security"
-definition: "A computing model that uses quantum states and may eventually threaten widely used digital signature schemes."
+definition: "Quantum computers process information using quantum states. Blockchain developers study how to migrate signatures to standards designed for a future with powerful quantum machines."
 ---
 
-Future large, error-corrected quantum computers could threaten common public-key signature schemes. Migration would require deploying and adopting replacement signatures before old keys became unsafe.
+A headline counts qubits. A wallet owner wants to know whether a signature system remains secure. The gap between those questions includes how reliably a machine can complete a computation despite errors.
 
 Some quantum algorithms could threaten widely used public-key schemes if sufficiently capable hardware becomes available. The potential effect differs by primitive, so a [digital signature](../../wallets-transactions/digital-signature/en.md) scheme and a hash function need separate analysis.
 
@@ -23,6 +23,10 @@ An algorithm that promises a speedup under stated conditions does not establish 
 ## Why signatures and hashes are discussed separately
 
 A blockchain signature relies on the difficulty of deriving a private key from public information. A hash serves a different job, such as linking blocks. Researchers analyze quantum algorithms against each kind of primitive separately. A network upgrade would also need a plan for moving users to new signing methods.
+
+## Testing a wallet migration
+
+A quantum processor manipulates qubits with operations that change the probabilities of measurement outcomes. For a wallet team planning a transition to standardized post-quantum signatures, the immediate engineering task is interoperability. A test network can check that a hardware device signs, a relay forwards the larger message and a node validates it under the same versioned rules.
 
 ## Further reading
 

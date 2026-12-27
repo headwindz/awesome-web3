@@ -61,7 +61,7 @@ const zh = {
   previous: '上一条',
   results: '词典搜索结果',
   search: '搜索词典',
-  summary: '简明释义',
+  summary: 'TL;DR · 简明释义',
   title: 'Web3 词典',
   topics: '词典主题',
   tryAgain: '试试更短的词组或其他关键词。',

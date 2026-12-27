@@ -1,10 +1,10 @@
 ---
 term: "Price Impact"
 topic: "defi"
-definition: "The effect of a trade’s own size on the price it receives from available liquidity."
+definition: "Price impact is the change in price caused by your own trade as it consumes available liquidity."
 ---
 
-With an automated market maker, a larger trade relative to pool depth changes the balance of assets more, usually worsening the average execution price. An app can estimate this impact before submission. Slippage can also arise after a quote, for example when other trades change the pool before execution.
+A quote for one token is $10. A quote for ten averages $10.30 each at the same instant. With fees excluded, the larger order itself accounts for the 3% premium in this example.
 
 Buying from a shallow [liquidity pool](../liquidity-pool/en.md) changes the reserve ratio more for each unit bought. A quote for a large trade therefore reflects a worse average rate than a tiny trade, even if no other transaction moves the market first.
 
@@ -16,9 +16,13 @@ In many pools, buying an asset reduces its reserve and raises the price quoted t
 
 A route quote can already include that trade's expected impact. Another transaction arriving first can then change the executable quote further. Compare the current size-sensitive quote with a reference price to study impact, and compare the actual execution with your quote to study slippage.
 
-## Measuring the effect of your order
+## Reading the total on the quote
 
-Suppose the pool's current marginal price is $10 per token, but buying 20 tokens costs $220 before fees. Your average execution price is $11, or 10% above that reference. This difference comes from consuming liquidity along the pool's pricing curve. The same pool can quote a smaller price impact for a smaller trade.
+At the initial price, ten tokens would cost $100. The larger quote asks for $103. That $3 difference is visible before anyone submits the order. If the price moves again while the order waits, compare the final execution with the $103 quote to measure that separate change.
+
+## Does splitting a trade help?
+
+In a fee-free constant-product pool, two consecutive buys that remove five tokens each leave the same final reserves as one purchase of ten, provided nobody else trades. The second order starts where the first ended. Splitting across independent pools can change the result because the second pool still has its original reserves.
 
 ## Further reading
 

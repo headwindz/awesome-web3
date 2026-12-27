@@ -1,10 +1,10 @@
 ---
 term: "DYOR (Do Your Own Research)"
 topic: "crypto-culture"
-definition: "A common reminder to independently verify information before making investment decisions. In crypto, DYOR emphasizes the importance of personal due diligence rather than blindly following others' advice."
+definition: "DYOR means “do your own research.” In practice, it means tracing a claim back to evidence you can check yourself."
 ---
 
-For a claim that a contract upgrade is imminent, useful evidence includes the proposal, its voting status, the actual onchain transaction, and who has execution authority.
+A post claims a team has locked its tokens for a year. Turn DYOR into a specific question. Which address holds the tokens, and what rule prevents an early release?
 
 For an unfamiliar project, DYOR could mean reading its [whitepaper](../../blockchain-basics/whitepaper/en.md), checking what code is deployed, and identifying who can change it. The point is to verify concrete claims using evidence independent of the person promoting them.
 
@@ -20,9 +20,9 @@ DYOR is an invitation to verify, and sometimes a shorthand disclaimer appended t
 
 If a post says every team allocation is locked, look for the named vesting contracts and the allocation they actually hold. Inspect whether the administrator can change the beneficiary or unlock schedule. The announcement and the onchain configuration then give you specific facts to compare.
 
-## Turning a slogan into a check
+## Reproducing a user count
 
-Suppose a post claims a token cannot be minted again. Find the project documentation and the deployed contract address, then check who has mint authority and whether an upgrade could change it. Write down what you verified and what you had to take on trust. That is more informative than counting endorsements.
+A team reports 10,000 users. Ask which contract, dates and actions it counted. If the source contains 10,000 calls from 600 addresses, group calls by sender and inspect whether a relayer submitted transactions for other people. Even the distinct address count may be a poor estimate of people.
 
 ## Further reading
 

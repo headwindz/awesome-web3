@@ -1,26 +1,27 @@
 ---
 term: "Wrapped Token"
 topic: "tokens-nfts"
-definition: "A token that represents an underlying asset in a different format or on a different network."
+definition: "A wrapped token represents another asset in a form that a different contract or network can use. Its value depends on how it can be exchanged back."
 ---
 
-Wrapping may turn a native asset into a token on the same chain or represent an asset from another chain. Redemption depends on the wrapper contract, bridge, or custodian, and market parity can vary.
+A trading contract expects every asset to support ERC-20 transfers and allowances. Native ETH doesn’t provide those methods. Wrapping 2 ETH gives you 2 WETH that the trading contract can handle in the same way as other ERC-20 balances.
 
-A wrapped representation can make an asset usable under another token interface or on a different chain. A [bridge](../../networks-scaling/bridge/en.md) version may depend on a custodian or contract redeeming the representation for the original, so the wrapper's backing matters.
+## Who can get the ETH back?
 
-## How a representation is created
+In the standard Ethereum wrapper, the contract holds the deposited ETH. Suppose you send 0.5 WETH to a friend. You can now unwrap 1.5 WETH and your friend can unwrap 0.5 WETH. The right to withdraw follows the token, even though you made the original deposit.
 
-A wrapping contract can accept an asset and issue an equivalent token under another interface. WETH, for example, lets users hold ETH value in a form that follows the ERC-20 interface. Other wrappers use custodians or bridges to represent an asset from a different chain.
+The wrapper reduces the caller’s WETH balance and releases the corresponding ETH. On Ethereum, an ordinary transaction from your own account still requires ETH for gas. That matters if you wrap your entire spendable balance.
 
-## Why the unwrap matters
+## When the original asset is on another network
 
-Before treating a wrapper as interchangeable with the original, trace the process for releasing what backs it. Local contract wrapping and cross-chain representations have different dependencies. Some depend on a custody arrangement or cross-chain message, and others redeem through a contract on the same network.
+A [bridge](../../networks-scaling/bridge/en.md) may issue a token backed by funds locked elsewhere. To redeem it, the destination network needs evidence that the corresponding tokens were taken out of circulation. Check which bridge issued the token and where the backing is held. Two tokens with the same ticker can have entirely different withdrawal paths.
 
-## What backs a token representation
+## Accounting for both sides of a wrap
 
-An ETH wrapper can accept 1 ETH and issue 1 WETH, which a holder can later unwrap through the same contract. A cross-chain wrapped asset may instead rely on a custodian or bridge to hold its backing. In either case, look for who controls the backing and what the redemption path requires.
+A user wraps 0.6 of one ETH into WETH. Ignoring gas, the wallet now has 0.4 ETH and 0.6 WETH. A swap contract can request an allowance for WETH, while ordinary Ethereum transaction fees still draw from the native balance. An accounting tool should record the conversion without treating it as new income.
 
 ## Further reading
 
 - [Ethereum on wrapped Ether](https://ethereum.org/what-is-ether/)
 - [Ethereum on blockchain bridges](https://ethereum.org/bridges/)
+- [Ethereum guide to wrapping and unwrapping ETH](https://ethereum.org/wrapped-eth/)

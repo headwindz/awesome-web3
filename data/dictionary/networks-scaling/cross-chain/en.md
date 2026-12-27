@@ -1,10 +1,10 @@
 ---
 term: "Cross-Chain"
 topic: "networks-scaling"
-definition: "Technology that enables communication and asset transfers between different blockchain networks. Cross-chain solutions allow developers to build applications that can interact with multiple blockchains simultaneously."
+definition: "A cross-chain operation coordinates activity on separate blockchains by passing messages or evidence between them."
 ---
 
-A cross-chain instruction passes from a source-chain transaction through a message verification system to execution on a destination chain. Source confirmation can coexist with pending or failed execution on the destination.
+A vote on one chain changes a setting on another. No coins have to move. The destination contract needs a reason to trust the message reporting the vote.
 
 A [bridge](../bridge/en.md) can move a representation of an asset, while another cross-chain service may pass a message that triggers an action. Each destination contract has to decide what evidence it trusts about what happened on the source chain.
 
@@ -19,6 +19,10 @@ Find the source transaction and look for the message or deposit it created. Then
 ## Reading an action with two transaction histories
 
 A user pays on chain A and receives a token on chain B through a messaging or liquidity service. The source payment and the destination delivery settle separately. When troubleshooting, look for the source transaction, the message or transfer status, and the destination transaction.
+
+## When delivery succeeds but execution fails
+
+A DAO sends an instruction to update a parameter on another network. The messenger authenticates the source, but the receiving contract rejects the value as out of range. Track the source transaction, message identifier and destination receipt separately. Retrying delivery alone cannot make the rejected value acceptable.
 
 ## Further reading
 

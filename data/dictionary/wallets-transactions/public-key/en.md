@@ -1,10 +1,10 @@
 ---
 term: "Public Key"
 topic: "wallets-transactions"
-definition: "A value derived from a private key that lets others verify signatures."
+definition: "A public key lets others verify signatures made with the matching private key. Some networks also use it to derive an address."
 ---
 
-A public key lets others verify signatures. Ethereum derives the familiar account address from the public key, so the address a recipient shares is usually a shorter derived identifier.
+A club publishes a verification key. Members can check a signed notice themselves, provided they know that key belongs to the club. Verifying the signature and identifying the key’s owner are separate checks.
 
 A signature verifier uses a public key to check that the signer controlled the corresponding private key. Many chains derive an [address](../address/en.md) from a public key or related data, so the two values are connected but can use different formats.
 
@@ -19,6 +19,10 @@ Bitcoin and Ethereum can derive addresses from public-key-related data, with dif
 ## What a verifier learns from public information
 
 A recipient can check that a message was signed by the key corresponding to a known public key. This proves authority over the signing key under the signature scheme. The recipient may still need other evidence to link that public key with a particular person or organization.
+
+## Verifying a release announcement
+
+A maintainer publishes a public key through the project’s established channels and signs a release manifest. A verifier checks the exact manifest against that key. If a replacement key appears only beside the new download, first confirm the change through a previously trusted channel. Verification depends on the key’s association with the maintainer.
 
 ## Further reading
 

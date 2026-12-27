@@ -1,10 +1,10 @@
 ---
 term: "Block"
 topic: "blockchain-basics"
-definition: "A unit of blockchain history containing protocol data such as a batch of transactions and a reference to the preceding block."
+definition: "A block groups transactions in a particular order and links them to the previous block. Nodes check the block before accepting its changes."
 ---
 
-A block normally references its parent’s hash, so changing older block data also changes what later blocks would need to reference. Block headers carry protocol-specific metadata. For example, Bitcoin headers commit to transactions using a Merkle root, while Ethereum also commits to state and receipts.
+Two transfers share a block number. Which happened first? On Ethereum the transaction index gives their order within that block, even though both show the same block timestamp.
 
 A block combines a header with transactions or references to the data the protocol requires. Nodes check it against prior state and the [consensus rules](../consensus-mechanism/en.md) before accepting it as part of their history.
 
@@ -19,6 +19,10 @@ Imagine two producers building on the same parent with different sets of payment
 ## Reading a block in an explorer
 
 A block page typically shows a height, a hash and a list of transactions. The height places the block in the chain, and the hash identifies that particular block. If two competing blocks are produced at the same height, their hashes distinguish them while nodes determine which branch to follow.
+
+## Replaying a busy block
+
+Suppose an Ethereum account starts with six tokens, receives four at index 2 and sends nine at index 5. A replay starts from the parent block and applies the credit first. Checking the debit against the opening balance alone would wrongly suggest that the transfer had to fail.
 
 ## Further reading
 

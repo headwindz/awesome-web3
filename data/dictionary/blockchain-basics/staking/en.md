@@ -1,10 +1,10 @@
 ---
 term: "Staking"
 topic: "blockchain-basics"
-definition: "Committing assets to support a proof-of-stake network, directly as a validator or through an arrangement such as delegation."
+definition: "Staking commits assets to help secure a proof-of-stake network. Rewards and the risk of penalties depend on the network and how the validator performs."
 ---
 
-A solo Ethereum validator receives protocol rewards and takes on operating duties. With a pooled staking product, the operator, withdrawal rules, and exposure to smart contracts can differ even when the deposited asset is the same.
+Two wallets show the same stake. One user runs a validator, the other holds a token issued by a staking service. To understand a withdrawal, trace who can request it in each case.
 
 A staking protocol can assign duties and reward participation based on committed funds. Some systems let holders delegate stake to a [validator](../validator/en.md), while lockups, rewards, and penalties depend on the network's rules.
 
@@ -19,6 +19,10 @@ A quoted reward can depend on protocol issuance, fees, participation, and an ope
 ## What happens when you delegate stake?
 
 In a network with delegation, Sam assigns stake to support a validator. The chain may let Sam keep custody while linking rewards and some risks to that validator's performance. Unstaking can take time, and the details depend on the network. A pooled service may add its own fee or withdrawal rules.
+
+## Reconciling a staking statement
+
+Suppose a pooled service earns 0.20 ETH for your share, charges 10% of rewards and allocates 0.01 ETH in penalties to you. The net change is 0.17 ETH. Check whether the service distributes that amount or increases the amount of ETH each receipt token represents before counting both as income.
 
 ## Further reading
 

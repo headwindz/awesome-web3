@@ -1,11 +1,11 @@
 ---
 term: "Onchain / Offchain"
 topic: "blockchain-basics"
-definition: "Onchain activity or data is processed or recorded through a blockchain. Offchain activity or data resides outside that chain."
+definition: "Onchain activity enters the blockchain’s shared record. Offchain activity happens elsewhere and may later settle on the chain."
 aliases: ["Onchain","Offchain","On-chain","Off-chain"]
 ---
 
-An app may compute a result offchain and submit a hash, signature, or proof onchain. A rollup can execute a transaction on its Layer 2 and then publish data or commitments to Layer 1. In that case the same execution is onchain from the L2 perspective and outside Ethereum L1 execution.
+A ticket site changes your display name instantly but asks for a signature to transfer the ticket. The site stores the profile in its database while a contract records who owns the ticket.
 
 An exchange can match an order in an offchain database, then use an [onchain transaction](../../wallets-transactions/transaction/en.md) when funds are withdrawn. Keeping work offchain can improve speed or cost, while later settlement still depends on how the system proves the result.
 
@@ -20,6 +20,10 @@ An application can store a digest onchain while leaving the document itself else
 ## Where a ticket app keeps its records
 
 A ticket app might store ownership in a contract and keep ticket artwork on a web server. The chain can show which address owns the ticket, while the server delivers the picture. If the server disappears, the ownership record can still exist even if the artwork becomes unavailable.
+
+## Reconciling a batch settlement
+
+A marketplace records three sales of 8, 12 and 15 units in its database and settles 33 onchain after deducting a fee of 2. The chain shows the net payment. The merchant needs the order IDs, fee record and settlement transaction ID to explain why the invoice total was 35.
 
 ## Further reading
 

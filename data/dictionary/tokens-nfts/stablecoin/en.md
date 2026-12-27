@@ -1,10 +1,10 @@
 ---
 term: "Stablecoin"
 topic: "tokens-nfts"
-definition: "A token designed to track a reference value, commonly one unit of a government-issued currency."
+definition: "A stablecoin aims to track a reference value such as one US dollar. Its ability to stay close depends on its backing and stabilization mechanism."
 ---
 
-A stablecoin aims at a reference price. Reserve-backed, collateral-backed, and other models use different mechanisms. Market prices may diverge from the reference even when eligible holders can redeem with an issuer.
+A dollar stablecoin stays near $1 while the dollar moves against the euro. A euro-denominated wallet can still show a changing balance value. Stability always has a reference unit.
 
 A stablecoin's price can leave its target when redemption becomes difficult or demand moves faster than supply. How it returns to its [peg](../peg-depeg/en.md) depends on its mechanisms, such as reserve-backed redemptions or protocol incentives.
 
@@ -23,6 +23,10 @@ A pool might quote 0.99 units of the reference currency for one token while an e
 ## Following a dollar target through a trade
 
 A stablecoin can aim for $1 while trading at a slightly different price on a DEX. Depending on the design, authorized redemption, collateral management or another mechanism can encourage the market price to return toward the target. Those mechanisms have different requirements and risks.
+
+## Checking the date of reserve information
+
+A reserve report covers month-end while a dashboard shows today’s circulating units. New issuance and redemptions between those dates can create an apparent gap. Match the reporting time and covered token versions, then check which assets can be converted to cash on the timetable promised for redemption.
 
 ## Further reading
 

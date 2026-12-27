@@ -1,10 +1,10 @@
 ---
 term: "51% Attack"
 topic: "security"
-definition: "An attack in which one entity or coordinated group controls a majority of the mining power on a proof-of-work chain."
+definition: "A 51% attack is an abuse of majority mining power to disrupt a proof-of-work chain, for example by reversing recent payments or delaying transactions."
 ---
 
-On a proof-of-work chain, a majority miner can outpace the competing chain and may reverse its own recent payments. Nodes still enforce validity rules. The voting thresholds for disrupting or rewriting proof-of-stake history depend on the protocol.
+A merchant worries about a recent payment disappearing from the accepted chain. A majority of mining power can threaten that history, but it gives nobody the customer’s signing key.
 
 When honest miners see two valid histories, [proof of work](../../blockchain-basics/proof-of-work-pow/en.md) gives them a way to choose the one with more accumulated work. A majority can exploit that choice to cause a [reorganization](../reorg-reorganization/en.md), but it still cannot produce a valid signature for somebody else's coins.
 
@@ -19,6 +19,10 @@ A payment service can increase its confirmation requirement when it needs strong
 ## What control over consensus can change
 
 On a proof-of-work chain, a merchant may see a payment included and later learn that the chain switched to a competing valid history. A participant with majority hash power has a strong ability to influence which valid history wins. A signature from another user's key is still required to spend that user's funds under the normal rules.
+
+## Evaluating an incident report
+
+A deposit service sees six previously accepted blocks replaced. To investigate, preserve the old and new block hashes, their common ancestor and the accumulated work on each branch. A deep reorganization can justify pausing credits while the cause is investigated. Its depth alone cannot identify who controlled the mining equipment.
 
 ## Further reading
 

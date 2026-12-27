@@ -1,25 +1,25 @@
 ---
 term: "Priority Fee"
 topic: "wallets-transactions"
-definition: "The part of an Ethereum transaction’s per-gas price paid to the block’s fee recipient as an incentive for inclusion."
+definition: "A priority fee is the tip per unit of gas paid for including an Ethereum transaction. The total fee cap can reduce the tip below the offered maximum."
 aliases: ["Tip","Max Priority Fee Per Gas"]
 ---
 
-A type-2 transaction sets both a maximum priority fee and a maximum total fee per gas. The effective tip is the smaller of the priority cap and what remains of the total cap after the base fee. A transaction must cover the block’s base fee to be included.
+Your fee cap is 30 gwei per gas and your tip cap is 3. With a base fee of 29, only 1 gwei per gas remains for the tip. Both caps matter.
 
 A sender can offer an inclusion tip on top of the [base fee](../base-fee/en.md). In Ethereum's fee model, the effective tip is bounded by the sender's settings and by what remains under their maximum fee after paying the base fee.
 
-## The cap can shrink the effective tip
+## When the full tip fits
 
-Suppose a transaction offers a maximum tip of 3 gwei and sets a total cap of 25 gwei. When the base fee is 24 gwei, only 1 gwei of room remains for the tip. If the base fee rises above the total cap, the transaction cannot be included under those terms.
+Keep both caps fixed and let the base fee fall to 25 gwei. The total cap now leaves room for 5 gwei, but the tip cap limits payment to 3. The resulting price is 28 gwei per gas, two below the total cap.
 
 ## What the incentive buys
 
 The tip can make an eligible transaction more attractive for inclusion, while producer policy and competing transactions can still affect ordering. An included contract call may revert for reasons unrelated to priority. Use the transaction receipt to verify the result and actual effective price after checking the wallet's fee estimate.
 
-## How a fee cap limits the tip
+## Calculating the proposer’s share
 
-Suppose a block's base fee is 20 gwei, the user's priority fee cap is 3 gwei and the maximum overall fee is 22 gwei per gas. The effective tip can be only 2 gwei per gas because the base fee already uses 20 of the allowed 22.
+An Ethereum receipt shows an effective gas price of 32 gwei. The inclusion block lists a base fee of 30. The difference of two gwei times 60,000 gas used gives a tip of 120,000 gwei, or 0.00012 ETH. The signed tip cap may have been higher than the amount actually paid.
 
 ## Further reading
 

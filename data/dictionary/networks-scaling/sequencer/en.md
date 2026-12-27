@@ -1,11 +1,11 @@
 ---
 term: "Sequencer"
 topic: "networks-scaling"
-definition: "A rollup component that accepts and orders transactions into Layer 2 blocks."
+definition: "A sequencer orders transactions for a rollup and can give users an early indication of how their transactions executed."
 aliases: ["Rollup Sequencer"]
 ---
 
-A sequencer can offer a preliminary confirmation before the data that backs its block is recorded on Layer 1. In the OP Stack, nodes distinguish sequencer-provided unsafe blocks from blocks backed by canonical Layer 1 data and blocks backed by finalized Layer 1 data. Design details and forced-inclusion options vary by rollup.
+Two people request seat A1. A sequencer puts one request first. The ticket contract then applies its own rules to that order and decides whether either request succeeds.
 
 A sequencer can give users fast feedback about transaction order before the base chain accepts the batch. What happens if it stalls or censors a user depends on the [rollup](../rollup/en.md)'s fallback and forced-inclusion rules.
 
@@ -20,6 +20,10 @@ The effect of a sequencer outage depends on whether users can submit through an 
 ## What a quick acknowledgement means
 
 When a rollup sequencer accepts your transaction, the app may show a result shortly after ordering. The batch and its commitments can reach layer 1 later. The acknowledgement is useful for progress, and its guarantees depend on the rollup's rules for confirmation, settlement and fallback submission.
+
+## Two buyers and one remaining ticket
+
+Both buyers simulate a successful purchase against the same starting state. The sequencer orders one transaction first. That call reduces inventory to zero, so the next call fails its stock check. A ticket app should wait for execution results before sending confirmations to buyers who received successful previews.
 
 ## Further reading
 

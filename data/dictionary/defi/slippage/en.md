@@ -1,24 +1,24 @@
 ---
 term: "Slippage"
 topic: "defi"
-definition: "The difference between a trade's quoted outcome and its actual execution outcome."
+definition: "Slippage is the difference between the price you expect when submitting an order and the price you actually get."
 ---
 
-A user can set a tolerance expressed as minimum output or maximum input. A trade can fail if execution would exceed that bound. Price impact from the trade itself is usually reflected in the initial quote.
+A quote estimates 200 units. At execution you receive 198. The shortfall is 2 divided by 200, or 1%. A tolerance setting describes what you would accept, while this figure measures what happened.
 
 If a swap quote promises 100 units and a 1% tolerance is applied to that quote, the resulting minimum is 99 units. [Price impact](../price-impact/en.md) is already reflected in the quote, while the minimum protects against further unfavorable changes before execution.
 
-## A quote is conditional on market state
+## Where the minimum enters the trade
 
-Suppose an interface quotes 1,000 units of a token and sets a minimum output of 990. An intervening trade can change the amount available. Settlement at 995 clears the condition, while an output below 990 fails that minimum in a typical exact-input swap.
+Suppose the order specifies a minimum of 199 units. A route that could deliver only 198 would fail that check. A minimum of 197 would let the same trade go through at 198. The limit sets a boundary without fixing the execution price.
 
 ## Tolerance and fees
 
 A tighter minimum controls the worst allowed output but can make a transaction more likely to revert as conditions change. Gas can still be paid when an included transaction reverts. Compare the minimum with the quote and distinguish the cost imposed by your own trade from subsequent price changes.
 
-## Comparing the quote with what actually arrives
+## When the output is fixed
 
-Suppose a swap quotes 100 tokens and you set a minimum receive amount of 99. An intervening trade changes the output to 99.4, so the swap can still execute. At 98.8, a contract enforcing that limit reverts. A quote can already include your own price impact before any later changes.
+A buyer needs exactly 50 tokens and receives an estimate of 200 units of input. A 1% allowance gives a maximum cost of 202 under a simple percentage rule. At 201 the purchase can settle. At 203 the router must reject it if the limit is enforced. Network fees are separate.
 
 ## Further reading
 

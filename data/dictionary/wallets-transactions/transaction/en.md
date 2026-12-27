@@ -1,11 +1,11 @@
 ---
 term: "Transaction"
 topic: "wallets-transactions"
-definition: "A request authorized by a user or account that the network can include in a block to perform a protocol operation."
+definition: "A transaction is an authorized request for a blockchain to perform an action, such as transferring funds or calling a contract."
 aliases: ["Tx"]
 ---
 
-A Bitcoin transaction spends prior outputs and creates new outputs. On Ethereum, a transaction can send ETH, call a smart contract, or deploy new code. Submission, inclusion, execution status, and finality are separate points to check.
+A wallet displays “sent” as soon as it broadcasts a request. To learn whether the intended change happened, follow that request to its block and check the execution result.
 
 A [digital signature](../digital-signature/en.md) lets the network check authorization, and the transaction payload specifies the requested change. Inclusion records the attempt, while a receipt can distinguish a successful execution from one that failed.
 
@@ -27,6 +27,10 @@ A wallet prepares a destination, amount and fee settings, then signs and broadca
 2. **Submit**: A node receives the signed transaction and can share it with the network.
 3. **Include**: A block producer includes the transaction in a block. On Ethereum the receipt shows whether execution succeeded.
 4. **Confirm**: The chain’s consensus rules determine confidence in the included block over time.
+
+## Tracking an invoice through settlement
+
+A checkout system creates an invoice before a wallet signs. It stores the broadcast identifier as an attempt, then checks the accepted transaction against the expected asset, recipient and amount. If the first attempt is replaced, the replacement can settle the same invoice. Keep fulfillment keyed to the invoice to avoid shipping twice.
 
 ## Further reading
 

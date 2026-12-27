@@ -1,10 +1,10 @@
 ---
 term: "Altcoin"
 topic: "tokens-nfts"
-definition: "Any cryptocurrency other than Bitcoin. The term is short for 'alternative coin' and includes thousands of cryptocurrencies like Ethereum, Cardano, Solana, and others."
+definition: "Altcoin is a broad label for cryptocurrencies other than bitcoin. Some speakers also exclude ether, so the scope depends on the conversation."
 ---
 
-This is a market label rather than a token standard. It covers assets with very different designs, from a network’s native coin to a token issued by a contract.
+A chart titled “altcoin market share” excludes Bitcoin. Before comparing it with another chart, check whether both include stablecoins. That choice changes the size of the group.
 
 Altcoin groups everything outside [Bitcoin](../../blockchain-basics/bitcoin-btc/en.md) into a single informal category. It can include a network's native coin and a token issued by an application, so it says little about how a particular asset works.
 
@@ -24,7 +24,12 @@ A chart might compare bitcoin with the combined value of many other crypto asset
 
 Someone discussing Bitcoin may call ETH an altcoin because it is a crypto asset other than BTC. Another market report may group BTC and ETH separately and use “altcoins” for the rest. The label tells you more about the comparison being made than about the underlying technology.
 
+## Building a comparable market series
+
+One researcher counts every asset except bitcoin. Another excludes ether, stablecoins and wrapped bitcoin as well. A surge in stablecoin supply increases the first measure even if every traded price stays flat. Publish the inclusion list and its revision dates when charting the category over time.
+
 ## Further reading
 
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf)
 - [Ether as a native asset](https://ethereum.org/what-is-ether/)
+- [CoinMarketCap on different uses of altcoin](https://coinmarketcap.com/academy/glossary/altcoin)

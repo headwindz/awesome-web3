@@ -1,10 +1,10 @@
 ---
 term: "Web3"
 topic: "blockchain-basics"
-definition: "The vision of a decentralized internet built on blockchain technology where users own their data and digital assets. Web3 contrasts with Web2's centralized platforms, emphasizing user sovereignty, transparency, and decentralization."
+definition: "Web3 describes internet applications that use blockchains for functions such as account access, asset ownership or collective decisions."
 ---
 
-A wallet can authorize actions across several apps that read the same blockchain. Each app may still rely on a hosted website, a remote node, or an administrator with upgrade powers, so the user’s actual control depends on the design.
+A game closes its website. You can still see your item in a public contract, but the battles disappear with the game server. Asking which parts survive tells you where control actually sits.
 
 A Web3 application may let a user connect a [wallet](../../wallets-transactions/wallet/en.md) and interact with a public contract while still relying on conventional web hosting and databases. The term covers projects with very different levels of user control.
 
@@ -19,6 +19,10 @@ A key question is whether a user can reach the same assets or state through anot
 ## A shared ticket record across apps
 
 Suppose one app issues a ticket to a wallet and a second app reads ownership from the same blockchain. The second app can verify the holder using a wallet signature. The ticket's onchain record is portable, while the artwork, interface and admission policy can still depend on specific operators.
+
+## What survives a website closure?
+
+Consider a publishing app that stores authorship in a contract and articles on its own server. A replacement site can read the author addresses and publication dates. To display the articles it also needs copies of the text. Testing an export reveals which parts a reader can actually recover.
 
 ## Further reading
 

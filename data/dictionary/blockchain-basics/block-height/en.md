@@ -1,11 +1,11 @@
 ---
 term: "Block Height"
 topic: "blockchain-basics"
-definition: "A block’s position relative to the genesis block, which is normally at height zero."
+definition: "Block height counts the steps back to the first block on a chain. Competing blocks can have the same height."
 aliases: ["Block Number"]
 ---
 
-Each block extends its parent by one height. Competing blocks can share a height when they extend the same parent, so explorers use block hashes when they need to identify a particular block. On a proof-of-stake chain such as Ethereum, slots can pass without a block and therefore count something different.
+A payment in block 800 has three confirmations when the tip reaches 802. Count blocks 800, 801 and 802. Subtracting the heights alone misses the block that included the payment.
 
 Two competing blocks can share a height because both extend the same parent. A [block explorer](../block-explorer/en.md) generally shows the block from the history it currently follows, while the block hash identifies the specific block.
 
@@ -17,9 +17,13 @@ Suppose two Bitcoin miners produce a block that extends height 900,000. Each can
 
 Height measures the count of parent links from a particular chain's genesis. It does not convert directly to elapsed time, since protocols have different schedules and may miss opportunities to produce blocks. For a historical balance, identify the chain and the exact block reference, then use a node or service that can answer queries at that point.
 
-## Counting the blocks after a payment
+## What if block 800 drops out?
 
-Suppose a transaction appears at height 500 and the chain tip is now 502. On that branch, two blocks follow the block containing the payment. An explorer that counts the inclusion block as the first confirmation would show three confirmations.
+If a competing branch replaces block 800 and includes the payment at 802 instead, its count falls to one at that same tip. Check the block hash before applying the counting rule.
+
+## Resuming an interrupted scan
+
+An indexer saves the height and hash after processing each block. On restart it asks a node for the block at the saved height. If the hash differs, the indexer walks back to the last match, undoes later entries and scans the replacement branch. Simply advancing one height would leave stale credits in the database.
 
 ## Further reading
 

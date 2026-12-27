@@ -1,11 +1,11 @@
 ---
 term: "Optimistic Rollup"
 topic: "networks-scaling"
-definition: "A rollup that posts claims about its Layer 2 state and lets challengers dispute incorrect claims under its proof system."
+definition: "An optimistic rollup batches transactions and publishes results that stand unless successfully challenged during a dispute period."
 aliases: ["Optimistic L2"]
 ---
 
-Users transact on Layer 2 while the rollup publishes data and state claims to Ethereum. A dispute process can resolve whether a challenged claim follows the execution rules. A canonical withdrawal may have to wait through a challenge period before it can complete on Ethereum.
+A batch claims a balance of 12. An observer who replays the transactions gets 10. The challenge period gives that observer time to contest the claim before the system treats it as settled.
 
 A user can see an optimistic rollup transaction quickly while its posted result remains challengeable. If the design permits a valid [fault proof](../fault-proof/en.md) to reject a bad commitment, the withdrawal process needs enough time for that verification.
 
@@ -27,6 +27,10 @@ A group of transfers executes on the rollup. The operator posts data and a claim
 2. **Publish to Layer 1**: The rollup makes transaction data available and submits claims about the resulting state.
 3. **Allow disputes**: The protocol allows incorrect claims to be contested during its challenge period.
 4. **Complete settlement**: A claim can be used for eligible withdrawals after the protocol’s requirements are met.
+
+## Why local transfers can continue
+
+A user receives 20 tokens on the rollup and spends five there in the next block. The sequencer can build on the locally computed balance while the base chain still allows challenges. A canonical withdrawal depends on acceptance of the relevant state claim. The two actions therefore have different waiting times.
 
 ## Further reading
 

@@ -1,10 +1,10 @@
 ---
 term: "Node"
 topic: "blockchain-basics"
-definition: "Software that participates in a blockchain network by sharing, tracking, or verifying data according to its role."
+definition: "A node runs blockchain software to exchange and check network data. A full node independently enforces the rules for accepting blocks."
 ---
 
-You can run an Ethereum node to verify chain data and serve your own application without putting up stake. Proposing blocks or attesting as a validator is an additional role with separate requirements.
+Your wallet shows yesterday’s balance while a friend sees today’s payment. Compare the latest block each data source has processed. A computer still catching up can answer correctly for an older block.
 
 One node may serve application requests, while another keeps the full chain and checks every new block. A [validator](../validator/en.md) has additional consensus duties, so a network can have nodes that verify and relay data without voting on blocks.
 
@@ -20,7 +20,12 @@ Node operators can have different storage and serving goals. An archive service 
 
 A full node can receive a block from a peer, check it against the network rules and update its view of the ledger if the block belongs on the chosen chain. An ordinary full node can do this without proposing blocks or collecting rewards.
 
+## Choosing a node for historical queries
+
+A tax report needs a contract balance at the end of last year. A synced node may have the block and all its transactions yet have pruned the old state needed for that query. Test a read at the actual cutoff block before scheduling thousands of account lookups.
+
 ## Further reading
 
 - [Ethereum nodes and clients](https://ethereum.org/developers/docs/nodes-and-clients/)
 - [Ethereum proof of stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)
+- [Ethereum JSON-RPC block parameters](https://ethereum.org/developers/docs/apis/json-rpc/)

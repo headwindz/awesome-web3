@@ -1,10 +1,10 @@
 ---
 term: "Solana Program"
 topic: "smart-contracts"
-definition: "Executable code on Solana that processes instructions sent in transactions."
+definition: "A Solana program executes instructions against accounts supplied by a transaction. Applications usually store changing data in separate accounts."
 ---
 
-An instruction identifies the target program, lists the accounts it can read or write, and passes instruction data. A token transfer, for example, invokes the Token Program with the relevant token accounts.
+A game updates scores for two players with the same Solana program. Each instruction supplies a different score account, letting one set of rules operate on separate records.
 
 A Solana program processes instructions using the accounts listed in the transaction. Account state normally lives outside the program's executable code, and a [PDA](../program-derived-address-pda/en.md) can give that program a predictable address to manage particular state.
 
@@ -23,6 +23,10 @@ An instruction to move tokens lists the relevant token accounts and authority, a
 ## Separating a program from the accounts it changes
 
 A Solana program can implement a rule for updating user profiles, while separate accounts hold each profile's data. The transaction identifies which accounts the instruction uses. The runtime and program apply access and ownership rules before any permitted changes are recorded.
+
+## Why a program needs explicit accounts
+
+A scorekeeping program updates a player record. The transaction supplies the player’s account as writable and an authorized signer as a separate account. The program checks the signer against the record before changing the score. Marking an account writable alone does not establish that the caller may edit that player’s data.
 
 ## Further reading
 

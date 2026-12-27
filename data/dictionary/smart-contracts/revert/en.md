@@ -1,27 +1,28 @@
 ---
 term: "Revert"
 topic: "smart-contracts"
-definition: "An EVM rollback of changes made during a failed call."
+definition: "A revert undoes changes made by a failing contract call. The sender still pays for gas already consumed in an included transaction."
 aliases: ["Execution Reverted"]
 ---
 
-An explicit REVERT instruction can return error data to the caller. A caller may handle a nested call’s failure and continue. When the top-level transaction reverts, its application-level changes and logs are discarded, while the included transaction can still consume gas and produce a receipt with failed status.
+A checkout marks a seat sold, then discovers the payment failed. If the checkout call reverts, the seat becomes available again. A later failure can undo an earlier write within the same call.
 
-A revert rolls back changes in the failing call. If an outer contract catches that failure, it can continue its own execution. If the top-level transaction fails, its [receipt](../../wallets-transactions/transaction-receipt/en.md) records failure and the sender generally still pays for gas used.
+## Where the rollback stops
 
-## What happens to state changes
+Suppose the checkout calls a separate discount service before taking payment. That service reverts because a coupon has expired. Its changes and logs disappear. If the checkout catches the failure and the customer has authorized the full price, it can continue without the discount. Otherwise it can let the failure unwind the booking.
 
-A contract can revert when a caller violates a requirement or when a downstream call fails. State changes in the reverted call are discarded. A caller can sometimes handle a failed subcall, so seeing an internal revert does not always mean the outer transaction failed.
+## Checking the booking
 
-## Why the receipt still matters
+The transaction [receipt](../../wallets-transactions/transaction-receipt/en.md) reports the top-level result. A successful receipt can coexist with a failed discount call. Check the booking record or confirmation event to see which price applied.
 
-A failed top-level execution can be included in a block and consume gas. A simulation can help identify a cause before broadcast, but the relevant chain state can change. Check the receipt status and, when available, the reported error or execution trace to understand the actual outcome.
+If the whole transaction reverts, the sender still pays for gas consumed. A REVERT instruction can return unused gas and error data to the caller, which helps explain why a rejected booking can cost less than its gas limit.
 
-## What survives a failed contract call?
+## When a failed call is caught
 
-A contract starts a sequence of updates but discovers a required condition is false. A revert rolls back the updates from that call. If the failure reaches the top level, the transaction reports failure and its state changes roll back. The sender can still pay gas for execution already performed.
+A distributor calls a recipient contract that rejects payment. If the distributor catches the failure and records a pending claim, the outer transaction can succeed. The rejected call’s state changes disappear while the pending claim survives. Check the distributor’s accounting before interpreting a successful receipt as a completed payment.
 
 ## Further reading
 
 - [EIP-140 REVERT instruction specification](https://eips.ethereum.org/EIPS/eip-140)
 - [Ethereum JSON-RPC transaction receipt reference](https://ethereum.org/developers/docs/apis/json-rpc/#eth_gettransactionreceipt)
+- [Solidity error handling and external calls](https://docs.soliditylang.org/en/latest/control-structures.html)

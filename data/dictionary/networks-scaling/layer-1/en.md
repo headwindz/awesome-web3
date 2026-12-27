@@ -1,10 +1,10 @@
 ---
 term: "Layer 1"
 topic: "networks-scaling"
-definition: "The base blockchain architecture that processes and records transactions. Examples include Bitcoin, Ethereum, Solana, and Cardano. L1s have their own native tokens and consensus mechanisms."
+definition: "A layer 1 is a base blockchain that uses its own consensus rules to settle transactions. Other systems can build on its settlement guarantees."
 ---
 
-The layer label describes a system’s relationship to another system. Ethereum can be the Layer 1 settlement network for a rollup, while directly executing applications on the same base layer.
+A payment app disappears. If the transfer settled directly on a base chain, another client can read that chain’s history and reconstruct the payment without the app’s database.
 
 An L1 defines the rules that its nodes use to validate and settle transactions. An application that moves execution into a [layer 2](../layer-2/en.md) still needs a way to use the base chain for settlement or dispute resolution.
 
@@ -23,6 +23,10 @@ Paying a fee to a rollup can fund execution there and contribute to the costs it
 ## What it means to settle on a base chain
 
 A user sends ETH on Ethereum mainnet and checks the transaction under Ethereum's own consensus rules. A rollup can process transactions separately and publish data or results for settlement on Ethereum. In that relationship, Ethereum is the layer 1.
+
+## Tracing the cost of shared settlement
+
+A rollup pays the base network 0.03 ETH to publish data for 600 transfers. Equal allocation gives 0.00005 ETH per transfer for that component. Actual charges can vary with the data each transfer adds. The rollup also pays for execution infrastructure, so the base-layer payment explains only part of the invoice.
 
 ## Further reading
 

@@ -1,11 +1,11 @@
 ---
 term: "NFT Metadata"
 topic: "tokens-nfts"
-definition: "Descriptive data associated with an NFT, such as its name, attributes, or a reference to media."
+definition: "NFT metadata describes a token’s name, traits and media. A wallet often follows a link from the contract to retrieve these details."
 aliases: ["Token URI","Metadata URI"]
 ---
 
-ERC-721 can expose a token URI, and ERC-1155 defines a URI mechanism that can include a token ID placeholder. That URI may point to content on a server, IPFS, or data encoded onchain. The token contract, metadata, media, and any legal rights can have separate storage and ownership rules.
+A gallery shows the right owner but a blank thumbnail. Its request for the ownership record succeeded. Fetching the description file or the image it points to may have failed.
 
 A token URI may return a name, image reference, and traits. If it points to [IPFS](../../networks-scaling/ipfs-interplanetary-file-system/en.md), a content identifier can make changes detectable. The rules for changing the URI and retaining access to referenced files matter independently.
 
@@ -20,6 +20,10 @@ A collection may support a reveal by changing its URI or changing the data a sta
 ## Why artwork can change while ownership stays put
 
 A token's metadata can point to a name, image and attributes. If the contract allows the metadata pointer to change, a collection can reveal artwork without moving anyone's token. Availability can also change when the metadata depends on a server that goes offline.
+
+## Resolving an ERC-1155 metadata template
+
+An ERC-1155 URI can contain the placeholder {id}. For token 26 the client converts the number to hexadecimal 1a and pads it on the left with 62 zeros to make 64 lowercase characters. Substituting decimal 26 instead can make an existing item appear to have missing artwork.
 
 ## Further reading
 

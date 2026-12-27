@@ -1,10 +1,10 @@
 ---
 term: "Lightning Network"
 topic: "networks-scaling"
-definition: "A Bitcoin payment network that routes payments through channels whose balances can be updated offchain."
+definition: "Lightning is a Bitcoin payment network that routes payments through channels. Participants update balances privately and can settle the result on Bitcoin."
 ---
 
-Two nodes fund a channel with a Bitcoin transaction and then exchange signed balance updates. A payment can hop across multiple channels when the route has enough available liquidity. Closing a channel settles its balances on Bitcoin.
+Alice can pay Ben and Ben can pay Chen. A routed Lightning payment can link those channels so Alice pays Chen without opening a new channel directly with Chen.
 
 Lightning routes payments through connected [state channels](../state-channel/en.md). Each hop needs enough liquidity in the payment direction, so a route can fail even when the payer has enough bitcoin in their own channel.
 
@@ -23,6 +23,10 @@ A channel may hold bitcoin on both sides, while only the local balance available
 ## Sending multiple payments through a channel
 
 Two people fund a Lightning channel and exchange updated balances after each payment. A series of payments can update the channel without each one becoming a Bitcoin transaction. They can later close the channel and settle the final balances on Bitcoin. Payments can also route through other channels with enough available liquidity.
+
+## Why a funded channel can fail to receive
+
+In a simplified 100,000 sat channel, a shop has 90,000 on its side and its peer has 10,000. A single incoming payment of 20,000 cannot use that channel alone. Spending 15,000 through it moves liquidity toward the peer and can create enough inbound room, ignoring reserves and routing fees.
 
 ## Further reading
 

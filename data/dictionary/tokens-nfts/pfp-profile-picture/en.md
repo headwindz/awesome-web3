@@ -1,10 +1,10 @@
 ---
 term: "PFP (Profile Picture)"
 topic: "tokens-nfts"
-definition: "NFTs designed to be used as social media profile pictures. Popular PFP collections include Bored Ape Yacht Club and CryptoPunks, serving as digital status symbols and community identifiers."
+definition: "PFP stands for profile picture. In NFT communities it often means an avatar from a collection whose members share a visual style."
 ---
 
-A PFP collection releases visual identities that users may display as avatars. The token can identify an individual item in the collection, while the project sets image-use terms separately.
+Three accounts display the same portrait. Anyone can copy the image, so a social feed alone cannot tell you which account, if any, controls the associated token.
 
 A collection marketed as a PFP series often designs images around legible variations in a small avatar crop. Owning its [NFT](../nft-non-fungible-token/en.md) and displaying the image on a social account are distinct actions.
 
@@ -23,6 +23,10 @@ An app can ask a user to sign a challenge and then check that the signing addres
 ## What a collectible avatar signals
 
 Someone sets an NFT image as their profile picture to identify with a collection. Anyone who sees the image can recognize it, while verifying token ownership would require a separate wallet connection or signed proof. A platform's badge may reflect its own verification rules.
+
+## When an avatar changes hands
+
+A forum verifies a signature and checks NFT ownership when a member selects an avatar. If the member sells the token tomorrow, a cached badge may remain visible. A forum that promises current ownership verification needs to refresh its records after transfers or show the date of its last check.
 
 ## Further reading
 

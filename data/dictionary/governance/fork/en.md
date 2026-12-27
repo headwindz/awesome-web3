@@ -1,10 +1,10 @@
 ---
 term: "Fork"
 topic: "governance"
-definition: "A divergence in blockchain history or a change to the rules used to accept blocks."
+definition: "A fork occurs when blockchain history branches or participants adopt different versions of the rules. Some branches disappear as nodes converge."
 ---
 
-Two blocks arriving at nearly the same time can temporarily split the visible chain without any rule change. The term also describes a coordinated change to validation rules, which may leave alternative networks operating.
+Two blocks name the same parent. Nodes can briefly disagree about which child to follow even when everyone runs identical software. A split like this can disappear as more blocks arrive.
 
 Two miners can create different valid blocks at the same height, creating a temporary fork. A [hard fork](../hard-fork/en.md) concerns incompatible validation rules. The same word describes both events, but their causes and consequences differ.
 
@@ -23,6 +23,10 @@ If an explorer displays two blocks at the same height, record each block's hash 
 ## Following two possible histories
 
 Two miners can produce blocks that extend the same parent. The network can resolve that short-lived fork when one branch gains more work. A fork can also refer to a rules change or a copy of a codebase. Look for which of those objects split before interpreting a headline.
+
+## Reconciling records after a lasting split
+
+A payment recorded before two networks split can have the same transaction ID in both histories. Later spending can differ. An accounting system importing both chains should label each record with its network and define how to carry opening balances forward. Deduplicating solely by transaction ID loses context.
 
 ## Further reading
 

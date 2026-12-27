@@ -1,25 +1,25 @@
 ---
 term: "Loan-to-Value (LTV)"
 topic: "defi"
-definition: "The value of a debt divided by the value of the collateral securing it."
+definition: "Loan-to-value (LTV) divides outstanding debt by the value of its collateral. A lender’s maximum LTV limits how much you can borrow."
 aliases: ["LTV"]
 ---
 
-A position with $500 of debt and $1,000 of collateral has a 50% LTV. Protocols can set a maximum borrowing LTV and a separate liquidation threshold. Market prices and interest change a position’s ratio over time, and protocols may apply different risk parameters to different forms of collateral.
+Borrowing 60 against 100 gives a 60% LTV. When the backing falls to 80, the same loan reaches 75%. Only the denominator changed.
 
 With 100 units of debt against 200 units of collateral value, the LTV is 50%. If the collateral value falls to 160 and debt stays constant, the ratio rises to 62.5%, bringing the position closer to possible [liquidation](../liquidation/en.md).
 
-## Calculating the ratio
+## What would restore the original ratio?
 
-If a position owes assets worth 600 units and pledges collateral worth 1,000, its current LTV is 60 percent. If the collateral's value falls to 800 with the same debt, LTV rises to 75 percent without any new borrowing.
+With collateral now worth 80, a debt of 48 would put the ratio back at 60%. The difference between 60 and 48 is 12. That calculation assumes the collateral value stays still and no interest accrues in the meantime.
 
 ## Borrowing limits and liquidation thresholds
 
 The maximum LTV for adding debt can sit below the liquidation threshold. That gap gives a position some room after opening. Multiple collateral assets can have different parameters, so use the lending protocol's calculation when checking an actual account.
 
-## Reading the ratio as prices move
+## Two limits on one loan
 
-If a borrower owes $500 against collateral worth $1,000, the position's current LTV is 50%. If collateral value falls to $800 and debt stays the same, the current LTV rises to 62.5%. Lending apps may also show a maximum LTV for opening or increasing debt, with a separate liquidation threshold.
+A market sets maximum LTV at 70% and the liquidation threshold at 80%. Against 1,000 of collateral, a debt of 700 exhausts the initial borrowing allowance. If the collateral falls to 875, the same debt reaches 80%. A 12.5% price decline consumed the ten percentage points between the ratios.
 
 ## Further reading
 

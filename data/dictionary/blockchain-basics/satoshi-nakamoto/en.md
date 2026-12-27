@@ -1,10 +1,10 @@
 ---
 term: "Satoshi Nakamoto"
 topic: "blockchain-basics"
-definition: "The pseudonymous creator of Bitcoin who published the Bitcoin whitepaper in 2008. Satoshi's true identity remains unknown. They disappeared from public view in 2011 after releasing Bitcoin to the community."
+definition: "Satoshi Nakamoto is the name used by the person or group that published Bitcoin’s whitepaper and released its first software."
 ---
 
-Under this pseudonym, the author announced the Bitcoin paper on a cryptography mailing list in 2008. The paper gives contemporaneous evidence of the design and the name used to publish it.
+Reading the Bitcoin paper, you can attribute the proposal to the name on the cover. Identifying the person or people behind that name is a separate historical question.
 
 The pseudonym appears on the [Bitcoin](../bitcoin-btc/en.md) whitepaper and early project messages. The public record documents authorship under that name, while the real-world identity behind it remains unverified.
 
@@ -19,6 +19,10 @@ Attribution claims often rely on circumstantial clues or addresses associated wi
 ## Where the name appears in Bitcoin history
 
 A beginner tracing Bitcoin's origins will find the name Satoshi Nakamoto on the whitepaper and in early project messages. Those materials describe the system and its launch. The name is a pseudonym, and claims about the person or group behind it require evidence beyond matching a writing style.
+
+## Tracing an attribution
+
+To check a claim about Satoshi’s view of privacy, read section 10 of the Bitcoin paper alongside the announcement that introduced it. The section discusses public transaction amounts and the use of new keys. A later wallet’s default behavior needs separate evidence from that wallet’s documentation.
 
 ## Further reading
 

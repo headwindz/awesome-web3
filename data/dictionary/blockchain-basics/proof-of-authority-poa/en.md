@@ -1,10 +1,10 @@
 ---
 term: "Proof of Authority (PoA)"
 topic: "blockchain-basics"
-definition: "A consensus mechanism where validators are pre-approved based on their identity and reputation. PoA offers high throughput and low energy consumption but is more centralized than PoW or PoS."
+definition: "Proof of authority limits block production to approved signers. Whoever controls that list has a say in who can extend the chain."
 ---
 
-In an authority-based network, nodes recognize an approved group of signers. The rules for adding or removing those signers matter because the system’s resilience depends on who controls them.
+Suppose five shipping companies run a ledger. A sixth can read every delivery record but needs approval to sign new blocks. Who grants that permission determines who can run the network.
 
 A proof-of-authority network can restrict block production to known operators selected under its rules. Its trust assumptions depend on how those [validators](../validator/en.md) are chosen and replaced and how much agreement is needed to finalize blocks.
 
@@ -19,6 +19,10 @@ The consequences depend on how many authorities the protocol needs to progress a
 ## Who is trusted to produce blocks?
 
 A group of institutions could run a shared ledger with one approved signing identity per member. Each node checks whether a proposed block came from an authorized participant according to the rules. When a member leaves, the network needs a procedure for updating the approved set.
+
+## Replacing a signer in Clique
+
+In a Clique network with five authorized signers, three distinct signers can vote through their block headers to remove a retiring operator. Removal changes who may seal later blocks. A consortium planning the handover checks that enough remaining operators are online to continue producing blocks under the recent-signer rule.
 
 ## Further reading
 

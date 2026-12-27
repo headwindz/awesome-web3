@@ -1,10 +1,10 @@
 ---
 term: "Governance Token"
 topic: "governance"
-definition: "A token whose balance can give holders or their delegates voting weight in a protocol."
+definition: "A governance token gives holders a role in protocol decisions. Voting rules determine how holdings translate into influence."
 ---
 
-Governance may use a token’s recorded voting power at a particular block or timestamp. Proposal rules can also require a minimum voting weight, a quorum, and a delay before execution. The token’s governance powers depend on which decisions the system actually gives to voters.
+A wallet holds 500 tokens today but held 300 when a proposal took its snapshot. With one vote per token at that snapshot, the later purchase adds no votes to this decision.
 
 A governance token can confer votes over fees, grants, or upgrades. Its practical influence depends on how voting power is counted, who can submit proposals, and whether a [quorum](../quorum/en.md) must be met.
 
@@ -19,6 +19,10 @@ A token's governance privileges depend on the protocol. Claims on revenue, treas
 ## How voting power becomes a result
 
 A protocol might count one vote per delegated token at a chosen block. Alice holds tokens today, but if she acquired them after the proposal's snapshot, they may not count for that vote. Eligibility, quorum, approval and execution all depend on the governance system's rules.
+
+## Who can put a question to a vote?
+
+A governor might require 10,000 delegated votes to submit a proposal. A member with 6,000 self-delegated votes can reach the threshold if others delegate another 4,000 before the relevant checkpoint. Winning still requires the participation and approval rules to be met when voting closes.
 
 ## Further reading
 

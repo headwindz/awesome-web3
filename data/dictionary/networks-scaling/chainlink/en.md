@@ -1,10 +1,10 @@
 ---
 term: "Chainlink"
 topic: "networks-scaling"
-definition: "An ecosystem of oracle networks that delivers external data and other services to smart contracts."
+definition: "Chainlink provides oracle services that connect contracts to external data and other networks. Lending apps use its price feeds to value collateral."
 ---
 
-A lending contract can use a Chainlink price feed when valuing collateral. The feed’s update schedule, reported timestamp, and configured decimal precision affect how the application should interpret that price.
+Suppose a Chainlink feed reports 123450000 with eight decimal places. An app divides by 100 million to display 1.2345. Reading the raw integer as a price would change the result dramatically.
 
 A lending contract cannot browse the web to look up an asset price. It can read a Chainlink [oracle](../../smart-contracts/oracle/en.md) feed that publishes price data onchain. The feed has its own sources and update conditions, which matter when an application uses it to make decisions.
 
@@ -19,6 +19,10 @@ A price feed is configured for a particular asset pair, network, and update poli
 ## Using a data feed inside a contract
 
 A lending protocol can read a Chainlink price feed when it evaluates collateral. The feed is an external input to the contract's rules, so its update cadence and what it measures matter. A price feed is one use of the Chainlink ecosystem, which also includes other services.
+
+## Reading a price feed safely
+
+A feed returns 245000000000 with eight decimals. That represents 2,450 in the quoted currency. Before valuing collateral, confirm the base and quote assets and inspect updatedAt. A market that pauses borrowing when data is too old needs a freshness limit appropriate to that feed’s update schedule.
 
 ## Further reading
 

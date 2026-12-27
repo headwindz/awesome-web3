@@ -1,27 +1,24 @@
 ---
 term: "以太币"
 topic: "tokens-nfts"
-definition: "以太坊的原生资产，用于支付网络费用和参与权益证明质押。"
+definition: "以太币（ETH）是以太坊的原生货币。用户用它支付网络费用，验证者质押它来参与共识。"
 aliases: ["ETH"]
 ---
 
-以太坊将ETH余额直接记录在其账户状态中。在以太坊主网上，即使交易转移了EMC-20标记，也用ETH支付费用。WETH代表ETH通过代币合约，所以应用程序可以通过 ERC-20 接口与它合作。
+假设你转出 1 ETH，另付 0.002 ETH 手续费。余额减少 1.002 ETH，对方收到 1 ETH。同一种资产在这里承担了两种用途。
 
-以太坊用户可以持有ETH而不与代币合约进行互动，因为网络直接跟踪账户余额。[封装代币](../wrapped-token/zh.md),如WETH,是合同界面下的ETH,对某些应用有用。
+## 为什么转代币也会用到 ETH
 
-## ETH 如何进行交易
+以太坊用 ETH 给执行工作定价。即使你转的是另一种代币，普通交易的发送账户通常仍需用 ETH 支付执行费。
 
-在以太坊，网络收费以ETH计价。账户可直接发送ETH,或调用转移其他资产的合同，同时使用ETH支付执行费。《议定书》还使用ETH,使其在应用平衡和贸易对子之外发挥作用。
+有些应用只接受统一的代币接口，因此会使用 WETH 这种[封装代币](../wrapped-token/zh.md)。它有独立的合约余额，显示时要和原生 ETH 分开。
 
-## 应用中的ETH和包装ETH
+## 怎样核对付款人的 ETH 余额
 
-有些合同要求有一个ERC-20接口，并为此目的使用包装的ETH。钱包可以将这两个位置作为相关值显示，同时通过不同的账本机制对其进行跟踪。使用代币合约或本地平衡字段确定特定行动所要求的形式。
-
-## 发送 ETH 后读取平衡变化
-
-如果您发送0.1ETH, 接收人可以收到转账金额，而您的余额减少0.1ETH加上交易费。ETH既是转移的金额，也是用来支付执行费的本地资产。
+钱包转出 0.2 ETH，实际用掉 21000 单位 gas，每单位成交价为 20 gwei，执行费就是 0.00042 ETH。若无其他资金进出，原有的 1 ETH 会变为 0.79958 ETH，收款方则收到完整的 0.2 ETH。
 
 ## Further reading
 
 - [Ethereum.org guide to ether](https://ethereum.org/what-is-ether/)
 - [Ethereum proof-of-stake overview](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)
+- [Ethereum gas accounting](https://ethereum.org/developers/docs/gas/)

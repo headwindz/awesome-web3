@@ -1,25 +1,25 @@
 ---
 term: "Blob (EIP-4844)"
 topic: "networks-scaling"
-definition: "A temporary data payload attached to a special Ethereum transaction, commonly used by rollups."
+definition: "An EIP-4844 blob carries data that Ethereum makes available for a limited time. Rollups use blobs to publish batches under a separate fee market."
 aliases: ["Blob","EIP-4844"]
 ---
 
-Ethereum’s consensus layer distributes blob data and retains it for a limited period under protocol rules. Ethereum execution can refer to a blob through a commitment-derived hash. Blob gas is measured and priced separately from transaction execution gas.
+You can still find a [rollup](../rollup/en.md) transaction on Ethereum months after your node stops serving the batch it carried. The transaction and the batch bytes have different lifetimes.
 
-Ethereum blobs let a [rollup](../rollup/en.md) publish batches more cheaply through a distinct fee market. Protocol support for retrieving blob data is time-limited, so applications that need historical batches later rely on archival services or their own copies.
+## What a contract can see
 
-## Data space for rollup batches
+With ordinary calldata, the receiving contract can read the input bytes as it runs. With a blob, the contract can use the BLOBHASH instruction to read a versioned hash that refers to the data. The full payload travels separately. A rollup node downloads it to reconstruct the batch.
 
-An Ethereum blob transaction can carry data whose commitment is visible to the protocol. Rollups use this space to publish batch data without putting the full payload in ordinary execution calldata. Contracts can use the available commitment interfaces while blob contents are handled differently by the network.
+That separation suits data that other nodes need to read but the Ethereum contract itself doesn’t need to process byte by byte. The sender pays for execution gas and, separately, blob gas. A change in one price needn’t produce the same change in the other.
 
-## Retention and pricing
+## Replaying an old batch
 
-Blobs have their own fee mechanism and a limited protocol retention window. Services that need older data may need to archive it separately. When interpreting a rollup fee, distinguish the cost of its execution from the cost of publishing data to Ethereum.
+An archive can keep the bytes after the network’s required availability period. A node rebuilding history can check an archived copy against the commitment referenced by the transaction. The commitment alone can’t recreate a missing copy.
 
-## Why rollups publish data in blobs
+## Budgeting for batch publication
 
-A rollup batches many transactions into a compact payload. It can publish the payload in a blob and use a commitment to refer to that data. Ethereum provides availability for a limited protocol window, so a node that needs history later may fetch it from an archival service.
+An EIP-4844 blob consists of 4,096 field elements of 32 bytes each. A batcher packing one more encoded element than fits in a single blob needs a second blob or must defer part of the batch. Waiting for more transactions can spread that fixed allocation over more users at the cost of later publication.
 
 ## Further reading
 

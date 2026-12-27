@@ -1,10 +1,10 @@
 ---
 term: "Custodial Wallet"
 topic: "wallets-transactions"
-definition: "A wallet where a third party controls the private keys and manages assets on behalf of the user. Exchanges often provide custodial wallets. While convenient, users must trust the custodian to secure their funds."
+definition: "A custodial wallet puts a provider in charge of the signing keys. Customers request withdrawals through their accounts with the provider."
 ---
 
-A balance on an exchange may be an account entry while the provider controls the onchain assets. The provider can apply withdrawal limits, and users depend on its ability to honor withdrawal requests.
+You reset an exchange password and regain access to your balance. The service can do this because it controls the signing process and decides which authenticated customer can request a withdrawal.
 
 With a custodial account, your login authorizes a request to the provider. The provider uses the [private key](../private-key/en.md) to authorize an onchain withdrawal. Account recovery and withdrawal availability therefore depend on that provider's processes.
 
@@ -20,7 +20,12 @@ The service can offer password resets or account recovery because it controls th
 
 An exchange customer sees a token balance after depositing funds. When they request a withdrawal, the exchange controls the keys needed to sign the transfer and can apply processing rules. The balance in the customer account represents a claim handled by the exchange's systems.
 
+## Reconciling a pooled deposit address
+
+A custodian may collect payments for several customers at one address and distinguish them by a memo on networks that support it. The chain can confirm receipt even if a missing memo prevents automatic credit. Support staff can use the network, amount and transaction identifier to investigate the unmatched deposit.
+
 ## Further reading
 
 - [Ethereum wallets](https://ethereum.org/wallets/)
 - [Choosing a Bitcoin wallet](https://bitcoin.org/en/choose-your-wallet)
+- [Coinbase destination tags and memos](https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/destination-tag-memo-faq)

@@ -1,30 +1,23 @@
 ---
 term: "企业身份核验"
 topic: "defi"
-definition: "金融服务提供方核验企业身份的流程，通常核查企业的合法注册、所有权结构、税务记录和受益所有人。"
+definition: "企业身份核验（KYB）用来确认企业是否真实存在、由谁控制，以及谁有权代表它办理业务。"
 ---
 
-提供商可以核实一个实体的登记，并询问由谁控制或拥有该实体。要求取决于机构、服务和管辖权。
+面包店开企业账户时，登记资料能说明这家公司是谁。至于填表的员工凭什么能代表公司办事，可能还需要另一份授权文件。
 
-公司注册服务机构可核实其注册、所有权和控制人员。[客户身份核验](../kyc-know-your-customer/zh.md)侧重于个人，而KYB将这些身份检查与企业本身的信息联系起来。
+## 为什么公司还要核对个人
 
-## 提供者如何确定一个组织
+企业可能由多人持有，日常经办人又可能只是员工。平台需要分别弄清公司是否存在、谁控制它，以及谁能代表它办事。
 
-从事KYB业务的部门可以要求提供组建记录、登记细节以及申请者可以为公司行事的证明。它还可能需要确定拥有或控制该组织的自然人。要求取决于提供方和法域。
+其中的个人可能还要接受[客户身份核验](../kyc-know-your-customer/zh.md)。具体要求取决于所在地和业务，不能只凭一家平台的材料清单推断其他机构的做法。
 
-## 为什么地址不完全核实
+## 怎样穿透一层持股关系
 
-公司可以通过签署质疑书证明它控制钱包，但这证明它控制了钥匙而不是公司的合法身份或所有权。KYB通过一个单独的程序将服务账户与组织记录连接起来。
-
-## 一个金库钱包的例子
-
-申请机构账户的公司可以确定一名经授权的财务官员，然后登记提款金库地址。该官员的文件确定了他们在供应商审查下的作用。钱包挑战可以单独显示地址控件。两次检查可能是入职的一部分，其基础证据不同。
-
-## 开立公司名下的账户
-
-交易所可要求公司提供登记文件，并询问谁拥有或控制该账户，然后才能批准该账户。它还可以核实申请者是否获准为公司行事。确切的问题取决于服务和管辖权。
+一家控股公司持有商户 60% 的股份，某人又持有控股公司的一半股份。沿这条路径算，此人间接享有 30% 的经济权益。审核人员还会查其他持股路径和控制协议。单看比例无法判断谁有权任命董事或批准付款。
 
 ## Further reading
 
 - [Coinbase Business account and verification guide](https://help.coinbase.com/en-sg/coinbase/other-topics/business/business-overview)
 - [FATF beneficial ownership standards](https://www.fatf-gafi.org/en/topics/beneficial-ownership.html)
+- [FinCEN guide to identifying beneficial owners in the US](https://www.fincen.gov/resources/statutes-regulations/guidance/beneficial-ownership-cdd-small-entity-compliance-guide/)

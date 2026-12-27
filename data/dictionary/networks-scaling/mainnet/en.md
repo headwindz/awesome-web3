@@ -1,10 +1,10 @@
 ---
 term: "Mainnet"
 topic: "networks-scaling"
-definition: "The primary, production-ready blockchain network where actual transactions occur and have real value. Mainnet is distinguished from testnets, which are used for development and testing with worthless tokens."
+definition: "Mainnet is the live network where transactions change actual balances and applications manage real assets."
 ---
 
-A compatible testnet may accept the same transaction format and show the same-looking address as mainnet, but carries its own state. Check the network and chain ID before interpreting a transaction or balance.
+A rehearsal deployment and a live deployment use identical code. The first sale on mainnet still starts from the live contract’s own inventory. Rehearsal orders stay in the test environment.
 
 A wallet can display the same account address on a mainnet and a [testnet](../testnet/en.md). The networks track balances independently. A payment with economic value must be sent on the network the recipient actually uses.
 
@@ -19,6 +19,10 @@ A deployment needs its own contract addresses and configuration on the productio
 ## Why a wallet can show two different balances
 
 A developer receives test ETH on a test network and then selects mainnet in their wallet. The same address can now show a different balance because mainnet has a separate ledger. Tokens on mainnet are used for live activity, so review the selected network before signing.
+
+## Verifying a production deployment
+
+A release team records the expected chain ID, deployment transaction and contract address. After switching the application to production, it reads the code and a known configuration value at that address. This catches a common mismatch where the wallet points to mainnet but a backend service still reads test data.
 
 ## Further reading
 

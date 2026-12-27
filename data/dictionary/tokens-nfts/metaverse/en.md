@@ -1,10 +1,10 @@
 ---
 term: "Metaverse"
 topic: "tokens-nfts"
-definition: "A collective virtual shared space created by the convergence of physical and digital reality. In Web3, metaverses like Decentraland and The Sandbox use blockchain for digital ownership and economies."
+definition: "A metaverse is a shared virtual environment where people interact through digital identities. Some worlds use tokens to track items or land."
 ---
 
-The term covers persistent virtual worlds and shared environments. In blockchain-based worlds, a token may track a parcel or item while the world’s client and servers make it usable.
+A virtual concert sells jackets for avatars. Wearing one in a different world requires that world to understand the file and allow the item. Ownership alone cannot make the jacket fit.
 
 A [PFP](../pfp-profile-picture/en.md) or virtual land token can identify an owned item inside one virtual world. Carrying that item into another world still requires the second application to recognize it and supply its own rendering or game behavior.
 
@@ -23,6 +23,10 @@ A virtual dress might include a token, a model file, and configuration for a spe
 ## When a digital item travels across worlds
 
 A user might control a wearable's NFT and use it in one shared virtual world. To use the same wearable in another world, that world must know how to interpret the asset and render its model. The ownership record can be portable even when the gameplay and artwork require integration.
+
+## Moving a wearable between worlds
+
+A second world may recognize a wallet’s ownership of a jacket yet lack a compatible model for its avatars. To display it, the client needs the asset files, supported materials and a mapping to its skeleton. A creator testing portability should check movement and rendering as well as the inventory entry.
 
 ## Further reading
 

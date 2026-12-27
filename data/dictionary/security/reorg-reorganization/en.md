@@ -1,10 +1,10 @@
 ---
 term: "Reorg (Reorganization)"
 topic: "security"
-definition: "A change in which blocks a blockchain recognizes as canonical, replacing previously accepted blocks near the tip."
+definition: "A chain reorganization replaces previously accepted blocks when nodes switch branches. A payment in a displaced block can lose confirmations."
 ---
 
-If two blocks compete at the chain tip, nodes can switch branches when their fork-choice rules favor another tip. A transaction on the discarded branch may reappear later or lose its prior confirmation.
+Your receipt first shows block 50 and later block 52. If the original block lost its place and the payment was included again, the same transaction can have a new block number.
 
 A transaction included on a branch that loses a reorg may return to a pending pool or become invalid if its inputs were spent on the winning branch. More [confirmations](../../wallets-transactions/confirmations/en.md) generally reduce exposure to short reorgs in a proof-of-work system.
 
@@ -19,6 +19,10 @@ An indexer can store block hashes along with the events it processed. If the cho
 ## Why an included transaction can become pending again
 
 Two branches can briefly include different blocks at the same height. If a node switches branches, a transaction that appeared only in the discarded block leaves the chosen history. It may be included again if still valid, or remain absent if the winning branch contains a conflicting spend.
+
+## Correcting an index without paying twice
+
+A payment appears in block A and triggers a pending credit. After a reorg the same transaction lands in block B. Remove the old block association, attach the new one and restart the confirmation count. Keeping a separate invoice identifier prevents the second observation from triggering a second shipment.
 
 ## Further reading
 

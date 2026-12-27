@@ -1,10 +1,10 @@
 ---
 term: "Front-running"
 topic: "security"
-definition: "Arranging for a transaction to execute before another known transaction to benefit from that ordering."
+definition: "Front-running means using advance knowledge of someone else’s pending transaction to get an order executed first for an advantage."
 ---
 
-The defining feature is transaction ordering based on advance knowledge of someone else's intent. In a swap, a preceding trade may change the pool price by the time the original order executes.
+You submit a purchase first but the receipt shows another buyer ahead of you. To investigate, distinguish when each order became visible from where it landed in the final block.
 
 A sender may see a transaction waiting to be included and try to have a competing transaction executed first. The opportunity depends on how transaction ordering works, and it is one example of [MEV](../mev-maximal-extractable-value/en.md).
 
@@ -23,6 +23,10 @@ Picture a sale contract with a single remaining item. Two users submit valid pur
 ## Why execution order matters
 
 A trader receives a quote, then submits a transaction. An earlier trade changes the available price before that transaction runs. This is front-running when someone deliberately obtains earlier placement based on the pending order. Price movement alone may also arise from ordinary trading, so the order and surrounding activity matter when diagnosing it.
+
+## What an execution trace can establish
+
+Two bidders submit offers for the same lot. The earlier executed bid changes the minimum acceptable amount and the second fails. Replay the bids in reverse order against the same initial state to measure the ordering effect. Proving someone observed a pending bid and deliberately acted on it requires separate timing evidence.
 
 ## Further reading
 

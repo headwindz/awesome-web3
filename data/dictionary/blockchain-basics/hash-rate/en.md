@@ -1,10 +1,10 @@
 ---
 term: "Hash Rate"
 topic: "blockchain-basics"
-definition: "The computational power used to mine and process transactions on a proof-of-work blockchain. Higher hash rates indicate more mining activity and network security, measured in hashes per second (H/s)."
+definition: "Hash rate measures how many hash calculations miners attempt per second. It describes mining activity at the scale of a device, pool or network."
 ---
 
-Hash rate counts attempts per second, usually expressed with units such as terahashes per second. More attempts improve a miner’s odds over time, while the expected time between Bitcoin blocks also depends on the network’s difficulty target.
+A miner doubles its computing speed while the rest of the network also doubles theirs. It now tries twice as many guesses per second but still has the same share of the race.
 
 A miner trying more hash computations per second has more chances to find a valid [proof of work](../proof-of-work-pow/en.md). Network hash rate is typically estimated from the pace of block discovery and the current difficulty, since nodes cannot see every unsuccessful attempt.
 
@@ -19,6 +19,10 @@ An explorer cannot count every candidate a machine discarded. It can infer a rat
 ## What a miner's share tells you
 
 If a miner contributes about 1% of a network's hash rate, it has roughly a 1% chance of finding the next block under comparable conditions. Actual wins can cluster or go quiet for long periods. Hash rate measures attempts per second, while difficulty governs how rarely those attempts succeed.
+
+## Estimating a pool’s daily output
+
+At a constant 2% share of network hash rate, a pool expects about 2.88 blocks per 144 blocks found across the network. A day with one block is plausible. Compare several windows and the pool’s reported work before attributing a shortfall to machines going offline.
 
 ## Further reading
 

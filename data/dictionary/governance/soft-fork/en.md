@@ -1,10 +1,10 @@
 ---
 term: "Soft Fork"
 topic: "governance"
-definition: "A rule change that makes some previously valid blocks invalid while letting older nodes accept blocks that follow the stricter rules."
+definition: "A soft fork tightens consensus rules. Blocks that satisfy the new restrictions remain acceptable to older nodes."
 ---
 
-A soft fork adds restrictions so blocks valid under the new rules can still satisfy old rules. An older node may accept the resulting history while lacking the additional checks enforced by upgraded nodes.
+Imagine lowering a block size cap from two units to one. Every block within the new cap also fits the old one. Older nodes can accept those blocks without enforcing the tighter limit themselves.
 
 A soft fork tightens rules so blocks accepted by upgraded nodes remain acceptable under old rules. Upgraded nodes can reject some blocks that older nodes would accept. [Hard forks](../hard-fork/en.md) change compatibility in the other direction or introduce rules old nodes cannot follow.
 
@@ -19,6 +19,10 @@ Once stricter rules apply, producers using older logic can build an incompatible
 ## How stricter rules can share a chain
 
 Imagine old clients allow a broad set of transactions and an upgrade narrows that set. A block satisfying the stricter rules can still satisfy the old rules. Upgraded clients enforce the new restriction, while old clients may accept conflicting blocks that upgraded clients reject.
+
+## What a version bit signals
+
+Under Bitcoin’s BIP 9 design, miners signal readiness in block versions during a defined period. Crossing the threshold can lock in the change before enforcement starts. An operator deciding when to test a formerly valid transaction must distinguish the locked-in period from the later active period.
 
 ## Further reading
 

@@ -1,10 +1,10 @@
 ---
 term: "Byzantine Fault Tolerance"
 topic: "blockchain-basics"
-definition: "The ability of a distributed system to reach consensus even when some nodes fail or act maliciously. This property is crucial for blockchain networks to maintain security and reliability in the presence of bad actors."
+definition: "Byzantine fault tolerance lets a distributed system keep its guarantees even when some participants lie or send conflicting messages, within the protocol’s fault limits."
 ---
 
-A Byzantine participant can send different stories to different peers. The classic PBFT design needs at least 3f + 1 replicas to tolerate f Byzantine faults, under the assumptions of that protocol.
+Imagine four voters and a rule requiring three signatures. Any two groups of three overlap by at least two people. If only one can cheat, at least one honest voter would have to sign twice for conflicting decisions to pass.
 
 A distributed system must account for participants that send conflicting information or fail to respond. A protocol's Byzantine fault tolerance depends on stated assumptions about faulty voting weight and network communication, and it shapes when [finality](../finality/en.md) can be reached.
 
@@ -19,6 +19,10 @@ A protocol can preserve safety during a network partition by withholding a decis
 ## Agreement when a participant lies
 
 Imagine four participants using a protocol that requires three votes for a decision and is designed to handle one faulty participant. A liar can send contradictory messages, but the protocol's rules prevent a lone liar from creating two conflicting valid decisions. The exact guarantees depend on how votes, timing and network failures are handled.
+
+## Why five votes out of seven matter
+
+In a seven-replica system designed for two Byzantine faults, two groups of five share at least three members. Even if two sign conflicting statements, at least one honest replica belongs to both groups. A protocol that forbids honest replicas from approving conflicting values in the same round uses that overlap to protect a decision.
 
 ## Further reading
 

@@ -3,6 +3,7 @@ import { localizedMetadata, localizePath, type Locale } from '@/lib/locale'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react'
+import EntryDemo from './entry-demo'
 import { getDictionaryTopics } from './constant'
 
 export type PageProps = { params: Promise<{ slug: string }> }
@@ -68,6 +69,7 @@ export default async function DictionaryEntry({ params, locale }: PageProps & { 
           {item.explanation.map((paragraph) => (
             <ArticleParagraph key={paragraph} locale={locale}>{paragraph}</ArticleParagraph>
           ))}
+          <EntryDemo slug={slug} locale={locale} />
           {item.sections?.map(({ heading, paragraphs }) => (
             <section key={heading} className="mt-7">
               <h2 className="text-xl font-medium">{heading}</h2>

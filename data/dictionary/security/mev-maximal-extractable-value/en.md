@@ -1,10 +1,10 @@
 ---
 term: "MEV (Maximal Extractable Value)"
 topic: "security"
-definition: "The maximum value that can be extracted from block production beyond standard rewards by reordering, including, or censoring transactions. Validators and searchers exploit MEV through strategies like front-running, back-running, and sandwich attacks, impacting users through slippage and failed transactions."
+definition: "Maximal extractable value (MEV) is the extra value available from choosing which transactions enter a block and in what order, beyond ordinary block rewards and fees."
 ---
 
-Transaction ordering can change who receives value. Arbitrage can bring pool prices closer together, while a swap placed at a disadvantage can receive less than its original quote.
+Two markets briefly quote different prices. Only the first trade can capture the full difference. That makes the first position valuable even if the trades use identical code.
 
 MEV can come from choosing which transactions appear and their order. For example, trading between two venues after a price-changing swap can capture a temporary price gap. The term also covers harmful behavior such as a [sandwich attack](../sandwich-attack/en.md).
 
@@ -19,6 +19,10 @@ Some activity improves price alignment, while other activity worsens execution f
 ## Where ordering can create value
 
 Suppose a swap leaves the same token priced differently across two venues. A later trade that reduces that difference can make a profit, and inclusion order determines who captures it. MEV is the broader value that can come from decisions about which transactions go into a block and where they appear.
+
+## Following the proceeds of arbitrage
+
+A trade earns 12 units from a price discrepancy before costs. The searcher pays two in trading fees and seven for inclusion, leaving three. Those seven may be split among block-building participants. A dashboard counting the gross spread as searcher profit would overstate earnings by nine.
 
 ## Further reading
 
