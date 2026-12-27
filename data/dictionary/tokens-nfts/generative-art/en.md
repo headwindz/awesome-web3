@@ -1,12 +1,14 @@
 ---
 term: "Generative Art"
 topic: "tokens-nfts"
-definition: "Art created through algorithms that combine randomness with predefined rules and layers. Many NFT collections use generative art to create unique variations from a set of traits, with rarity determined by algorithms."
+definition: "Generative art uses rules written by an artist to produce works that vary with inputs such as a random seed."
 ---
 
-An artist designs a system that produces variations. Some blockchain projects use a seed to run the same procedure reproducibly, while the token and the way the artwork renders are separate pieces.
+An artist writes rules for drawing a forest. One seed places a tree beside a lake, another puts it on a hill. Keeping the rules and seed fixed can let a viewer reproduce the image.
 
 A generative collection can use a seed to select colors, shapes, or rules each time an artwork is produced. An [NFT](../nft-non-fungible-token/en.md) project may store the seed or output onchain, but where the program and the artwork live depends on the project.
+
+<Forest />
 
 ## How a seed becomes a work
 
@@ -19,6 +21,10 @@ Some works store generation code and inputs onchain, while others reference file
 ## From a seed to a finished image
 
 An artist writes rules for choosing shapes, colors and placement, then gives the program a seed. If the algorithm is deterministic, the same seed and code produce the same output. A collection can store the code or seed onchain, or link to assets generated and stored elsewhere.
+
+## Reproducing a work years later
+
+An archive keeps the token’s seed, the project script and the precise library versions it called. A changed random-number routine can map the same seed to a different sequence of colors. Render a known token and compare it with a reference image before migrating the collection to a new viewer.
 
 ## Further reading
 

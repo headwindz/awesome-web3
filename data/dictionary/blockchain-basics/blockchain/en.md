@@ -1,12 +1,14 @@
 ---
 term: "Blockchain"
 topic: "blockchain-basics"
-definition: "A shared ledger whose blocks link to earlier blocks using cryptographic hashes."
+definition: "A blockchain is a shared history of records linked by cryptographic hashes. Nodes check new blocks against common rules and use consensus to choose a history."
 ---
 
-A block header commits to the previous block. Changing an old transaction changes that block’s fingerprint and breaks the links from its successors. Nodes separately check which histories are valid and which valid history to follow.
+Imagine correcting yesterday’s payment by editing a block. Its fingerprint changes, but the next block still points to the old fingerprint. A node checking the link can spot the mismatch.
 
 A new [block](../block/en.md) includes a reference to earlier history. Changing an earlier block changes what later blocks reference, so the network's consensus rules determine which history participants accept. A chain can agree that a transaction was recorded without proving that an offchain statement attached to it was true.
+
+<Parents />
 
 ## How independent nodes reach the same state
 
@@ -25,6 +27,10 @@ Suppose Priya sends 2 coins to Lee. A node checks the rules for spending those c
 1. **Sign a transfer**: A wallet creates a transaction and signs it to authorize the spend.
 2. **Include it in a block**: A producer puts the transfer in a candidate block that refers to its parent.
 3. **Verify and follow the chain**: Nodes validate the block and use consensus rules to decide whether to extend it.
+
+## Reconstructing past ownership
+
+A ticket issuer wants to know who held a pass when doors opened. It chooses a settled block as a cutoff and reads the ticket contract at that block using a node with historical state. A transfer the next morning changes the current owner while the earlier query still identifies the eligible account.
 
 ## Further reading
 

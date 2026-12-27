@@ -1,12 +1,14 @@
 ---
 term: "Plasma"
 topic: "networks-scaling"
-definition: "An early Layer 2 scaling framework for Ethereum that uses child chains to process transactions off the main chain. While largely superseded by rollups, Plasma introduced important concepts for scaling including fraud proofs and periodic commitments to the main chain."
+definition: "Plasma is a scaling design that keeps transaction data on a child chain and lets users claim funds on the parent chain using evidence they retain."
 ---
 
-A Plasma operator commits summaries to Ethereum while keeping much of the transaction data offchain. Users need access to the right data to demonstrate ownership and exit, which makes data withholding a central design concern.
+Imagine an operator stops sharing payment records. In a Plasma system, the last evidence you saved may become crucial when asking the base chain to release your funds.
 
 A Plasma system posts commitments to a base chain while keeping many transactions outside it. Users need to detect invalid behavior and may have to use an exit mechanism. [Data availability](../data-availability/en.md) matters because missing transaction data makes it harder to demonstrate rightful ownership during an exit.
+
+<ExitLab />
 
 ## Why historical designs centered on exits
 
@@ -19,6 +21,10 @@ An operator withholding transaction data makes it difficult for other users to r
 ## Why exits matter in a Plasma design
 
 Imagine a child chain with a commitment recorded on Ethereum. A user who wants to withdraw needs evidence of their entitlement under the exit rules. The design relies on data and monitoring assumptions because a commitment is small and does not itself deliver every child-chain transaction.
+
+## What a user needs to exit
+
+In a UTXO-based Plasma design, a user keeps the transaction that created an output and evidence of its inclusion. An exit request identifies that output. During the challenge period another participant can present a later spend. This explains why a wallet needs to preserve history and monitor exits even when its displayed balance looks correct.
 
 ## Further reading
 

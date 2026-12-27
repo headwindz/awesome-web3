@@ -1,12 +1,14 @@
 ---
 term: "Genesis Block"
 topic: "blockchain-basics"
-definition: "The first block in a blockchain, also known as Block 0 or Block 1. The genesis block is hardcoded into the blockchain software and serves as the foundation for all subsequent blocks."
+definition: "The genesis block starts a blockchain. Nodes use this shared starting point to check the history that follows."
 ---
 
-Genesis is the point where a node begins applying the chain’s history and rules. Bitcoin hardcodes its genesis block in its network parameters. Separate networks can use similar rules while starting from different genesis blocks.
+Follow the parent link from any Bitcoin block. Eventually you reach height zero. A new node already knows which block belongs there, giving it a starting point for checking history.
 
 The genesis block starts the chain and has no ordinary parent block. Nodes use the configured starting history as part of the identity of the network. A different genesis block generally means a different chain even if it uses the same [consensus mechanism](../consensus-mechanism/en.md).
+
+<Parents />
 
 ## What a new node starts from
 
@@ -19,6 +21,10 @@ A test network can share much of a production network's software and still have 
 ## How a chain gets its starting point
 
 When two operators start nodes using the same network configuration, both use the same genesis block or starting state as their anchor. A developer can give a private test network a different starting configuration, such as sample account balances. Its later blocks will belong to a separate chain.
+
+## Checking a new node
+
+A team testing a private chain can compare the genesis hash reported by two nodes before investigating missing transfers. Different hashes mean the nodes started with different histories. Matching hashes establish a common starting point, though later upgrades or forks can still leave the nodes following different tips.
 
 ## Further reading
 

@@ -1,10 +1,10 @@
 ---
 term: "KYC (Know Your Customer)"
 topic: "defi"
-definition: "A regulatory process requiring financial services to verify customer identities before providing services. In crypto, KYC typically involves submitting government ID, proof of address, and sometimes selfie verification. While KYC enhances security and regulatory compliance, it contradicts crypto's privacy ethos and is criticized by decentralization advocates."
+definition: "Know Your Customer (KYC) is the process a service uses to identify a customer, verify that identity and assess risk."
 ---
 
-A provider may need to verify who is opening an account and request additional information during a review. Accepted documents and the circumstances that trigger verification vary.
+Two customers have the same name. A service might compare dates of birth and identity documents to distinguish them. A wallet signature alone would only demonstrate control of a key.
 
 A custodial service can request identity documents and verify that the person opening an account matches them. The checks concern the service's customer relationship, which is distinct from whether a public [blockchain](../../blockchain-basics/blockchain/en.md) requires identity to receive a transaction.
 
@@ -23,6 +23,10 @@ Verification can involve a provider or a separate document processor. An onchain
 ## Why identity checks can appear during onboarding
 
 A custodial service may ask someone for identification before enabling withdrawals or raising limits. It associates the service account with a verified customer. The public blockchain address by itself may show transaction activity without containing the personal documents the service collected.
+
+## When a name fails to match
+
+An identity document may list the family name first while a payment account puts it last. Automated matching can flag the difference for review. Check the field labels and use the provider’s authenticated review page to explain the discrepancy. A public transaction screenshot adds little evidence about legal names.
 
 ## Further reading
 

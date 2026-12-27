@@ -1,12 +1,14 @@
 ---
 term: "BNB Chain"
 topic: "networks-scaling"
-definition: "An ecosystem of blockchain networks that includes the EVM-compatible BNB Smart Chain."
+definition: "BNB Chain is a blockchain ecosystem that includes BNB Smart Chain, where users pay fees in BNB to run Ethereum-compatible contracts."
 ---
 
-The BNB Chain name covers multiple networks. BNB Smart Chain is the EVM-compatible network that uses Proof of Staked Authority, so confirm which specific network a wallet or contract address refers to.
+A wallet shows a token on BNB Smart Chain and ETH on Ethereum. To understand a fee warning, check which chain will execute the transfer. On BNB Smart Chain the usual gas asset is BNB.
 
 An EVM application can reuse much of its code on BNB Smart Chain, but its balances and deployed contracts are separate from Ethereum's. The wallet chooses the network using its [chain ID](../chain-id/en.md), and users normally pay execution fees in BNB.
+
+<Network />
 
 ## Reading a BNB Smart Chain transaction
 
@@ -19,6 +21,10 @@ BNB Chain can refer to an ecosystem instead of one execution environment. Docume
 ## Finding an asset on the intended chain
 
 A token may be listed under the same symbol on Ethereum and BNB Smart Chain. A wallet shows the contract balance for the currently selected chain. To receive a transfer, the chosen withdrawal network must match the network the recipient expects to use.
+
+## Checking a deposit to BNB Smart Chain
+
+A platform may accept a token on Ethereum yet omit its BNB Smart Chain version. Before reconciling a missing credit, identify the network selected at withdrawal and the issuing contract on that network. The same hexadecimal destination can be valid on both chains while the platform monitors only one.
 
 ## Further reading
 

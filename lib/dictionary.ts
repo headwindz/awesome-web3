@@ -45,9 +45,16 @@ function readEntry(file: string, files: Set<string>) {
   let flow: { label: string; description: string }[] | undefined
   let sources: { title: string; url: string }[] = []
   let heading = ''
+  let demo: string | undefined
 
   for (const block of content.trim().split(/\r?\n[ \t]*\r?\n/)) {
     let text = block.trim()
+    if (text.startsWith('<')) {
+      if (demo || !/^<[A-Z][a-zA-Z0-9]* \/>$/.test(text) || heading === 'How it works' || heading === 'Further reading') {
+        invalid('Use one standalone MDX component such as <PoolDepth /> in article prose')
+      }
+      demo = text
+    }
     const section = /^## (.+)$/.exec(text)
     if (section) {
       if (headings.has(section[1])) invalid(`Duplicate section "${section[1]}"`)
@@ -107,7 +114,7 @@ function readEntry(file: string, files: Set<string>) {
     if (!section.paragraphs.length) invalid(`Add a paragraph under "${section.heading}"`)
   }
 
-  return { ...metadata.data, slug, explanation, sections, flow, sources }
+  return { ...metadata.data, slug, demo, explanation, sections, flow, sources }
 }
 
 export function loadDictionary(locale: Locale = 'en') {
@@ -153,6 +160,7 @@ export function loadDictionary(locale: Locale = 'en') {
     if (locale === 'en' || !files.has(translationFile)) return entry
 
     const translation = readEntry(translationFile, files)
+    if (entry.demo !== translation.demo) throw new Error(`${folder}: Use the same demo in both languages`)
     return {
       ...translation,
       term: `${translation.term} (${entry.term})`,

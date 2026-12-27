@@ -1,12 +1,14 @@
 ---
 term: "DEX (Decentralized Exchange)"
 topic: "defi"
-definition: "A peer-to-peer cryptocurrency exchange that operates without a central authority. DEXs like Uniswap and SushiSwap allow users to trade directly from their wallets using smart contracts, maintaining custody of their assets."
+definition: "A decentralized exchange (DEX) lets traders settle swaps through smart contracts directly from their wallets."
 ---
 
-A DEX settles trades through blockchain programs. Pricing may come from a pool, an order book, or quotes supplied by market makers, depending on the protocol.
+A swap page offers a direct route and a route through a third token. The second can deliver more if both of its pools have enough liquidity to offset the extra fee.
 
 A wallet typically signs a transaction to trade through a DEX. Some exchanges match orders, while an [AMM](../amm-automated-market-maker/en.md) quotes a swap from pool reserves. Either way, the interface and the contracts that settle the trade are separate parts of the system.
+
+<SwapLimit />
 
 ## How different venues match trades
 
@@ -23,6 +25,10 @@ Suppose an interface quotes an ERC-20 swap through a router. The owner may first
 ## Following a trade from quote to settlement
 
 A wallet asks a DEX interface for a quote to trade token A for token B. After the user approves the required actions, a contract executes the trade against a pool or other available liquidity and sends the output as specified. The route and fee can differ between protocols and venues.
+
+## Who submits the transaction?
+
+With a direct swap the trader sends a transaction to a router. In an order system such as UniswapX, the trader signs terms and a filler can submit a settlement transaction. A support team investigating an unfilled order starts with the order ID, expiry and permitted amounts. A transaction hash may never exist for an expired order.
 
 ## Further reading
 

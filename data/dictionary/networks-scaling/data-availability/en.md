@@ -1,13 +1,15 @@
 ---
 term: "Data Availability"
 topic: "networks-scaling"
-definition: "Whether participants can obtain the data needed to independently verify or reconstruct a chain’s state when required."
+definition: "Data availability means participants can obtain the data needed to check a block or reconstruct a rollup’s state when it’s published."
 aliases: ["DA"]
 ---
 
-An optimistic rollup needs available data so watchers can check and challenge state claims. A validity proof can show that a transition obeyed the rules while leaving users unable to reconstruct the resulting state if the required data is withheld. Historical archives address longer-term retrieval beyond a protocol’s data availability window.
+A teacher publishes a class total and a fingerprint of the spreadsheet. You can recognize the right file if someone gives it to you. To check the addition yourself, you still need the rows.
 
 A state commitment can show which data a system committed to while revealing little about the data itself. A rollup needs [data published](../blob-eip-4844/en.md) in a form that participants can obtain and verify when they reconstruct state or check results.
+
+<RowsAvailable />
 
 ## Why a commitment is insufficient on its own
 
@@ -20,6 +22,10 @@ Some systems publish data through a base chain, while others use a committee or 
 ## Knowing when a batch can be reconstructed
 
 Suppose a rollup publishes a commitment identifying a batch. A verifier still needs access to the underlying data to independently reconstruct the relevant state. The network's data-availability design answers how and when those bytes can be checked. Keeping old data retrievable after that window is a separate archival question.
+
+## Rebuilding after a long outage
+
+A rollup node returning after a long outage may find the batch commitment on Ethereum after peers have stopped serving the blob. It needs an archived copy or a suitable later checkpoint to resume. With a copy, it can compare the data against the recorded commitment before replaying transactions.
 
 ## Further reading
 

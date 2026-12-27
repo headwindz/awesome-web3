@@ -1,12 +1,14 @@
 ---
 term: "Block Explorer"
 topic: "blockchain-basics"
-definition: "A tool that allows users to view and search blockchain data including blocks, transactions, and addresses. Popular block explorers include Etherscan for Ethereum, Solscan for Solana, and BscScan for BNB Chain."
+definition: "A block explorer indexes blockchain records so you can look up a payment, inspect a contract or trace an address’s activity."
 ---
 
-An explorer can show a transaction hash as soon as its backend sees the transaction. Open the receipt to check whether execution succeeded, then check the block status if you need to know whether the network has finalized it.
+A shop sees three identical payments from the same address. Searching by amount brings up all three. The transaction hash takes the shop straight to the record for one order.
 
 Enter a [transaction hash](../../wallets-transactions/transaction-hash-txid/en.md) to see whether a transaction was included, which addresses it touched, and whether it succeeded. An explorer indexes public chain data and presents it through a website. Its labels and decoded descriptions are interpretations of the underlying records.
+
+<NodeLag />
 
 ## Following a payment through the explorer
 
@@ -20,7 +22,12 @@ A token transfer can appear under a contract call rather than in the top-level v
 
 When a wallet provides a transaction hash, look it up on an explorer for the same network. Check the status, recipient and amount. On a smart-contract chain, the top-level recipient might be a contract, with the token transfer shown separately in the event logs. The explorer is an interface to the chain's records.
 
+## Reconciling a swap
+
+A swap may list a router as the destination. Open the receipt and find the transfer emitted by the expected output token contract. Check the receiving address and scale the raw amount by the token’s decimals. With six decimals, 2450000 represents 2.45 tokens. Several contracts can display the same ticker.
+
 ## Further reading
 
 - [Ethereum block explorers](https://ethereum.org/developers/docs/data-and-analytics/block-explorers/)
 - [Ethereum JSON-RPC API](https://ethereum.org/developers/docs/apis/json-rpc/)
+- [ERC-20 transfer events](https://eips.ethereum.org/EIPS/eip-20)

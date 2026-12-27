@@ -1,27 +1,30 @@
 ---
 term: "回滚"
 topic: "smart-contracts"
-definition: "EVM 将失败调用中已作出的状态更改撤销的操作。"
+definition: "回滚会撤销失败的合约调用所做的修改。交易一旦被打包，发送者仍要为已消耗的计算资源付费。"
 aliases: ["Execution Reverted"]
 ---
 
-明确的 REWLT 指令可以将错误数据返回到调用者。打电话的人可以处理嵌套电话的故障，并且可以继续。当顶级交易恢复时，其应用程序级别的变化和日志被丢弃，而包含的交易仍然可以消耗燃料并生成一个失灵状态的收据。
+结账程序先把座位标成已售，接着发现扣款失败。整个调用回滚后，尽管程序执行过写入，座位仍然可售。
 
-返回会回滚错误调用中的更改。如果一项外部合同发现这一失败，它可以继续自己执行。如果顶级交易失败，其[交易回执](../../wallets-transactions/transaction-receipt/zh.md)记录失败，发送者通常仍为所使用的燃料支付费用。
+<FuelBudget />
 
-## 状态变化的发生
+## 哪些痕迹还留着
 
-当打电话者违反一项要求或下游电话失灵时，合同可以恢复。放弃复拨中的国家变化。打电话者有时可以处理一个失败的分机，所以看到内部回转并不总意味着外部交易失败。
+整笔以太坊交易执行失败时，调用造成的状态更改会被撤销，已消耗的 Gas 仍可能产生费用。因而余票没变，付款账户却可能少了一点 ETH。
 
-## 为什么收据仍然重要
+打开[交易回执](../../wallets-transactions/transaction-receipt/zh.md)，先看状态，再看实际用量。如果只有内部调用失败且外层处理了错误，整笔交易也可能成功。
 
-失败的顶级执行可以包含在块和消耗燃料中。模拟可以帮助在广播前找出原因，但相关的链条状态可以改变。检查收件状况，如果有，检查报告的错误或执行跟踪，以了解实际结果。
+## 优惠券失效，订单还在吗
 
-## 失败的合约调用还能活下来吗
+假设售票合约先调用另一个合约核销优惠券。优惠券过期，核销调用回滚。如果用户已接受原价，售票合约可以捕获这次失败，继续按原价收款。此时整笔交易显示成功，想知道有没有打折，还得查订单金额或购票事件。
 
-合同启动一系列更新，但发现要求的条件为假。回复会回滚那通电话的更新内容。如果失败达到顶级，交易报告失败，其状态变化回落。发件人仍然可以支付已经执行的燃料费用。
+## 内部调用失败，外层还能成功吗
+
+分发合约付款时，收款合约拒收。若分发合约捕获失败并记下一笔待领款项，外层交易仍可成功。被拒调用产生的状态变化会撤销，外层记录的待领款却能保留。因此回执成功后还要核对分发合约的账目。
 
 ## Further reading
 
 - [EIP-140 REVERT instruction specification](https://eips.ethereum.org/EIPS/eip-140)
 - [Ethereum JSON-RPC transaction receipt reference](https://ethereum.org/developers/docs/apis/json-rpc/#eth_gettransactionreceipt)
+- [Solidity error handling and external calls](https://docs.soliditylang.org/en/latest/control-structures.html)

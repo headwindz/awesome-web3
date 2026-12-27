@@ -1,12 +1,14 @@
 ---
 term: "Liquidity Pool"
 topic: "defi"
-definition: "A collection of tokens locked in a smart contract that provides liquidity for decentralized trading. Users deposit token pairs into pools and earn trading fees in proportion to their contribution. Advanced AMMs like Uniswap V3 support concentrated liquidity for capital efficiency."
+definition: "A liquidity pool holds assets in a smart contract so traders can swap against its reserves at prices set by the pool’s rules."
 ---
 
-In an AMM, a pool holds reserves or tracks positions used for swaps. Pool rules set trade pricing and determine where fees go. Concentrated-liquidity pools can allocate liquidity to price ranges.
+A pool holds 40 A and 80 B. After a trader puts in 10 A and takes out 16 B, it holds 50 A and 64 B. Both inventories change in a single swap.
 
 A pool with ETH and a stablecoin lets a trader deposit one asset and withdraw the other through a swap. The [AMM](../amm-automated-market-maker/en.md) changes the quote as the pool's reserves change, and a fee usually goes to parties specified by the protocol.
+
+<PoolDepth />
 
 ## Who owns the assets in a pool
 
@@ -23,6 +25,10 @@ Suppose a full-range pool issues shares to each depositor. If another provider d
 ## Where the other side of a swap comes from
 
 If a pool holds ETH and a stablecoin, someone can send stablecoins into its contract and receive ETH from its reserves. After the trade, the reserve balances have changed, so the next quote can change too. Liquidity providers share exposure to that changing inventory under the pool's rules.
+
+## Redeeming a share after trading
+
+A provider owns 5% of a simple full-range pool with 200 units of A and 800 of B. Withdrawing returns 10 A and 40 B. If trading first changes reserves to 160 and 1,000, the same share returns 8 A and 50 B. The ownership fraction stayed fixed throughout.
 
 ## Further reading
 

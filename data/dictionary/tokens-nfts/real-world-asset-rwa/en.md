@@ -1,13 +1,15 @@
 ---
 term: "Real-World Asset (RWA)"
 topic: "tokens-nfts"
-definition: "In Web3, an offchain asset or claim represented by an onchain token."
+definition: "A real-world asset token represents a claim or interest tied to something outside the blockchain, such as a bond or property."
 aliases: ["RWA","Tokenized Real-World Asset"]
 ---
 
-RWA tokens can refer to government securities, funds, or other assets held outside the blockchain. What a holder can transfer, claim, or redeem depends on the legal structure, issuer, and custodian. Token standards can support compliance checks for transfers, but the offchain rights depend on the issuance terms.
+A token tracks a warehouse receipt for coffee. To understand what a transfer delivers, trace the link from the token to the receipt and from the receipt to whoever can release the bags.
 
 A token can refer to a treasury bill or another offchain asset, but custody and legal documents determine the holder's actual claim. The [smart contract](../../smart-contracts/smart-contract/en.md) can track who owns the token, while those arrangements determine who can redeem it.
+
+<Coffee />
 
 ## How an external claim is represented
 
@@ -20,6 +22,10 @@ The blockchain can record token ownership and transfers. Enforcing a claim on pr
 ## Following a token back to an offchain claim
 
 A token can represent an interest in a fund holding Treasury bills. The chain tracks token movements, while the fund's legal documents and custodian govern what holders can claim and how redemptions work. Similar assets onchain may offer different rights depending on their structure.
+
+## Matching a token to a warehouse record
+
+Suppose each token represents one kilogram of stored metal. The issuer reports 10,000 kilograms, but 500 are already committed to another claim. Comparing 10,000 tokens with the gross inventory misses that overlap. A reconciliation needs dated inventory records, outstanding claims and the terms governing physical delivery.
 
 ## Further reading
 

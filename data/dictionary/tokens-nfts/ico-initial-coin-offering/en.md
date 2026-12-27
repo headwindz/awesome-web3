@@ -1,10 +1,10 @@
 ---
 term: "ICO (Initial Coin Offering)"
 topic: "tokens-nfts"
-definition: "A fundraising method where new cryptocurrency projects sell tokens to early investors. ICOs were popular in 2017-2018 but have largely been replaced by IEOs, IDOs, and other token distribution methods."
+definition: "An initial coin offering (ICO) raises funds by selling tokens or rights to future tokens to early participants."
 ---
 
-An initial coin offering sells tokens to finance a project. Buyers should read what the sale actually grants. Token-holder rights and the legal treatment of an offering depend on its terms and circumstances.
+A sale accepts payment in March and promises delivery in June. The March receipt can show how much someone contributed. Delivery still requires a separate allocation or claim.
 
 In an ICO, buyers contribute funds according to the issuer's sale terms and receive or become entitled to tokens. A [whitepaper](../../blockchain-basics/whitepaper/en.md) can explain what the project intends to build, while the sale agreement and deployed code determine what buyers actually receive.
 
@@ -19,6 +19,10 @@ Receiving a token does not guarantee a market for it or delivery of features des
 ## What an offering delivers
 
 A project announces that buyers will contribute funds in exchange for a set number of tokens. Terms can specify immediate delivery, a later claim or a vesting schedule. Whether the token represents access, voting rights or something else depends on the offering and its governing documents.
+
+## Reconciling a sale with later delivery
+
+A sale promises 800 units per contribution unit during its first phase and 600 later. Two contributions of one unit in different phases produce a total allocation of 1,400. If only a quarter unlocks at launch, the first transferable balance is 350. Keep the sale terms and contribution times alongside the delivery record.
 
 ## Further reading
 

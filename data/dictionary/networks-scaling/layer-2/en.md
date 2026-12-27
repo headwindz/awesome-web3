@@ -1,12 +1,14 @@
 ---
 term: "Layer 2"
 topic: "networks-scaling"
-definition: "A secondary framework built on top of a Layer 1 blockchain to improve scalability and reduce transaction costs. Examples include optimistic rollups (Arbitrum, Optimism), ZK-rollups (zkSync, StarkNet), and sidechains (Polygon). L2s process transactions off-chain and settle on the main chain."
+definition: "A layer 2 processes activity outside a base blockchain and relies on that chain to enforce settlement, allowing more users to share its capacity."
 ---
 
-A rollup can provide a quick execution acknowledgment before its data or proof reaches the base layer. Users who need stronger guarantees should check the layer at which settlement occurs and the design’s withdrawal rules.
+A game records a hundred moves on a rollup. The base chain may show just one batch submission covering all of them. Look on the rollup to find an individual turn.
 
 A [rollup](../rollup/en.md) can process many user transactions outside the base chain and post what the base chain needs to verify results. The label L2 alone does not tell users who orders transactions or what they must wait for to withdraw.
+
+<BatchCost />
 
 ## How execution moves above the base chain
 
@@ -19,6 +21,10 @@ Ask what a user can do if an operator is offline or refuses a transaction. The a
 ## Why confirmation can have multiple stages
 
 A rollup wallet can show that a transfer ran on layer 2 before a corresponding commitment settles on layer 1. Each stage gives different assurances. A direct withdrawal to layer 1 may require waiting for the system's proof or challenge conditions, depending on the design.
+
+## Why similar calls can cost different amounts
+
+Two calls perform the same arithmetic but one includes a long list of recipients. On a rollup that charges separately for posting data, the second call may cost more even if execution estimates are similar. Compare the published-data component and the execution component at the same time when profiling a batch payment.
 
 ## Further reading
 

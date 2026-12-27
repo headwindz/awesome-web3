@@ -1,12 +1,14 @@
 ---
 term: "Proof of Stake (PoS)"
 topic: "blockchain-basics"
-definition: "A family of consensus mechanisms that use staked assets to select or weight protocol participants."
+definition: "Proof of stake uses assets committed by validators to secure consensus. Protocol rules determine voting weight, rewards and penalties."
 ---
 
-In Ethereum, validators propose or attest to blocks after placing ETH at stake. Signed evidence of certain conflicting actions can trigger penalties. Running a verifying node and participating as a staked validator are separate roles.
+Would splitting a stake of 100 units across ten identities give someone ten times the influence? In a system that weights votes by stake, those identities still share 100 units of weight.
 
 A validator commits stake and may be chosen to propose or vote on blocks. Some protocols apply [slashing](../../security/slashing/en.md) to specified conflicting actions, making dishonest votes carry a potential cost.
+
+<StakeWeight />
 
 ## How stake enters block decisions
 
@@ -19,6 +21,10 @@ The term describes a family of designs. Two chains may differ in who can delegat
 ## From locked stake to a block vote
 
 Suppose a validator is selected to propose a block. Other validators check it and can attest to the result. The protocol defines how stake affects these duties and how to reward or penalize behavior. In systems with slashing, contradictory signed votes can put stake at risk.
+
+## When voting power goes offline
+
+Imagine four operators control 40%, 25%, 20% and 15% of active stake. If the largest goes offline, three operators remain but only 60% of voting weight can participate. Ethereum needs two thirds for checkpoint agreement. Tracking operator concentration helps explain why finality can stall while blocks continue.
 
 ## Further reading
 

@@ -1,13 +1,15 @@
 ---
 term: "Delegation"
 topic: "governance"
-definition: "Assigning governance voting power to another address under a protocol’s rules."
+definition: "Delegation lets a holder assign voting power to a representative while retaining ownership of the underlying tokens."
 aliases: ["Vote Delegation","Voting Delegation"]
 ---
 
-A governance token holder can delegate voting weight to themselves or a representative. In token voting systems such as OpenZeppelin’s Votes modules, delegation assigns the voting weight without transferring the token balance. A snapshot can establish how much delegated power counts for a proposal.
+You delegate 40 votes to a researcher who already has 60. Under simple vote delegation they can cast 100 votes, while your 40 tokens remain in your account.
 
 A token holder can delegate voting weight to a representative who follows proposals more closely. The delegate usually gains voting power under the governance contract, while ownership of the [governance tokens](../governance-token/en.md) can stay with the holder.
+
+<VotingPower />
 
 ## Moving voting power without moving the token
 
@@ -20,6 +22,10 @@ A staking network can use delegation to associate stake with a validator. Its re
 ## Giving someone your voting weight
 
 Suppose an address holds 1,000 governance tokens and delegates its voting power to an active contributor. In a typical vote-delegation design, the delegate votes with that weight while the address still owns the tokens. A proposal may measure delegated power at a snapshot, so delegation after that point can count only for later votes.
+
+## Changing representatives mid-vote
+
+A holder delegates 300 votes to Lin before a proposal’s snapshot and switches to Kai afterward. A governor that reads historical checkpoints still gives Lin those 300 votes on this proposal. Kai receives them for a later snapshot if the delegation remains in effect. Inspect the snapshot time when reconciling vote totals.
 
 ## Further reading
 

@@ -1,27 +1,26 @@
 ---
 term: "交易回执"
 topic: "wallets-transactions"
-definition: "以太坊中用于记录一笔已打包交易执行结果的数据。"
+definition: "以太坊交易回执记录已打包交易的执行结果，包括成功与否、Gas 用量和事件日志。"
 aliases: ["Tx Receipt"]
 ---
 
-收据提供区块参考、执行状态、使用的燃料和任何未亡事件记录。交易失败时可持有收据并消耗燃料。收件在列入后出现，并提及某一特定块，因此申请仍可等待最后决定。
+一笔以太坊交易已经入块，回执状态却是 0。回执同时记录了交易已打包和执行失败。只看区块号就会漏掉后一半信息。
 
-收据可以显示交易已包含但失败。它记录了执行信息，例如所使用的燃料和未执行的[事件日志](../../smart-contracts/event-log/zh.md),而签字的交易记录了发送者要求做的事情。
+<FuelBudget />
 
-## 如何照顾包容
+## 怎样读成功的回执
 
-以太坊收据将交易与一个区块挂钩，并报告了执行状况、所使用的燃料和日志。为了进行交换，提交的电话说明了发送人所要求的内容。收据和结果显示发生了什么区块浏览器可以这样报告执行失败，即使交易有区块号并支付费用。
+以太坊回执状态为 1，说明外层交易执行成功。若目标是收到代币，还要核对代币合约发出的[事件日志](../../smart-contracts/event-log/zh.md)，确认转入地址与数量。
 
-## 为何应用程序读取日志
+回执里的实际 Gas 用量和有效单价可以用来计算执行费。失败交易同样可能有这两项数据，所以扣费和付款成功要分开判断。
 
-如果代币合约在成功执行期间发出事件，日志可以帮助应用程序识别转让。日志是特定合同所排放的结构化数据，因此是合约地址和事件类型物质。收据属于一个区块，申请需要结算保证，也检查该区块是否仍然被接受。
+## 怎样读出单笔交易的费用
 
-## 执行后检查成功率和效果
-
-收据可以表明交易使用了燃料，但失败了，即使它包含在一块块内。对于成功的合同呼叫，其活动日志可以显示所发合同的代币转移或批准。一起阅读状态和日志以了解结果。
+某笔回执的 cumulativeGasUsed 为五十万，gasUsed 为四万二千。前者包含本块此前交易的消耗。计算本笔执行费时，用后者乘以 effectiveGasPrice。若交易还携带 Blob，另有数据费，只算执行费可能低估实际扣款。
 
 ## Further reading
 
 - [Ethereum JSON-RPC transaction receipt reference](https://ethereum.org/developers/docs/apis/json-rpc/#eth_gettransactionreceipt)
 - [Ethereum transaction structure and lifecycle](https://ethereum.org/developers/docs/transactions/)
+- [EIP-4844 blob fees](https://eips.ethereum.org/EIPS/eip-4844)

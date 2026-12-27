@@ -1,10 +1,10 @@
 ---
 term: "Moon"
 topic: "crypto-culture"
-definition: "A term describing dramatic price increases, as in 'to the moon.' When someone says a token will moon, they believe it will experience significant price appreciation."
+definition: "To moon means to rise dramatically in price. “To the moon” expresses enthusiasm without specifying a target."
 ---
 
-“This token mooned” refers to a sharp rise, and “wen moon?” jokes about waiting for one. The expression has no fixed price target or time horizon.
+At a price of 2, one person imagines 4 and another imagines 200. Both can say “to the moon” because the expression leaves the destination open.
 
 Someone saying a token will moon is predicting a large price increase. The expression gives no target, time frame, or valuation method, and tends to become more common when [FOMO](../fomo-fear-of-missing-out/en.md) spreads.
 
@@ -20,9 +20,9 @@ A last trade at a high price can occur in a small pool where larger sales would 
 
 A message saying the launch will moon can express hope about early trades. A reply saying it already mooned usually refers to a past move over some interval. To interpret either, ask which asset, trading venue, price reference, and period are being discussed.
 
-## What a moon prediction leaves out
+## Putting a target in context
 
-If someone says a token will moon, they expect a dramatic price rise. The expression usually leaves the size, deadline and evidence unspecified. “To the moon” can also be a cheer about a move that has already happened.
+Suppose a post predicts a token will rise from $1 to $10. At 20 million circulating tokens the target implies a $200 million market valuation. If another 10 million unlock before then and enter circulation, the same target implies $300 million. Both figures depend on the assumed date.
 
 ## Further reading
 

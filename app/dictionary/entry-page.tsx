@@ -1,8 +1,10 @@
+import { MDXRemote } from 'next-mdx-remote-client/rsc'
 import { dictionaryMessages } from '@/i18n/dictionary'
 import { localizedMetadata, localizePath, type Locale } from '@/lib/locale'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react'
+import EntryDemo from './entry-demo'
 import { getDictionaryTopics } from './constant'
 
 export type PageProps = { params: Promise<{ slug: string }> }
@@ -43,6 +45,18 @@ export default async function DictionaryEntry({ params, locale }: PageProps & { 
 
   const index = topic.terms.findIndex((term) => term.slug === slug)
   const item = topic.terms[index]
+  const demoName = item.demo?.slice(1, -3)
+  const experiment = item.demo && demoName
+    ? await MDXRemote({
+        source: item.demo,
+        options: { disableImports: true, disableExports: true },
+        components: { [demoName]: () => <EntryDemo name={demoName} locale={locale} /> },
+      })
+    : null
+  const renderParagraph = (paragraph: string) => paragraph === item.demo
+    ? <div key={paragraph}>{experiment}</div>
+    : <ArticleParagraph key={paragraph} locale={locale}>{paragraph}</ArticleParagraph>
+
   const previous = topic.terms[index - 1]
   const next = topic.terms[index + 1]
   return (
@@ -65,13 +79,11 @@ export default async function DictionaryEntry({ params, locale }: PageProps & { 
               {item.definition}
             </p>
           </section>
-          {item.explanation.map((paragraph) => (
-            <ArticleParagraph key={paragraph} locale={locale}>{paragraph}</ArticleParagraph>
-          ))}
+          {item.explanation.map(renderParagraph)}
           {item.sections?.map(({ heading, paragraphs }) => (
             <section key={heading} className="mt-7">
               <h2 className="text-xl font-medium">{heading}</h2>
-              {paragraphs.map((paragraph) => <ArticleParagraph key={paragraph} locale={locale}>{paragraph}</ArticleParagraph>)}
+              {paragraphs.map(renderParagraph)}
             </section>
           ))}
           {item.flow && (

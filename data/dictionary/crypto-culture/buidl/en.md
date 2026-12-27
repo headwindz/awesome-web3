@@ -1,10 +1,10 @@
 ---
 term: "BUIDL"
 topic: "crypto-culture"
-definition: "A deliberate misspelling of 'build' emphasizing action over speculation. Derived from HODL, BUIDL represents the ethos of contributing to and building the Web3 ecosystem rather than just trading."
+definition: "BUIDL is a playful spelling of “build” that urges people to put their energy into making something useful."
 ---
 
-A hackathon team might say it is BUIDLing when it ships a prototype, writes documentation, or contributes to tooling during a quiet market. The deliberate misspelling echoes HODL.
+“Back to BUIDL” after a price debate usually changes the subject to work. In a developer chat the next message might be a request to test a patch.
 
 BUIDL is a deliberate misspelling modeled on [HODL](../hodl/en.md). It shifts the conversation toward making something, such as shipping a wallet feature or documenting a protocol, instead of focusing on token price.
 
@@ -20,11 +20,12 @@ A demo, public repository, contract deployment, or working release can give mean
 
 A hackathon team can post a BUIDL message next to a link to its project. To see what the team has achieved, open the demo or inspect the release description. A prototype can establish that a particular interaction works, while a deployed service has separate operating requirements.
 
-## When a meme becomes a call to build
+## Turning a slogan into a contribution
 
-A developer might write “prices are quiet, time to BUIDL” before posting a wallet prototype. The deliberate misspelling echoes HODL and redirects attention to making something. It can refer to maintaining documentation, organizing a community or testing tools as well as writing code.
+A newcomer asks how to help and gets “keep BUIDLing.” A maintainer can point them to a failed example in the setup guide. Reproducing the error, correcting one command and testing it on a clean installation gives the next contributor a working starting point. That work counts even without a new product launch.
 
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)
 - [Ethereum developer documentation](https://ethereum.org/developers/docs/)
+- [CoinGecko on the spelling and use of BUIDL](https://www.coingecko.com/en/glossary/buidl)

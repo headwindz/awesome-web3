@@ -1,13 +1,15 @@
 ---
 term: "Redemption"
 topic: "tokens-nfts"
-definition: "Conversion of a token into an underlying asset or equivalent value under the issuer’s or protocol’s rules."
+definition: "Redemption lets eligible holders return tokens to an issuer or protocol in exchange for the assets specified in its terms."
 aliases: ["Redeem"]
 ---
 
-Redemption may require an eligible account, supported network, minimum amount, or other conditions. For instance, Circle’s USDC terms describe conditional redemption against US dollars. Selling on a DEX instead exchanges a token at the price available in that market.
+An issuer accepts 100 tokens and pays out 99 currency units after a one-unit fee. Compare that route with selling to another trader, where the buyer sets the available price.
 
 Selling a stablecoin on a [DEX](../../defi/dex-decentralized-exchange/en.md) exchanges it with another market participant or pool. Redemption instead invokes an issuer's or protocol's rules to turn it into the referenced asset, subject to any minimums, checks, and fees.
+
+<PegGap />
 
 ## Following a token back to the backing asset
 
@@ -20,6 +22,10 @@ A market sale gives the price someone else offers today. A redemption gives the 
 ## Exchanging a token for the promised asset
 
 An eligible customer sends 1,000 dollar stablecoins to the issuer's redemption service. After processing, the issuer may retire the tokens and send dollars by bank transfer under its terms. The secondary-market price and the actual amount or timing of redemption can differ.
+
+## Following a payment across business days
+
+A redemption submitted late on Friday can reduce a token balance before the bank posts the proceeds. Track the issuer’s acceptance time, payout reference and receiving bank’s posting date. If the service quotes two business days from acceptance, the submission timestamp alone cannot establish that the payment is late.
 
 ## Further reading
 

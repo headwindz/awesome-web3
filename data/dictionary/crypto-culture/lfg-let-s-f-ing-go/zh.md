@@ -1,30 +1,23 @@
 ---
 term: "冲啊"
 topic: "crypto-culture"
-definition: "用于动员社区、庆祝进展或表达看涨情绪的兴奋用语，大意是“冲啊”。"
+definition: "LFG 相当于兴奋地喊一声“冲啊”，常用来庆祝项目进展或给同伴打气。"
 ---
 
-当一个测试网启动或一个团队发布最新消息时，可以有人回答“LFG”。它表示兴奋，有时还召集他人参加活动。
+“测试全过了，LFG！”这里是在欢呼。换到游戏频道，任务名旁边的 LFG 也可能是“求组队”。
 
-一个社区在获得释放或成功投票后可能会张贴LFG。它表示对现在发生的事情很兴奋，就像[我们都会成功](../wagmi-we-re-all-gonna-make-it/zh.md)表示对这个群体的乐观。
+## 如何从上下文辨认
 
-## 这个词在线上做什么
+在加密社群里，LFG 常是带粗口的英语欢呼，语气接近“冲啊”。它可以庆祝完成测试，也可以给即将上场的人打气。
 
-LFG是兴奋或准备的有力表现。一个团体可以在发布、里程碑或市场移动后张贴。发言者经常参加庆祝活动，而不是预测接下来会发生什么。
+[WAGMI](../wagmi-we-re-all-gonna-make-it/zh.md) 带有大家一起成功的期待。LFG 更像当场喊出的加油声，正式公告里通常会换成具体的进展描述。
 
-## 读读周围的信息
+## 同样三个字母还有另一种读法
 
-发射线可包含热情反应，而产品仍具有特定资格、时间或准入条件。发布时，请使用公告和文件中的细节。缩略语抓住了小组的语气。
-
-## 释放后的一个实例
-
-一位撰稿人指出，答复对此事表示庆贺，打算安装该设备的用户应该遵循贴有标签的版本和发布说明，因为这些用户可以确定所发运的货物和如何使用该设备。
-
-## 为何LFG在发射时出现
-
-当一个团队宣布成功发布时，“LFG”的答复通常令人兴奋。在游戏聊天中，这些字母可能意味着“寻找群体”。周围的谈话告诉你读起来适合哪个。
+游戏群里有人写“LFG，还缺两个治疗”，通常是在找队伍，也就是 looking for group。夺冠消息下面单独一句“LFG!”则是在欢呼。给同时玩游戏和关注加密项目的读者翻译时，先看上下文是在招人还是庆祝。
 
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)
+- [Overwatch community guide to Looking for Group](https://us.forums.blizzard.com/en/overwatch/t/guide-how-to-use-the-looking-for-group-system/127114)

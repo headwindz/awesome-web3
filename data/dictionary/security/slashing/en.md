@@ -1,12 +1,14 @@
 ---
 term: "Slashing"
 topic: "security"
-definition: "A protocol penalty that confiscates some of a validator's stake for specified violations."
+definition: "Slashing takes away some of a validator’s stake for specific, provable violations of consensus rules, such as signing conflicting votes."
 ---
 
-Ethereum can slash validators for provable offenses such as conflicting votes. Routine missed duties usually incur ordinary penalties, while sustained failure to finalize can trigger an inactivity leak.
+A validator misses a vote during a power cut. Another signs conflicting votes. Ethereum treats these differently because the second leaves signed evidence of a specific rule violation.
 
 A slashing rule can penalize specified behavior such as conflicting votes. The protocol may handle ordinary downtime through smaller penalties or missed rewards. A delegator's exposure depends on the network's [staking](../../blockchain-basics/staking/en.md) rules.
+
+<Votes />
 
 ## When a penalty requires evidence
 
@@ -23,6 +25,10 @@ The protocol can apply an objective rule when it receives two signed messages th
 ## What a validator can lose
 
 A proof-of-stake protocol can penalize a validator that signs incompatible messages for the same duty if both messages serve as evidence under its rules. The punishment may reduce stake or force the validator out. A missed duty often follows a different penalty schedule.
+
+## Why a shared failure can cost more
+
+Ethereum’s correlation penalty depends on how much stake is slashed around the same time. A single configuration copied across many validators can therefore magnify losses if it causes conflicting signatures. Operators reviewing a provider should ask which signing systems and failover procedures the validators share.
 
 ## Further reading
 

@@ -1,10 +1,10 @@
 ---
 term: "IDO (Initial DEX Offering)"
 topic: "tokens-nfts"
-definition: "A token launch conducted on a decentralized exchange platform. IDOs provide immediate liquidity and trading access, offering a more decentralized alternative to ICOs and IEOs."
+definition: "An initial DEX offering (IDO) launches a token through a decentralized trading platform. The sale rules determine allocation and when trading begins."
 ---
 
-A token launch can use a decentralized exchange’s sale or liquidity mechanism. Rules governing allocations, price discovery, unsold tokens, and trading liquidity vary by launch platform.
+A launch sells 100 tokens at one unit each, then opens a trading pool. The first public swap uses the pool’s reserves, so its price can differ from the sale price.
 
 An IDO uses a [DEX](../../defi/dex-decentralized-exchange/en.md) or related launch platform to distribute a token. Participation rules, sale pricing, and later trading liquidity may each be controlled by a separate contract or stage of the launch.
 
@@ -23,6 +23,10 @@ If a sale advertises an allocation, compare that promise with the contract's eli
 ## From a launch allocation to a market price
 
 A launchpad can allocate a limited amount of a new token at a stated price. Once a trading pool opens, buyers and sellers move its price according to available liquidity. Receiving an allocation and being able to sell it at a particular price are separate outcomes.
+
+## How an auction sets more than one price
+
+In Uniswap’s continuous clearing auction, an eligible bid can participate across multiple blocks. Each block sells a portion of the supply at its clearing price. A bidder with a limit of two can receive an allocation at 1.8 and miss a later block clearing at 2.1. The limit bounds participation.
 
 ## Further reading
 

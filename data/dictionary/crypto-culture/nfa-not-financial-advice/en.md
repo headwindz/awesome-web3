@@ -1,10 +1,10 @@
 ---
 term: "NFA (Not Financial Advice)"
 topic: "crypto-culture"
-definition: "An abbreviation that often accompanies personal opinions or commentary about a trade."
+definition: "NFA means “not financial advice.” A poster uses it to frame a comment as personal opinion, which can still reflect a financial interest."
 ---
 
-In community posts, NFA often signals that the author presents an opinion or a personal trade. Read the claim in context, including whether there is promotion or compensation.
+Read a post twice, covering “NFA” the second time. If the author still urges everyone to buy immediately, the initials have changed none of the evidence offered.
 
 NFA often appears immediately after market commentary. Treat it as a cue to examine the speaker's evidence and incentives, especially if a recommendation resembles a [shill](../shill/en.md).
 
@@ -20,9 +20,9 @@ A market claim needs a source and a time frame. A recommendation also needs cont
 
 Suppose a post says a supply cap is fixed and ends with NFA. The supply claim can still be checked against the deployment and upgrade authority. The closing phrase does not alter the data, the author's connection to the project, or the assumptions that support the claim.
 
-## Reading the claim beside the disclaimer
+## Reading a referral post
 
-A post might say “this token will double next week, NFA.” The disclaimer signals how the speaker wants the post understood. The claim still needs evidence, and the phrase gives no information about the speaker's holdings, incentives or track record.
+A tutorial ends with “NFA” and a signup code. The author may receive a share of trading fees each time a referred user trades. Check the referral terms to see which actions trigger payment. That helps explain why the tutorial emphasizes frequent use while saying little about cumulative fees.
 
 ## Further reading
 

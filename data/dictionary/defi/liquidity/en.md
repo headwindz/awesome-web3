@@ -1,12 +1,14 @@
 ---
 term: "Liquidity"
 topic: "defi"
-definition: "The ease with which an asset can be bought or sold without causing significant price changes. High liquidity means assets can be traded quickly with minimal slippage, while low liquidity leads to larger price impacts."
+definition: "Liquidity describes how much you can buy or sell near the current price. Larger orders tend to move prices more in thin markets."
 ---
 
-Liquidity is specific to trade size and venue. A token can trade actively overall while a particular pool or trading pair has shallow depth.
+A buyer offers $10 each for five tokens and another offers $8 each for fifty. Selling ten immediately earns $90. The best visible price covered only half the order.
 
 A token can have a visible price but little depth at that price. If a large order moves the price significantly, the market has limited [liquidity pool](../liquidity-pool/en.md) reserves or few nearby orders to absorb it.
+
+<PoolDepth />
 
 ## Measuring the capacity to trade
 
@@ -16,13 +18,13 @@ A market can quote a price for a tiny purchase while offering much less favorabl
 
 Reported volume summarizes trades that already happened. Depth describes how much could be traded near a price at a particular time. A busy market can lose depth when market makers withdraw, so evaluate the size you need to trade against the current quotes.
 
-## A simple depth example
+## Computing the average sale price
 
-Suppose the first seller offers two units at 10 and the next offers eight units at 11. Buying one costs 10. Buying ten clears both offers and costs 108 before fees. The best visible quote remains a useful starting price, while available quantities determine the average execution price.
+The first five tokens bring in $50 and the next five bring in $40. Divide the $90 proceeds by ten to get $9 per token before fees. An order small enough to fit the first bid would have received $10 per token.
 
-## Why the same order can get a different price
+## Comparing two bids for a large sale
 
-Imagine a market where many sellers offer a token around $1. A buyer can fill a larger order near that price than in a market with only a few sellers. In an AMM, the reserves and curve determine a similar measure of depth. A displayed price alone tells you little about the price for your full order.
+Venue A bids $10 for one token and $8 for the next nine. Venue B bids $9 throughout. Selling ten yields $82 on A and $90 on B before fees. A merchant converting an entire payment can use the executable total to compare venues even when A shows the best headline bid.
 
 ## Further reading
 

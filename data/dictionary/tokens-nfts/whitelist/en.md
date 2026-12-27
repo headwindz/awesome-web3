@@ -1,12 +1,14 @@
 ---
 term: "Whitelist"
 topic: "tokens-nfts"
-definition: "A pre-approved list of addresses allowed to participate in exclusive events like NFT mints or token sales. Getting whitelisted often requires early community participation, completing tasks, or winning contests."
+definition: "An allowlist, also called a whitelist, limits an action such as minting to approved participants. Other conditions can still apply."
 ---
 
-In token applications an allowlist can restrict a mint or transfer to addresses meeting a rule. Some contracts enforce the list using evidence such as a Merkle proof.
+A sale admits 500 addresses for 300 items. Getting on the list lets an address participate. Whether everyone gets an item depends on a separate allocation rule.
 
 A mint contract can check whether a wallet is on an allowlist before accepting the transaction. For large sets, it can use a [Merkle proof](../../blockchain-basics/merkle-tree/en.md) to verify membership against a root without storing each address onchain.
+
+<SupplyRace />
 
 ## Who can pass an eligibility check
 
@@ -23,6 +25,10 @@ A project may allow wallets that held an item at a specified block to claim a la
 ## When being on the list matters
 
 A collection might give eligible wallets a two-hour window to mint one token each. A contract can check a list or verify proof of eligibility. The list grants permission under the sale rules, while actual minting can still depend on supply and completing a valid transaction in time.
+
+## Enforcing a per-address allocation
+
+A sale commits to an address and an allocation of five units in one Merkle leaf. The buyer proves inclusion and claims two. The contract also records the amount already claimed so a later request for four fails. A valid proof can be presented repeatedly unless the application tracks usage.
 
 ## Further reading
 

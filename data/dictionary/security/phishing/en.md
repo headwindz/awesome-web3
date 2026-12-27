@@ -1,10 +1,10 @@
 ---
 term: "Phishing"
 topic: "security"
-definition: "Deception that impersonates a trusted person, website, or app to obtain sensitive information or authorization."
+definition: "Phishing uses impersonation to trick people into revealing secrets, sending assets or signing permissions they didn’t intend to grant."
 ---
 
-A fake wallet support page may ask for a recovery phrase, while an imitation app may request a signature or a token allowance. The first gives access to derived keys. The second can authorize an action under the terms of the request.
+A message quotes your exact wallet balance and claims to be support. Anyone who knows a public address can look up that number. Accurate details alone cannot identify the sender.
 
 A phishing message might imitate wallet support and lead to a page asking for a [seed phrase](../../wallets-transactions/seed-phrase/en.md) or a token approval. A convincing logo and familiar language can help the impersonation, while the actual authorization occurs when sensitive data is shared or the request is signed.
 
@@ -19,6 +19,10 @@ Open the service through a known bookmark or trusted documentation. Check which 
 ## When a familiar screen asks for a secret
 
 A message claims that your wallet must be restored before an upgrade and links to a site that looks familiar. The site asks for a recovery phrase. That phrase would let someone recreate the wallet's keys. Verify that a request came from the real service through a channel you already trust.
+
+## Responding to a suspicious prompt
+
+Closing a page ends the interaction but leaves existing onchain permissions intact. Identify whether you merely connected, signed a message, approved a spender or exposed a recovery phrase. Check permissions through a trusted wallet interface. If the phrase was disclosed, revoking one allowance cannot restore exclusive control of the wallet.
 
 ## Further reading
 

@@ -1,10 +1,10 @@
 ---
 term: "FUD (Fear, Uncertainty, and Doubt)"
 topic: "crypto-culture"
-definition: "Negative information spread to undermine confidence in a project or asset. FUD can be based on legitimate concerns or used as a manipulation tactic to drive down prices."
+definition: "FUD stands for fear, uncertainty and doubt. People use it to dismiss alarming claims, sometimes before checking whether they’re true."
 ---
 
-Calling a claim FUD communicates how the speaker views it. A rumor and a documented problem can both be given the label, so the underlying evidence still needs evaluation.
+“The bridge paused withdrawals.” “That’s FUD.” The reply tells you how someone feels about the report. A dated service notice can help establish what actually happened.
 
 If someone calls a report FUD, they are describing how they think the message affects sentiment. The label alone does not establish whether its claims are accurate. [DYOR](../dyor-do-your-own-research/en.md) is the common reminder to check the underlying evidence.
 
@@ -19,6 +19,10 @@ Find the most precise factual statement and ask who could verify it. A claim abo
 ## Checking a claim before repeating the label
 
 If a post says a bridge has paused withdrawals, someone might dismiss it as FUD. Check whether the bridge operator announced a pause and whether withdrawals can execute. The label describes how a warning is received. Evidence determines whether the warning is accurate.
+
+## Checking a reported outage
+
+“Withdrawals are frozen” could describe a single account, one network or every customer. A moderator can record the affected network and time, compare status notices with recent completed withdrawals and publish the narrowest supported claim. A successful withdrawal elsewhere does little to resolve the original report.
 
 ## Further reading
 

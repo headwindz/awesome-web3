@@ -1,12 +1,14 @@
 ---
 term: "Miner"
 topic: "blockchain-basics"
-definition: "A participant in a proof-of-work blockchain network who uses computational power to validate transactions and create new blocks. Miners compete to solve cryptographic puzzles and are rewarded with newly minted coins and transaction fees."
+definition: "A miner contributes computing power to the search for a valid proof of work. A successful block can earn a subsidy and transaction fees."
 ---
 
-A Bitcoin miner constructs a candidate block and searches for a header that meets the target. A full node checks the resulting block independently and will reject it if its transactions or reward break the rules.
+A miner can leave your payment out of its block. Another miner can still include it later if it remains valid. Winning one round gives the miner a choice about that block.
 
 A miner assembles candidate transactions and attempts to find a valid proof before competitors do. Other [nodes](../node/en.md) independently verify the winning block, so proposing history and checking that it follows the rules are separate jobs.
+
+<MiningShare />
 
 ## From transaction selection to a block
 
@@ -19,6 +21,10 @@ A pool can distribute jobs to many machines and account for their contributions 
 ## Following a miner's work
 
 A miner assembles a candidate block and tries many variations of its header. When it finds a hash below the target, it broadcasts the candidate. Other nodes still check the entire block. If its transactions break the rules, valid proof of work alone will not persuade those nodes to accept it.
+
+## Choosing dependent payments
+
+A payment spends change from an unconfirmed purchase. A miner can include both in one Bitcoin block if the purchase appears first. The second payment may pay enough fees to make the pair attractive together. Comparing each fee against its own size alone misses that dependency.
 
 ## Further reading
 

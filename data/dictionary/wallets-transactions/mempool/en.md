@@ -1,12 +1,14 @@
 ---
 term: "Mempool"
 topic: "wallets-transactions"
-definition: "A node's local pool of pending transactions it has accepted for possible inclusion in a block."
+definition: "A mempool is a node’s local collection of pending transactions. Nodes can see different sets of transactions before a block is produced."
 ---
 
-Each node can hold its own set of pending transactions based on what it received and accepted. Private order flow may bypass the public mempool entirely, so visibility varies by network and submission path.
+One explorer sees a pending payment and another cannot find it. Each may be asking a different node. A transaction can reach one waiting room before it reaches the next.
 
 Nodes may learn about different pending transactions at different times. Once a [block](../../blockchain-basics/block/en.md) includes a transaction, nodes remove it from their pending view as they update to the new chain state.
+
+<NextNonce />
 
 ## Why two observers see different pending transactions
 
@@ -19,6 +21,10 @@ A pending transaction can be included, dropped by a node, or replaced by another
 ## Why two explorers can see different pending transactions
 
 A wallet broadcasts a transaction through one node. Some nodes relay it and place it in their pending pools while others may never receive it or may drop it under local rules. Seeing it as pending at one service confirms that service has observed it. Inclusion requires a block.
+
+## When a pending entry disappears
+
+A node may remove a low-fee transaction from its local queue while another node retains it. A missing lookup alone cannot establish cancellation. For an Ethereum payment, check the sender’s confirmed nonce and look for a mined transaction using the same nonce before deciding whether the original request can still execute.
 
 ## Further reading
 

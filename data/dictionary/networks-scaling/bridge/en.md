@@ -1,12 +1,14 @@
 ---
 term: "Bridge"
 topic: "networks-scaling"
-definition: "A protocol that enables the transfer of assets and data between different blockchain networks. Bridges facilitate interoperability between blockchains, allowing users to move tokens from one chain to another."
+definition: "A bridge lets an action on one blockchain trigger a corresponding action on another, such as releasing tokens to a recipient."
 ---
 
-A token bridge may lock an asset on the source chain and mint a corresponding token on the destination. The destination token’s redeemability then depends on how the bridge verifies messages and controls the original assets.
+A deposit is confirmed on chain A, but the balance on B is unchanged. Look for a second record showing that B accepted the message and released or issued the asset.
 
 One bridge design locks an asset on its original chain and issues a [wrapped token](../../tokens-nfts/wrapped-token/en.md) on the destination. Users can later return the representation to release the locked asset. The security question is who or what verifies those instructions across the two chains.
+
+<Relay />
 
 ## How a transfer creates a destination balance
 
@@ -25,6 +27,10 @@ In one bridge design, Alice locks a token on chain A and receives a representati
 1. **Lock the original**: A source-chain contract or custodian escrows the asset.
 2. **Verify the deposit**: The destination chain accepts evidence under the bridge rules.
 3. **Issue the representation**: The destination creates units backed by that deposit.
+
+## Reconciling locked and issued balances
+
+A lock-and-mint bridge holds 1,000 source tokens and has issued 980 representations. One pending deposit for 20 could explain the difference. Match deposits and releases against mint and burn messages at comparable settlement points before counting a discrepancy. Fees or multiple destination chains can also change the totals.
 
 ## Further reading
 

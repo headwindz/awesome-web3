@@ -1,10 +1,10 @@
 ---
 term: "HODL"
 topic: "crypto-culture"
-definition: "A misspelling of 'hold' that became a meme meaning to hold cryptocurrency long-term. Originating from a 2013 Bitcoin forum post, HODL represents the strategy of holding through market volatility."
+definition: "HODL began as a typo for “hold” and became shorthand for keeping crypto through price swings."
 ---
 
-The original BitcoinTalk post used the accidental spelling “HODLING” to describe holding through a price fall. “Hold on for dear life” is a later interpretation of the letters.
+“I HODL” leaves the object unstated. In a Bitcoin thread the speaker may mean BTC alone, even if they regularly trade other assets.
 
 HODL originally circulated as a misspelling of hold. It now signals a decision to keep an asset through price swings and overlaps with [diamond hands](../diamond-hands/en.md), which emphasizes the willingness to resist selling under pressure.
 
@@ -20,9 +20,9 @@ A deliberate long-term plan can include conditions that prompt a review. A meme 
 
 Someone can say they HODLed an NFT or governance token even though the expression began in a Bitcoin discussion. The common idea is continued ownership amid pressure to sell. The specific risks can differ substantially across assets, so the borrowed shorthand does not imply a shared investment case.
 
-## What a holder is signaling
+## Why an old address can look like a holder
 
-A user who keeps their bitcoin through a sharp decline might post “still hodling.” They are signaling a willingness to hold through volatility. The term grew from a misspelling of “hold” and later acquired the playful expansion “hold on for dear life.”
+An analyst groups Bitcoin outputs by time since creation. A wallet consolidating several old outputs creates a young output even if the owner keeps every coin apart from fees. Lost keys can leave outputs untouched for years. Coin age captures spending history and only indirectly suggests intent.
 
 ## Further reading
 

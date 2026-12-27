@@ -1,12 +1,14 @@
 ---
 term: "ERC-1155"
 topic: "tokens-nfts"
-definition: "A multi-token standard allowing a single contract to manage multiple token types (both fungible and non-fungible). ERC-1155 is more gas-efficient than deploying separate contracts and is widely used in gaming for managing various in-game assets."
+definition: "ERC-1155 lets one contract manage many token types. A single transfer can move several item IDs and quantities together."
 ---
 
-Each token ID can have its own balance and supply. A contract can represent one-of-a-kind items alongside interchangeable units and update multiple balances in one batch.
+A game wants 500 identical potions and a unique crown. One ERC-1155 contract can track 500 units under one ID and a single unit under another.
 
 A game could use token ID 1 for thousands of identical potions and ID 2 for a single trophy in the same contract. ERC-1155 supports that mix and can move multiple IDs in one call, whereas [ERC-721](../erc-721/en.md) records one owner per individual token ID.
+
+<Inventory />
 
 ## One contract can manage many token types
 
@@ -19,6 +21,10 @@ An ID in an ERC-1155 collection may have many copies or only one. Check the quan
 ## One contract for several game items
 
 A game contract can use ID 1 for interchangeable potions and ID 2 for a limited set of badges. The balance of a wallet depends on both the wallet and item ID. The standard also provides a batch operation, which a game can use to transfer several IDs together.
+
+## Delivering a starter pack
+
+A game sends one sword of ID 12 and fifty potions of ID 31. The batch transfer pairs the ID list [12, 31] with amounts [1, 50] by position. If the sender has only forty potions, the complete batch fails, keeping the starter pack together.
 
 ## Further reading
 

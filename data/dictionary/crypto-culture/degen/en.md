@@ -1,10 +1,10 @@
 ---
 term: "Degen"
 topic: "crypto-culture"
-definition: "Short for 'degenerate,' referring to high-risk crypto traders or investors. Degens often engage in complex DeFi strategies, trade low-cap tokens, and take substantial risks in pursuit of high returns."
+definition: "Degen is slang for someone who takes unusually large risks in crypto. Traders sometimes use it jokingly about themselves."
 ---
 
-“Degen trade” often describes a highly speculative position or a strategy with several interconnected risks. People also use the word as a self-description in trading and NFT communities.
+“I’m a degen” can be a joke among friends. Calling a stranger the same thing can sound like criticism of their judgment. Notice who chose the label.
 
 Calling oneself a degen may signal that one knowingly takes risks, often in speculative markets. Context matters because the same word can be teasing, self-deprecating, or a criticism of acting without [research](../dyor-do-your-own-research/en.md).
 
@@ -20,9 +20,9 @@ One person may be experimenting with a small amount, while another may be relyin
 
 Imagine two people try the same new swap protocol. One tests with a tiny balance, while the other moves most of a portfolio into a leveraged position. They might both call the activity degen in a chat. The amount and the product mechanics determine how a failure affects each person.
 
-## What someone means by a degen trade
+## When a channel calls itself degen
 
-A trader calls a tiny position in a new token a degen trade because its price and liquidity could change abruptly. The label can be playful or critical. It gives you a clue about the speaker's attitude toward risk, while the asset's actual risks need independent evidence.
+A “degen experiments” channel might host tiny trials of unfinished apps. A screenshot showing ten successful trials leaves out failed ones and the size of each stake. For a project retrospective, ask for the full sequence and amounts. One large failure can outweigh many small successes.
 
 ## Further reading
 

@@ -1,12 +1,14 @@
 ---
 term: "Whale"
 topic: "crypto-culture"
-definition: "An individual or entity that holds a large amount of cryptocurrency, capable of influencing market prices. Whale watching involves monitoring large wallet movements to anticipate market trends and potential price impacts."
+definition: "A whale holds enough of an asset that a single trade could move its price. The size that matters depends on market liquidity."
 ---
 
-Large visible balances may belong to a single holder, a fund, or an exchange holding assets for many customers. An onchain transfer alone does not reveal who controls the funds or why they moved.
+One address holds a tenth of the supply. If it belongs to an exchange serving thousands of customers, treating that balance as one trader’s position changes the story completely.
 
 A trade of a given size can have little effect in a deep market and large [price impact](../../defi/price-impact/en.md) in a shallow one. A whale is therefore relative to the asset or venue, and an address with a large balance may represent many customers.
+
+<PoolDilution />
 
 ## Size depends on the market
 
@@ -20,7 +22,12 @@ An exchange or custodian can hold assets for many customers in one address. A si
 
 A holder may own a large fraction of a token but face a shallow pool where a sale of even 1% of that holding moves the quote substantially. “Whale” describes relative size, which can matter for trading or voting. An address may belong to an exchange holding assets for many customers.
 
+## Following a large transfer
+
+An exchange moves five million tokens from a deposit wallet to cold storage. A feed may label it a whale withdrawal. Compare known address labels and look for repeated sweeps from many deposit addresses into the same destination. The pattern supports a custody explanation, though public labels can be wrong.
+
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)
 - [Ethereum block explorer guide](https://ethereum.org/developers/docs/data-and-analytics/block-explorers/)
+- [CoinMarketCap on whale holdings and market impact](https://coinmarketcap.com/academy/glossary/whale)

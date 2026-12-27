@@ -1,12 +1,14 @@
 ---
 term: "Unstoppable Domains"
 topic: "wallets-transactions"
-definition: "A blockchain-based domain name service providing human-readable wallet addresses. Similar to ENS, Unstoppable Domains offers extensions like .crypto, .nft, and .blockchain as NFTs on various chains."
+definition: "Unstoppable Domains provides names that compatible wallets can resolve to cryptocurrency addresses for payments."
 ---
 
-A wallet or app needs support for the provider's resolution system to turn a name into an address. Support can vary by domain, asset, network, and app.
+A domain works in one wallet but another rejects it. The second app may lack support for that naming system or for the particular currency record it needs to look up.
 
 A wallet must support the domain's resolution system to turn the name into an [address](../address/en.md). The domains a user can resolve, and where their records are managed, depend on the namespace and integration.
+
+<Resolve />
 
 ## Resolution depends on application support
 
@@ -19,6 +21,10 @@ A name used in a wallet can also have content records in applications that under
 ## Why name resolution depends on the wallet
 
 A user publishes an address record under a blockchain domain. A wallet that supports the relevant naming system can resolve the name to a payment address. Another wallet may lack that integration, so check the resolved address before signing a transfer.
+
+## After a payment record changes
+
+A domain owner replaces a receiving address on Monday. A Sunday transaction still names the earlier address, even if a lookup today returns the new one. Save the resolved address, network and transaction ID with the invoice. Those records let support distinguish a historical payment from a stale lookup by a wallet.
 
 ## Further reading
 

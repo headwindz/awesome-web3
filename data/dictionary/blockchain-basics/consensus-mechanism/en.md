@@ -1,12 +1,14 @@
 ---
 term: "Consensus Mechanism"
 topic: "blockchain-basics"
-definition: "The process by which nodes in a blockchain network agree on the current state of the ledger. Common mechanisms include Proof of Work (PoW), Proof of Stake (PoS), and Delegated Proof of Stake (DPoS)."
+definition: "A consensus mechanism gives independent nodes rules for agreeing on transaction order and resolving competing versions of the ledger."
 ---
 
-When two valid blocks propose different histories, a fork-choice rule tells a node which branch to follow. A separate validity check rejects a block that breaks the transaction rules even if many peers pass it along.
+Two individually valid payments spend the same coin. Different computers hear about them in different orders. Checking each signature alone cannot tell everyone which payment to record.
 
 When two valid blocks arrive at similar times, participants may temporarily see different histories. The consensus mechanism defines how they converge and when a choice becomes [final](../finality/en.md). The rules can use resource expenditure, stake, or other forms of participation.
+
+<VoteOverlap />
 
 ## From competing blocks to a shared history
 
@@ -19,6 +21,10 @@ A public chain needs a way to account for participants without assuming that one
 ## Choosing between competing blocks
 
 Suppose two valid blocks both reference the same parent. Nodes need rules for which branch to extend and when to treat a result as settled. The consensus design supplies those rules. Checking that both blocks contain valid transactions is one step. Deciding which history to follow is another.
+
+## When two dashboards disagree
+
+Two services can report the same latest height while crediting different payments. Compare their tip hashes and then the last block they share. If subsequent blocks build on just one branch, both services can apply the network’s selection rule and recalculate balances from the common ancestor.
 
 ## Further reading
 

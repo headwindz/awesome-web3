@@ -1,13 +1,15 @@
 ---
 term: "Calldata"
 topic: "smart-contracts"
-definition: "The raw input bytes supplied to an Ethereum transaction or an external contract call."
+definition: "Calldata is the read-only input to an Ethereum contract call. It typically identifies a function and supplies its arguments."
 aliases: ["Call Data","Transaction Input"]
 ---
 
-For a standard ABI-encoded function call, the first four bytes select the function and the following bytes encode its arguments. Calldata can also contain other protocol-specific data. Rollups have used Ethereum transaction calldata to publish data needed by Layer 2 nodes.
+A call sends zero ETH, yet 50 tokens move. The instructions naming the recipient and token amount travel in the transaction’s input data. The ETH value field can stay at zero.
 
 The input to an EVM contract call can contain an encoded function selector and arguments. The [ABI](../abi-application-binary-interface/en.md) tells clients how to interpret those bytes. Calldata is read-only input during execution, whereas storage persists contract state.
+
+<Decode />
 
 ## How instructions reach a contract
 
@@ -30,6 +32,10 @@ When a wallet asks a token contract to transfer funds, the destination address i
 1. **Choose an action**: The wallet prepares a call to a function on the destination contract.
 2. **Encode the arguments**: The function selector and arguments are packed into the transaction’s data field.
 3. **Read the input**: The contract interprets the bytes as part of executing the transaction.
+
+## Locating a dynamic argument
+
+A Solidity function accepts a number followed by a string. In standard ABI encoding, the second word gives the offset to the string data. With two head words it normally reads 64 bytes, measured from the argument block after the selector. At that offset the decoder reads the byte length before the text.
 
 ## Further reading
 

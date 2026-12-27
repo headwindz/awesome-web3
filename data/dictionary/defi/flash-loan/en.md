@@ -1,12 +1,14 @@
 ---
 term: "Flash Loan"
 topic: "defi"
-definition: "An uncollateralized loan that must be borrowed and repaid within a single blockchain transaction. Flash loans enable complex DeFi strategies like arbitrage and collateral swaps, but can also be exploited for attacks. Popularized by Aave and dYdX."
+definition: "A flash loan lets a contract borrow without collateral if it returns the funds and any fee in the same transaction. Otherwise the transaction reverts."
 ---
 
-The loan is available only within one transaction. The transaction must meet repayment conditions, including any fee, before it completes. Aave also documents a multi-asset mode that can open regular debt when the borrower qualifies.
+Imagine borrowing 1,000 units with a fee of one. If the final step can return only 1,000, the lender’s check fails and the transaction unwinds, including the original loan.
 
 A flash loan is repaid, including any required fee, within the same transaction that borrowed it. If repayment fails, the transaction [reverts](../../smart-contracts/revert/en.md), rolling back the loan and the intermediate actions in that transaction.
+
+<AtomicLoan />
 
 ## Why the lending contract can enforce repayment
 
@@ -25,6 +27,10 @@ Imagine a refinancing contract that needs temporary funds to close an old loan b
 1. **Borrow**: The lender makes the funds available inside one transaction.
 2. **Use the funds**: The borrower carries out the intended operations.
 3. **Settle or revert**: The lender checks repayment. If repayment fails, the transaction rolls back.
+
+## Refinancing without temporary savings
+
+A borrower owes 1,000 in market A. A flash loan clears that debt, freeing collateral to deposit in market B. If B allows a new loan of 1,001, the transaction can return 1,000 plus a hypothetical fee of one. A lower borrowing limit in B can cause the entire refinancing to revert.
 
 ## Further reading
 

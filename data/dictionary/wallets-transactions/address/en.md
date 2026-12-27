@@ -1,12 +1,14 @@
 ---
 term: "Address"
 topic: "wallets-transactions"
-definition: "An identifier for an account, contract, or payment destination on a blockchain."
+definition: "An address identifies a destination on a particular network. Wallets use addresses to send assets and call contracts."
 ---
 
-Ethereum addresses typically use 0x followed by 40 hexadecimal characters. The same address format can appear across several networks, so a token transfer still needs the correct network as well as the correct recipient.
+A friend sends the same address twice, once for Ethereum and once for a rollup. The address identifies where to look within each network. You also need the network name to find the right balance.
 
 An address tells a chain where to credit funds or which contract to call. Identical-looking addresses can appear on networks with separate state, so the network matters as well. Knowing an address is public information and grants no ability to create a [digital signature](../digital-signature/en.md) for it.
+
+<Network />
 
 ## Where a payment goes
 
@@ -20,7 +22,12 @@ An address can refer to a person-controlled account or to a deployed contract. F
 
 A friend sends an EVM address for a payment on one chain. The same address can be valid on another EVM network with a separate ledger. Confirm the expected chain and token as well as the address so the recipient can see and use the funds.
 
+## Finding the recipient of a token payment
+
+For a direct ERC-20 transfer the transaction’s destination is usually the token contract. The payment recipient is encoded in the call arguments. A reconciliation tool should also inspect the resulting Transfer event from the expected contract. Storing only the outer destination would assign every invoice to the token contract.
+
 ## Further reading
 
 - [Ethereum accounts](https://ethereum.org/developers/docs/accounts/)
 - [Ethereum transactions](https://ethereum.org/developers/docs/transactions/)
+- [ERC-20 transfer parameters](https://eips.ethereum.org/EIPS/eip-20)

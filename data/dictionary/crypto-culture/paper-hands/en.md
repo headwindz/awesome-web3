@@ -1,10 +1,10 @@
 ---
 term: "Paper Hands"
 topic: "crypto-culture"
-definition: "Someone who sells their cryptocurrency or NFTs quickly, especially during market dips. The opposite of diamond hands, paper hands implies weak conviction and susceptibility to fear-based selling."
+definition: "Paper hands is a teasing or critical label for someone the speaker thinks sold too easily."
 ---
 
-A person who reduces a position during a downturn may be called paper hands even when the sale follows a planned risk limit. The phrase describes the speaker's attitude toward selling.
+A seller leaves at a price agreed months earlier. Spectators see only the sale and call it “paper hands.” The label assumes fear without showing why the person sold.
 
 In a trading chat, paper hands usually describes someone who sells when prices fall or uncertainty rises. Like [diamond hands](../diamond-hands/en.md), it frames behavior through a group's expectations rather than the seller's own reasons.
 
@@ -20,9 +20,9 @@ A price rebound can make the sale seem unfavorable in hindsight. A sound assessm
 
 Among friends, someone might call themselves paper hands after taking a small profit. In a public thread, the phrase can shame people who are selling. Neither use tells you the original plan, whether the person needed liquidity, or what new information arrived before the sale.
 
-## How the label differs from the decision
+## Why a sale can follow a rule
 
-A holder sells when the price falls and someone calls them paper hands. That observer can see the exit but may know nothing about the holder's time horizon or need for cash. The phrase conveys the group's interpretation of the sale.
+A treasury targets a 20% allocation to one asset. After a rally the asset is worth 30 out of a total of 100. Exchanging ten units of value for cash restores the target before costs. An observer calling the team paper hands has inferred a motive from a routine rebalance.
 
 ## Further reading
 

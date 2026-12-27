@@ -1,12 +1,14 @@
 ---
 term: "Pump and Dump"
 topic: "security"
-definition: "A market manipulation scheme where the price is artificially inflated then sold off for profit. Coordinated buying creates hype and FOMO, driving prices up before orchestrators sell, leaving late buyers with losses."
+definition: "A pump and dump uses misleading promotion to drive up a price so insiders can sell into the demand they created."
 ---
 
-A sudden rally in a thinly traded token may look like broad demand even while promoters are selling their holdings. Limited liquidity amplifies both the rise and the fall.
+A token rises from 1 to 5 on a handful of trades. A holder multiplies their entire balance by 5. That estimate assumes buyers exist for every unit at the last price.
 
 Organizers can buy first, publicize a token to attract later buyers, and then sell into the new demand. Thin [liquidity](../../defi/liquidity/en.md) can amplify both moves, particularly when buyers try to exit after the organizers have sold.
+
+<SaleDepth />
 
 ## How promotion can distort a thin market
 
@@ -19,6 +21,10 @@ A sharp move can have many causes. Look for the distribution of holdings, the ti
 ## What the chart can hide
 
 A small token rises rapidly after a wave of promotional posts. Early holders sell into the demand, and the price drops as buyers disappear. A sharp rise and fall alone does not establish coordinated manipulation. Timing, repeated messaging and evidence about who sold give context to the pattern.
+
+## Why the chart overstates the exit value
+
+A tiny trade prints at $5. Someone holding 1,000 tokens now sees a displayed value of $5,000. If bids cover only 100 at $5 and 900 at $1, selling the lot yields $1,400 before fees. A promotional screenshot of the peak omits that difference in available demand.
 
 ## Further reading
 

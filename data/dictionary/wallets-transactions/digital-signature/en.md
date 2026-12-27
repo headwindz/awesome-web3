@@ -1,13 +1,15 @@
 ---
 term: "Digital Signature"
 topic: "wallets-transactions"
-definition: "Cryptographic evidence that the holder of a signing key authorized specific data."
+definition: "A digital signature lets others verify that a key authorized a particular message and that the signed content hasn’t changed."
 aliases: ["Signature","Message Signing"]
 ---
 
-A verifier can check that the signature matches the message and the signer’s key. A wallet can sign a transaction for broadcast or sign a message for an application. When a protocol accepts message signatures for actions like token permits, someone can submit that authorization onchain later.
+A signed instruction says “pay Lin 5.” Replace 5 with 50 and the original signature fails verification against the edited message. The amount is part of what the signer approved.
 
 A signer authorizes the message that was actually encoded. A wallet can verify a signature against a [public key](../public-key/en.md) without seeing the secret key. Reviewing message contents matters because a valid signature can still approve an unintended action.
+
+<Verify />
 
 ## The signature is specific to data
 
@@ -27,7 +29,12 @@ A wallet signs a payment transaction for 2 tokens to a specific recipient. If so
 2. **Sign with the private key**: The signer produces a signature without exposing the key.
 3. **Verify with the public key**: A verifier checks that the signature matches those bytes and that key.
 
+## Signing a login challenge
+
+A site sends the wallet a fresh challenge containing its domain, a unique nonce and an expiry time. The server checks the signature against the expected account and message, then consumes the nonce. A later submission of the same signature can still be mathematically valid while the login request is stale.
+
 ## Further reading
 
 - [Ethereum transaction structure and lifecycle](https://ethereum.org/developers/docs/transactions/)
 - [ERC-2612 signed approval specification](https://eips.ethereum.org/EIPS/eip-2612)
+- [ERC-4361 message verification](https://eips.ethereum.org/EIPS/eip-4361)

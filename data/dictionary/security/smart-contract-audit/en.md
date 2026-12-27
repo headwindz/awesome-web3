@@ -1,12 +1,14 @@
 ---
 term: "Smart Contract Audit"
 topic: "security"
-definition: "A scoped review of smart contract code and assumptions to identify security weaknesses."
+definition: "A smart contract audit reviews a particular version of code for security issues. Its findings apply to the stated scope and assumptions."
 ---
 
-An audit report names what the reviewers evaluated and explains findings and their status. The audited version matters because a later deployment or upgrade can run code outside the scope of the original review.
+An audit lists a code revision. The app has since upgraded. To see which findings still apply, compare the reviewed revision with the code now handling deposits.
 
 An audit report applies to a stated code version and scope. An [upgradeable contract](../../smart-contracts/upgradeable-contract-proxy/en.md) can later run different code, and integrations or admin configuration may change the deployed system's risk even after reviewers finish.
+
+<ProxyLab />
 
 ## What the report covers
 
@@ -23,6 +25,10 @@ A report may review the core lending contracts while leaving token integrations,
 ## Reading an audit report beside a deployed contract
 
 Suppose a lending protocol shares an audit. Look for the commit and contracts the auditors reviewed, then check whether the deployed version matches. The report describes the scope and findings at that point in time. An upgrade, a new oracle or a changed permission can alter the risks later.
+
+## Matching a report to a deployment
+
+A report covers a source commit and lists a fix in a later revision. Check whether reviewers verified that revision, then compare the build settings and deployed implementation with the reviewed artifact. For a proxy, record the implementation address at the time of the check. An upgrade can change the code users reach.
 
 ## Further reading
 

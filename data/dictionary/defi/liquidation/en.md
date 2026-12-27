@@ -1,13 +1,15 @@
 ---
 term: "Liquidation"
 topic: "defi"
-definition: "A lending protocol action that uses collateral to cover debt after a position breaches its risk threshold."
+definition: "Liquidation lets a lending protocol use collateral to cover debt once a position crosses its risk threshold."
 aliases: ["Lending Liquidation"]
 ---
 
-A fall in collateral value, a rise in the value of borrowed assets, or growing debt can push a position into liquidation. On Aave, an eligible liquidator repays some or all of the debt allowed under the protocol rules and receives collateral, including the specified bonus. Other protocols may use different mechanics.
+Suppose a position owes 90. A liquidator repays 30 and receives collateral worth 31.50 under a 5% bonus rule. The borrower now owes 60 and has less collateral securing it.
 
 A [health factor](../health-factor/en.md) can fall when collateral declines or debt grows. When the position crosses the protocol's threshold, a liquidator may repay part of the debt and receive collateral according to the protocol's rules.
+
+<LiquidationThreshold />
 
 ## How a position becomes eligible
 
@@ -26,6 +28,10 @@ Suppose a lending contract marks a loan eligible for liquidation after the colla
 1. **Collateral value falls**: The loan has less backing while the debt stays the same.
 2. **The threshold is crossed**: Protocol rules allow a liquidator to step in.
 3. **Debt is repaid**: The liquidator receives collateral according to those rules.
+
+## Accounting for the liquidation bonus
+
+Suppose a liquidator repays 100 of debt for collateral worth 105. Ignoring protocol fees, the borrower loses 105 of assets and sheds 100 of debt, reducing equity by five. The liquidator still bears execution costs and any change in value before selling the collateral.
 
 ## Further reading
 

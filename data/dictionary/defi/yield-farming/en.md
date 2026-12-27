@@ -1,12 +1,14 @@
 ---
 term: "Yield Farming"
 topic: "defi"
-definition: "The practice of maximizing returns by moving crypto assets across DeFi protocols to earn the highest yields. Yield farmers provide liquidity, stake tokens, and leverage various strategies to optimize returns, though with increased risk."
+definition: "Yield farming involves putting assets into DeFi protocols to earn interest, trading fees or incentive tokens."
 ---
 
-A strategy can combine borrowing, trading fees, and rewards from different protocols. Track which activity funds the return and whether token emissions or leverage make it temporary or volatile.
+A farm distributes 100 tokens a day in proportion to deposits. With 10 of 100 shares you earn ten tokens. If total shares double while yours stay fixed, your daily reward falls to five.
 
 A user might supply assets to a [liquidity pool](../liquidity-pool/en.md) and receive trading fees and incentive tokens. The realized yield depends on trading activity, reward prices, and how the deposited asset mix changes.
+
+<RewardShare />
 
 ## Where the yield comes from
 
@@ -23,6 +25,10 @@ A position might earn reward tokens while its deposited assets lose value relati
 ## Separating fees from reward tokens
 
 An app might show a high yield for a pool that earns a small amount in trading fees and a larger amount in newly issued tokens. If those tokens fall in price or emissions end, realized dollar returns can be lower. The value of the deposited position can also change independently of rewards.
+
+## When harvesting costs more than it earns
+
+A farm accrues two reward tokens per day. At $0.50 each, a daily claim costing $3 consumes three days of rewards. If rewards accumulate without expiring, one weekly claim leaves $4 before conversion costs at constant prices. Delaying also leaves the user exposed to changes in the reward token’s price.
 
 ## Further reading
 

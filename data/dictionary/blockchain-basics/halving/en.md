@@ -1,26 +1,30 @@
 ---
 term: "Halving"
 topic: "blockchain-basics"
-definition: "A scheduled reduction of the Bitcoin block subsidy to half its prior amount."
+definition: "A Bitcoin halving cuts the subsidy for each new block in half every 210,000 blocks. Miners still collect transaction fees."
 ---
 
-Bitcoin reduces the block subsidy at scheduled block heights. Transaction fees are separate, so a halving cuts the newly issued portion of a miner’s reward and leaves fee revenue dependent on demand for block space.
+At Bitcoin [block height](../block-height/en.md) 839,999, a miner could claim up to 6.25 new BTC. One block later, the limit was 3.125 BTC. The fourth halving took effect at height 840,000 in April 2024.
 
-At a Bitcoin halving, the reward created by each new block falls by half at a scheduled [block height](../block-height/en.md). Miners can still collect transaction fees, so their total revenue per block does not follow the subsidy exactly.
+<BlockSubsidy />
 
-## How the schedule reaches miners
+## Who enforces the change?
 
-A Bitcoin miner can claim a subsidy plus the fees from transactions in its block. Every full node can calculate the permitted subsidy from the block height. At a scheduled halving, an old-size subsidy would make the block invalid. This is why the issuance change takes effect as a consensus rule without a separate vote at the moment it occurs.
+A miner specifies the payout in the first transaction of the block, called the coinbase transaction. Full nodes calculate the maximum subsidy from the height and add the fees paid by transactions in that block. They reject a block that claims more than the sum, even if the proof of work is valid.
 
-## What actually changes at the boundary
+The height is predictable. The exact date is harder to predict because individual blocks take varying amounts of time to arrive.
 
-Suppose the allowed subsidy falls from four units to two in an illustrative network. If a particular block carries one unit in transaction fees, its gross reward falls from five units to three, given the same fees. Balances already held continue to count the same number of units. Revenue depends on fees and price as well as scheduled issuance.
+## Reading a miner’s payout
 
-## What changes in a miner's payout
+Suppose both blocks included 0.75 BTC in fees. The maximum payout would fall from 7 BTC to 3.875 BTC, a drop of about 44.6%. The subsidy fell by half, but the fee component stayed the same. Coins already in people’s wallets were unaffected.
 
-Imagine a block subsidy falling from 8 coins to 4 at a scheduled height. A block with 1 coin in transaction fees would then pay 5 coins in total under the same fee assumptions. The change affects the new coins created per block. Balances that people already hold stay the same.
+## Estimating issuance across the boundary
+
+For Bitcoin blocks 839,999 and 840,000 the maximum subsidies were 6.25 and 3.125 BTC. Together they allowed 9.375 new BTC. An analyst who adds both coinbase outputs without subtracting transaction fees also counts bitcoin that users already owned and paid to miners.
 
 ## Further reading
 
 - [Bitcoin Core block subsidy implementation](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp)
 - [Bitcoin mining guide](https://developer.bitcoin.org/devguide/mining.html)
+- [Bitcoin halving history by block height](https://bitcoin.org/en/halving)
+- [Bitcoin block validation and coinbase rewards](https://developer.bitcoin.org/devguide/block_chain.html)

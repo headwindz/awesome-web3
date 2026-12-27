@@ -1,13 +1,15 @@
 ---
 term: "Blockspace"
 topic: "blockchain-basics"
-definition: "The limited capacity for transactions or data in a block."
+definition: "Blockspace is the limited capacity a network offers for transactions and data in each block. When demand exceeds capacity, users compete for inclusion through fees."
 aliases: ["Block Space"]
 ---
 
-Capacity varies by protocol. Ethereum budgets transaction execution through each block’s gas limit, so complex transactions consume more of this capacity than a simple transfer. Ethereum prices execution gas around a target below the block limit and prices blob data separately.
+Two people offer the same total fee. One transaction needs twice as much room. A Bitcoin miner comparing fees per unit of space earns twice the rate from the smaller one.
 
 Many users may want inclusion when a popular launch opens. Since a block has limited capacity, [base fees](../../wallets-transactions/base-fee/en.md) and ordering incentives can rise as demand exceeds the space available.
+
+<FeeDensity />
 
 ## How transactions compete for capacity
 
@@ -20,6 +22,10 @@ A rollup may need base-layer data space even when most execution happens on its 
 ## Why two transfers can cost different amounts
 
 Imagine many people submitting transactions for the same NFT launch. Each block still has a limit on the work it can include. Some users offer higher fees to get included sooner, pushing up the cost of even a simple transfer. When demand falls, the same kind of transfer can become cheaper.
+
+## When batching saves capacity
+
+Suppose ten separate payouts each consume 50,000 gas. A contract that distributes all ten in 330,000 gas saves 170,000 units by sharing work. The batch still needs room for the whole call. If only 300,000 units remain in a block, individual payouts could fit where that batch cannot.
 
 ## Further reading
 

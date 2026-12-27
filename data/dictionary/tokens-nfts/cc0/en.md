@@ -1,10 +1,10 @@
 ---
 term: "CC0"
 topic: "tokens-nfts"
-definition: "A Creative Commons tool for dedicating a work to the public domain as far as the law permits."
+definition: "CC0 lets creators give up copyright and related rights as far as the law allows so others can freely reuse a work."
 ---
 
-The creator uses CC0 to waive rights to the extent the law permits, with a fallback license where necessary. The dedication can apply to artwork associated with an NFT independently of token ownership.
+An illustrator releases a drawing under CC0. A collector buys the associated NFT. Other people can still reuse the drawing under CC0 even though the collector holds the token.
 
 For example, an artist can apply CC0 to an image associated with an [NFT](../nft-non-fungible-token/en.md), allowing broad reuse of the image under the dedication's terms. The token still belongs to the address recorded by the contract. Rights held by third parties can remain relevant.
 
@@ -19,6 +19,10 @@ Find the terms that identify which files or collection works are covered. Tradem
 ## What an NFT buyer gets under CC0
 
 An artist applies CC0 to the art in a collection. A person who never buys an NFT can still reuse the art under those terms. A buyer controls their specific token, while CC0 addresses reuse of the work. Separate rights, such as trademarks or rights in third-party material, can still apply.
+
+## Reusing art in a game
+
+A creator applies CC0 to a character drawing. A game studio wants to use the drawing, a soundtrack from the collection website and a sponsor logo. Record the exact files covered by the dedication and identify who supplied each element. Music and trademark permissions may need separate review.
 
 ## Further reading
 

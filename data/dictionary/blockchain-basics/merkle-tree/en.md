@@ -1,10 +1,12 @@
 ---
 term: "Merkle Tree"
 topic: "blockchain-basics"
-definition: "A data structure that efficiently summarizes and verifies large sets of data using cryptographic hashes. Blockchains use Merkle trees to verify transaction integrity without downloading entire blocks."
+definition: "A Merkle tree combines hashes in pairs until one root represents a whole set of records. A short proof lets you check one record against that root."
 ---
 
-A proof can show that a transaction belongs to a block by supplying the sibling hashes along one path to the root. The verifier can check inclusion without downloading every transaction in the block.
+To check one receipt among eight leaves in a balanced tree, you need just three neighboring hashes along its path. Each step combines two branches until you reach the root recorded in the block.
+
+<MerkleProof />
 
 A proof for one leaf contains neighboring hashes from the path to the root. A verifier can recompute that path with a [hash function](../hash/en.md) and compare the result with a known root, without downloading the entire tree.
 
@@ -25,6 +27,10 @@ Imagine four transactions A, B, C and D. Pair their hashes, then hash the two re
 1. **Hash the items**: Each item becomes a leaf digest.
 2. **Combine neighboring hashes**: Repeat on each level until one root remains.
 3. **Check a proof**: Rebuild the root for one leaf using the sibling hashes along its path.
+
+## Sizing an inclusion proof
+
+With 1,024 leaves in a balanced binary tree, ten pairings lead from a leaf to the root. A wallet needs ten sibling hashes and their positions. At 32 bytes per hash that is 320 bytes of hashes, plus the transaction, position information and the evidence tying the root to a block.
 
 ## Further reading
 

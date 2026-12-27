@@ -1,12 +1,14 @@
 ---
 term: "Finality"
 topic: "blockchain-basics"
-definition: "The point at which a blockchain treats a block as settled under its consensus rules."
+definition: "Finality tells a recipient when a transaction can be treated as settled under a network’s security assumptions."
 ---
 
-Bitcoin recipients gain confidence as more proof of work accumulates after inclusion. Ethereum proof of stake instead finalizes checkpoints through stake-weighted votes. Explorer labels such as included and finalized describe different stages.
+An exchange sees a deposit in the latest block but waits to credit it. The open question is whether the network could still settle on a different history that leaves the deposit out.
 
 A transaction can be included before the network gives its block stronger settlement assurances. Proof-of-work systems accumulate [confirmations](../../wallets-transactions/confirmations/en.md), while some voting protocols explicitly finalize checkpoints when enough voting weight agrees.
+
+<ConfirmationCount />
 
 ## Why inclusion comes first
 
@@ -19,6 +21,10 @@ Bitcoin recipients can wait for further blocks, which increases the work needed 
 ## When a payment can be treated as settled
 
 A payment may first show as included while competing branches are still possible. On Bitcoin, each later block adds work that would have to be overtaken to replace the payment's history. Ethereum also has a formal finalized status based on validator votes. The way to read the status depends on the network.
+
+## Separating a credit from a withdrawal
+
+A bridge can show a deposit as pending as soon as it sees the source event. Before releasing funds it can require that the finalized checkpoint descend from the deposit block. If votes stall, new blocks may still arrive while withdrawals wait. Monitoring the finalized checkpoint explains the delay.
 
 ## Further reading
 

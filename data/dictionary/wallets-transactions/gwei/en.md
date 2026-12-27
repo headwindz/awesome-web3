@@ -1,24 +1,26 @@
 ---
 term: "Gwei"
 topic: "wallets-transactions"
-definition: "A denomination of Ethereum's native currency (ETH), commonly used to measure gas prices. 1 Gwei equals 0.000000001 ETH (10^-9 ETH). Gas prices are typically expressed in Gwei for convenience."
+definition: "A gwei is one billionth of an ETH. Wallets use it to display prices per unit of gas without long strings of zeros."
 ---
 
-One gwei is one billion wei. A fee quoted as 15 gwei usually means 15 gwei per unit of gas, so the total also depends on how much gas execution uses.
+A wallet quotes 25 gwei per gas. Multiply by 21,000 gas and you get 525,000 gwei. Dividing by a billion converts that fee to 0.000525 ETH.
 
 A fee quote of 20 gwei per gas means 20 billion [wei](../wei/en.md) for each gas unit consumed. Gwei is a denomination of ether, while gas measures the work charged to the transaction.
 
-## Converting a quote to a fee
+<FeeCap />
 
-One gwei is one billion wei and one billionth of an ETH. A wallet often shows 30 gwei as a price per unit of gas. For an illustrative transfer using 21,000 gas at that effective price, the execution fee is 630,000 gwei, or 0.00063 ETH.
+## Why the units cancel
+
+The wallet quotes a price in gwei per gas. Multiplying by gas used leaves an amount in gwei. One gwei is a billion wei and one ETH is a billion gwei, which is why the last step divides by a billion.
 
 ## Reading the right fee field
 
 An Ethereum transaction may display a base fee, a maximum priority fee, and a maximum total fee per gas. Each can be denominated in gwei. The effective price on the receipt is the amount actually paid per gas, so use that together with gas used when reconciling the transaction's cost.
 
-## Converting a fee quote into ETH
+## Converting an RPC fee quote
 
-A wallet quotes 10 gwei per gas. At 21,000 gas used, that rate gives 210,000 gwei, or 0.00021 ETH. Gwei describes the fee rate when written per gas. The total fee also depends on the amount of gas used.
+An Ethereum RPC response can express a gas price as the hexadecimal quantity 0x3b9aca00. Converting to decimal gives 1,000,000,000 wei per gas, or one gwei per gas. Convert the numeric representation first and the denomination second. Treating the decimal integer as gwei inflates the estimate a billion times.
 
 ## Further reading
 

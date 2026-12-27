@@ -1,12 +1,14 @@
 ---
 term: "Collateral"
 topic: "defi"
-definition: "Assets pledged as security for a loan or to back a stablecoin's value. In DeFi lending, users deposit collateral to borrow other assets. If the collateral value drops below a threshold, liquidation may occur."
+definition: "Collateral is an asset pledged to secure a debt. If its value falls too far, the lender or protocol may sell it to recover what’s owed."
 ---
 
-Protocols typically specify how much value can be borrowed against collateral and a separate threshold for liquidation. A position can become riskier if collateral falls, debt rises, or both occur.
+Suppose a lender requires assets worth 150 to secure a loan of 100. If their value falls to 130, the loan still has backing, but the original safety margin has shrunk from 50 to 30.
 
 If a lending protocol accepts 200 units of collateral value against a 100-unit debt, the starting [loan-to-value](../loan-to-value-ltv/en.md) is 50%. If the collateral price falls far enough, protocol rules may allow some of it to be sold or transferred to repay the debt.
+
+<LiquidationThreshold />
 
 ## How pledged value supports debt
 
@@ -19,6 +21,10 @@ The protocol usually defines how much can be borrowed initially and when an exis
 ## Following a loan secured by ETH
 
 Suppose you deposit $2,000 worth of ETH and borrow $800 of a dollar stablecoin. The ETH secures the debt and remains subject to the lending contract's rules until you repay or adjust the position. If ETH falls enough, the position can become eligible for liquidation even though you still hold the borrowed stablecoin.
+
+## How much can be released?
+
+A borrower owes 600 against collateral worth 1,000. At a uniform 75% liquidation threshold, 800 of collateral puts the loan exactly at the boundary. Removing 200 would consume the entire buffer. The protocol may impose a stricter withdrawal check, and interest can move the boundary while the request waits.
 
 ## Further reading
 

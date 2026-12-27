@@ -1,10 +1,10 @@
 ---
 term: "LFG (Let's F***ing Go)"
 topic: "crypto-culture"
-definition: "An enthusiastic expression of excitement or anticipation in the crypto community. LFG is commonly used to rally support for projects, celebrate milestones, or express bullish sentiment."
+definition: "LFG is a loud “let’s go” that communities use to celebrate a milestone or rally support."
 ---
 
-Someone may reply “LFG” when a testnet goes live or a team releases an update. It expresses excitement and sometimes rallies others to join an event.
+“Tests passed. LFG!” Read it as a cheer. In a gaming channel, the same letters beside a quest name can mean “looking for group.”
 
 A community might post LFG after a release or a successful vote. It expresses excitement about something happening now, much like [WAGMI](../wagmi-we-re-all-gonna-make-it/en.md) expresses optimism about the group over time.
 
@@ -20,11 +20,12 @@ A launch thread can contain enthusiastic replies while the product still has spe
 
 A contributor posts that a project's release has been tagged and someone replies LFG. The reply celebrates the event and adds no new release information. Users looking to install it should follow the tagged version and release notes, since those establish what shipped and how to use it.
 
-## Why LFG appears at launch time
+## When the same letters mean something else
 
-When a team announces a successful release, a reply of “LFG” is usually a burst of excitement. In a gaming chat, the same letters can mean “looking for group.” The surrounding conversation tells you which reading fits.
+In a gaming server “LFG, two healers needed” usually means “looking for group.” A standalone “LFG!” under a tournament victory expresses excitement. Look for a recruitment request or an event being celebrated before translating the acronym for a mixed gaming and crypto audience.
 
 ## Further reading
 
 - [Solana ANZ field guide to crypto slang](https://solanaanz.org/articles/gm-wagmi-ngmi-a-field-guide-to-speaking-crypto)
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)
+- [Overwatch community guide to Looking for Group](https://us.forums.blizzard.com/en/overwatch/t/guide-how-to-use-the-looking-for-group-system/127114)

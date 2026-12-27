@@ -1,13 +1,15 @@
 ---
 term: "Transaction Hash (TxID)"
 topic: "wallets-transactions"
-definition: "A hash-derived identifier used to look up a specific transaction."
+definition: "A transaction hash, or transaction ID, identifies a transaction so you can look it up and check whether it was included and what happened."
 aliases: ["Transaction ID","Tx Hash","TxID"]
 ---
 
-A wallet or node can derive a transaction ID from the signed transaction before it is included. Search for the ID on the explorer for the network you used, then check the block, receipt status where available, and finality. Knowing the hash only identifies the transaction.
+Two transfers send the same amount to the same person a minute apart. Their transaction identifiers let the recipient match each payment to a separate invoice without guessing from the amount.
 
 Two copies of the same signed transaction usually produce the same identifier on the same chain. To see whether it completed, use the hash to look up its [receipt](../transaction-receipt/en.md) or inclusion status on the intended network.
+
+<Receipt />
 
 ## What the identifier can track
 
@@ -17,9 +19,9 @@ A wallet can compute or return a hash as soon as it has the relevant transaction
 
 A replacement transaction generally has different signed contents, such as new fee fields, and therefore a different identifier. A wallet may group the old and new attempts because they concern the same payment or nonce. When reconciling an action, use the identifier actually included and check its recipient, result, and network.
 
-## Finding the version that actually landed
+## Why a transaction ID needs an output number
 
-A wallet shares the hash of a pending payment, then broadcasts a replacement with updated fee settings. The replacement normally has a different hash. Check which hash was included and which network's explorer you are using before treating the original status as final.
+A Bitcoin payment service receives two outputs from the same transaction, both worth 8,000 sats. The transaction ID and amount are identical for the two credits. Pairing the ID with output indices zero and one lets the service track each independently and later determine which has been spent.
 
 ## Further reading
 

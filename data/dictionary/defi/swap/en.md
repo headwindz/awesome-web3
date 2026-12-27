@@ -1,12 +1,14 @@
 ---
 term: "Swap"
 topic: "defi"
-definition: "An exchange of one asset for another, often executed through liquidity pools on a decentralized exchange."
+definition: "A swap exchanges one asset for another. A trading app quotes a route and the settlement contract checks the trade against your limits."
 ---
 
-A router may pick a single pool, trade through intermediate tokens, or split a trade across pools. Price impact depends on trade size and available liquidity along the route. Many exact-input swaps enforce a minimum output and revert if the transaction cannot deliver it.
+“Spend exactly 10 A” and “receive exactly 10 B” describe different orders. In the first, the output can vary. In the second, the amount you pay can vary within your limit.
 
 A swap specifies what goes in and a minimum of what should come out, or sets a maximum input for a chosen output. The quote comes from the trading venue's current state, and [slippage](../slippage/en.md) settings control how much change the user accepts before execution.
+
+<SwapLimit />
 
 ## Exact input and exact output
 
@@ -19,6 +21,10 @@ Trading through two pools can find deeper liquidity than a direct route, while i
 ## Reading a two-hop route
 
 If a direct A-to-C pool has little liquidity, a router might trade A for B and then B for C. The wallet can show both steps as a single swap. The route matters because each pool contributes its own fees and price impact to the final output.
+
+## Checking a quote with different decimals
+
+A receipt shows 2500000 units leaving a six-decimal token account and 125000000 units arriving in an eight-decimal token. The trader exchanged 2.5 for 1.25, an effective rate of 0.5 output tokens per input token. Dividing the raw numbers directly would give 50.
 
 ## Further reading
 

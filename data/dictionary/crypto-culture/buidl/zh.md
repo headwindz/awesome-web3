@@ -1,30 +1,23 @@
 ---
 term: "专注建设"
 topic: "crypto-culture"
-definition: "对 build 的故意拼错，仿照 HODL 的写法，强调通过开发和贡献来建设 Web3 社区。"
+definition: "BUIDL 故意把 build 拼错，鼓励大家动手做产品、写代码或补文档。"
 ---
 
-一个黑客团队可能会说它是BUIDLing 当它发运一个原型，写文件，或帮助工具 在安静的市场。故意拼错的回响着HODL
+群里争了半天币价，有人说“回去 BUIDL 吧”，下一句可能就是请大家帮忙测补丁。他想把话题拉回手上的工作。
 
-BUIDL是刻意拼错的 仿照[长期持有](../hodl/zh.md)它把对话转向做一些事情，例如运送钱包功能或记录协议，而不是关注象征性价格。
+## 故意拼错的用意
 
-## 关于HODL的剧本
+BUIDL 把 build 中的两个字母调换位置，呼应社区里另一个流行拼法 [HODL](../hodl/zh.md)。前者强调动手做，后者强调拿得住。
 
-BUIDL故意用HODL的风格制造错误。开发商可以在黑客聊天或项目公告中使用它来强调写法、测试一个想法或发送一个应用程序。在以价格为主的讨论中，这个词也可以表明一种共同认同。
+维护文档、复现故障、帮新人完成首次操作，都可能是群里说的建设。想看实际进度，可以从最近交付的功能入手。
 
-## 什么样的项目可以显示
+## 怎样接下一个具体任务
 
-演示、公共存储库、合同部署或工作释放可以使索赔具有意义。每件艺术品都支持关于项目成熟程度的不同结论。一个口号可以告诉你一个社区 庆祝什么行为 而文物告诉你 他们实际上建造了什么。
-
-## 在贡献频道读取单词
-
-黑客团队可以在项目链接旁张贴 BUIDL 信息。看小组取得了什么成果，打开演示或检查释放说明。原型可以确定特定的互动是有效的，而部署的服务则有不同的业务要求。
-
-## 当一个meme变成一个呼吁建设
-
-开发商可能会在张贴钱包原型之前写“价格平静，时间到BUIDL”。故意拼错的呼应HODL,将注意力转向制造东西。它可以指保存文件、组织社区或测试工具以及写法。
+新人问能帮什么忙，有人回了一句“继续 BUIDL”。维护者可以请他检查安装指南里跑不通的示例。复现报错、改正命令，再用全新环境跑一遍，下一位贡献者就有了可用的起点。这也是社区所说的建设。
 
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)
 - [Ethereum developer documentation](https://ethereum.org/developers/docs/)
+- [CoinGecko on the spelling and use of BUIDL](https://www.coingecko.com/en/glossary/buidl)

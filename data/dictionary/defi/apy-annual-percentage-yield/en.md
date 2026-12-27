@@ -1,24 +1,26 @@
 ---
 term: "APY (Annual Percentage Yield)"
 topic: "defi"
-definition: "An annualized rate that includes the effect of compounding under stated assumptions."
+definition: "Annual percentage yield (APY) estimates how much a balance would grow in a year if earnings were reinvested at the assumed rates."
 ---
 
-APY expresses annualized growth including compounding. A displayed DeFi APY can change as the borrow rate, token incentives, or strategy returns change. Compare the assumptions behind the figure and the asset in which rewards accrue.
+Suppose you deposit 100 units and earn 1% each month. Leave the first payment in the account and you start month two with 101. This time you earn 1.01. The extra 0.01 is interest on your first interest payment.
 
-If a balance earns 1% every month and each month's interest remains invested, the illustrative annual yield is about 12.68%. Deposit rates, compounding frequency, and reward token prices can change, particularly in [yield farming](../yield-farming/en.md), so a quoted APY is an assumption about future conditions.
+<CompoundInterest />
 
-## What annualization does
+## What a year of reinvestment adds
 
-A hypothetical position earning one percent each month would compound to roughly 12.68 percent over a year if the rate stayed constant and every month's earnings were reinvested. Adding the monthly rates without reinvestment gives 12 percent. These are two views of the same assumed periodic reward.
+Multiply the balance by 1.01 twelve times and you finish with about 112.68 units. The gain of 12.68 on an initial 100 gives an APY of 12.68%. If you withdraw each payment instead, you collect 12 units over the year and keep your original 100.
 
-## What the display assumes
+## Comparing two yield offers
 
-Protocols can annualize recent fees or estimate rewards from token emissions. The resulting quote can change as deposits, utilization, or token prices move. Check what asset the return is paid in, how compounding occurs, and whether the number includes costs.
+In [yield farming](../yield-farming/en.md), an app may estimate a full year from a few days of rewards. Check whether the payments automatically join the deposit. If you need to pay for a transaction each month, even a cost of 0.10 units per payment would exceed the 0.68 gained from monthly compounding in this example.
 
-## Working out a year of compounding
+A reward paid in another token adds a second variable. You need its exchange rate to calculate how much you can reinvest in the original asset.
 
-Imagine a deposit of $1,000 paying 1% every month, with each month's earnings added to the balance. After a year it grows to about $1,126.83, so the APY is about 12.68%. A DeFi dashboard's displayed APY may assume rates or reward prices that can change during the year.
+## When the advertised rate changes
+
+A deposit of 1,000 earns 1% for one month and 0.2% for the next. Reinvesting leaves 1,010 after month one and 1,012.02 after month two. The actual two-month return is 1.202%. Annualizing the first month alone assumes a rate the second month already contradicted.
 
 ## Further reading
 

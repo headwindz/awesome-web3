@@ -1,12 +1,14 @@
 ---
 term: "Liquidity Provider (LP)"
 topic: "defi"
-definition: "A participant who adds assets to a pool or market so others can trade or borrow."
+definition: "A liquidity provider (LP) deposits assets into a trading pool to earn a share of fees. Swaps change the mix of assets the LP can withdraw."
 ---
 
-An LP commits assets to support trades. Protocol versions can represent the position differently, and a position restricted to a price range generally earns swap fees only while active.
+Suppose you own a tenth of a simple pool holding 50 A and 64 B. A proportional withdrawal returns 5 A and 6.4 B, even if you originally supplied a different mix.
 
 An LP's position represents a claim on part of a [pool](../liquidity-pool/en.md), sometimes across a chosen price range. Its value depends on the assets the pool holds at withdrawal and the fees earned while the position was active.
+
+<PoolReturns />
 
 ## What the provider receives
 
@@ -23,6 +25,10 @@ Imagine a position that supplies liquidity only while the price is between 90 an
 ## What a pool share represents
 
 Suppose you own 1% of a simple pool. When you remove your liquidity, you receive the assets that correspond to that share at withdrawal time. Trades may have changed the mix since your deposit, and fees can change the value of your position. Concentrated-liquidity positions account for ranges separately.
+
+## Estimating fees across a range boundary
+
+Suppose a position supplies 10% of active liquidity while a swap generates $30 in distributable fees. It then leaves range before another $70 accrues. Its share is $3, even though the pool collected $100. A fee estimate needs the liquidity active during each part of the trade.
 
 ## Further reading
 

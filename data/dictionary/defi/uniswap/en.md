@@ -1,12 +1,14 @@
 ---
 term: "Uniswap"
 topic: "defi"
-definition: "The pioneering decentralized exchange protocol using an automated market maker (AMM) model. Launched in 2018, Uniswap revolutionized DeFi by enabling permissionless token trading through liquidity pools. Uniswap V3 introduced concentrated liquidity for improved capital efficiency."
+definition: "Uniswap is a family of decentralized trading protocols. Its liquidity pools let users swap tokens and earn fees by supplying assets for trades."
 ---
 
-Uniswap includes several protocol generations. Version 2 uses constant-product pools, version 3 lets liquidity providers select ranges, and version 4 adds hooks that can alter pool behavior.
+In Uniswap v3 two pools can trade the same pair at different fees. A router comparing them needs to know how much liquidity is available near the current price to estimate what you receive.
 
 In pooled versions of Uniswap, liquidity providers deposit assets and a swap changes the composition of the pool. Concentrated liquidity lets providers select price ranges, so a trader's [price impact](../price-impact/en.md) depends on the liquidity near the current price.
+
+<PoolDepth />
 
 ## Following the route
 
@@ -23,6 +25,10 @@ A wallet might show a route through two pools and a minimum quantity of the outp
 ## What changes when you choose a different pool
 
 Two Uniswap pools for the same token pair can have different fee tiers and available liquidity. A router may choose one or split the order among several. The resulting quote depends on the actual pools and route, and providing liquidity exposes you to the rules of the pool version you choose.
+
+## When a lower fee tier costs more
+
+For the same input, a thin low-fee pool might quote 995 output tokens after fees while a deeper pool quotes 998 at a higher fee tier. The trader compares the two final amounts at the same block. Subtracting the pool fee again would count it twice.
 
 ## Further reading
 

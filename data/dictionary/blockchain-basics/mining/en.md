@@ -1,12 +1,14 @@
 ---
 term: "Mining"
 topic: "blockchain-basics"
-definition: "The process of validating transactions and adding new blocks to a proof-of-work blockchain. Mining requires significant computational resources and electricity, securing the network through economic incentives."
+definition: "Mining is the process of trying different block headers until one hashes below the network’s target. Other nodes can check the result quickly."
 ---
 
-Mining software changes candidate block data and tries again until a hash meets the target. Mining pools let participants share the proceeds according to submitted work, reducing the volatility of individual payouts.
+Two miners start with the same pending payments and reach different results. Each can vary small details of its candidate block, giving it a fresh set of guesses to try.
 
 In [proof-of-work](../proof-of-work-pow/en.md) mining, hardware repeatedly changes candidate data and hashes it. Finding an acceptable hash takes repeated attempts, while checking the winning result is much cheaper. That asymmetry lets nodes verify the claimed work.
+
+<MiningShare />
 
 ## Why large amounts of computation go into a small proof
 
@@ -19,6 +21,10 @@ If more mining capacity arrives while the target stays fixed, the network will u
 ## Why miners join pools
 
 An individual miner can do valid work for months without finding a block. A mining pool combines work from many miners and can pay members according to contributed shares. The pool smooths out payment timing, with payout rules and any fees set by the operator.
+
+## Why a pool accepts so many shares
+
+A pool sets an easier reporting threshold so workers can demonstrate progress between blocks. If one in a thousand reported shares is expected to meet the network target, five thousand shares imply about five blocks on average. The pool can measure contributions even during a stretch with no winning block.
 
 ## Further reading
 

@@ -1,12 +1,14 @@
 ---
 term: "Validator"
 topic: "blockchain-basics"
-definition: "A participant in a proof-of-stake blockchain who validates transactions and creates new blocks. Validators stake cryptocurrency as collateral and earn rewards for honest behavior while risking penalties for malicious actions."
+definition: "A validator checks proposed blocks and votes on the chain’s history. On Ethereum, validators also take turns proposing blocks when selected."
 ---
 
-An Ethereum proof-of-stake validator may propose a block or vote on a block seen by its node. Failing to participate and signing conflicting messages are distinct behaviors and can carry different penalties.
+A validator can spend a round checking somebody else’s block. Its signed vote tells peers which history it supports, even when it never proposes a block that round.
 
 A validator's duties can include proposing a block or voting on blocks received from others. Many participants run regular [nodes](../node/en.md) that independently check those blocks without holding validator duties.
+
+<StakeWeight />
 
 ## Proposals, attestations, and keys
 
@@ -20,7 +22,12 @@ A validator that goes offline can miss duties and rewards. A validator that sign
 
 A validator may be scheduled to propose a block or vote on blocks produced by others. An offline validator misses those duties and may earn less or incur penalties under the network rules. The stake secures its role, while its software performs the day-to-day checking and signing.
 
+## Moving a validator to a new host
+
+Two machines using the same validator key can see different chain tips and sign conflicting messages. During a migration, stop signing on the old host and transfer the signing history using the client’s supported procedure before enabling the new host. Check subsequent duties against the validator index.
+
 ## Further reading
 
 - [Ethereum proof of stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)
 - [Ethereum proof-of-stake rewards and penalties](https://ethereum.org/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/)
+- [EIP-3076 slashing protection interchange](https://eips.ethereum.org/EIPS/eip-3076)

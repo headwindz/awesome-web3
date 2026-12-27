@@ -1,12 +1,14 @@
 ---
 term: "QE (Quantitative Easing)"
 topic: "defi"
-definition: "Large-scale central bank asset purchases intended to ease financial conditions."
+definition: "Quantitative easing (QE) is a central bank’s purchase of securities on a large scale to ease financial conditions, often by lowering longer-term yields."
 ---
 
-A central bank can buy securities at scale to ease broader financial conditions, particularly when short-term policy rates are near their effective lower bound. Its transmission depends on market and policy conditions.
+Imagine a central bank buys a bond directly from a bank. The selling bank gives up the bond and gains reserves. Following both sides of that exchange explains where the new reserves appear.
 
 A central bank can buy securities to add reserves to the banking system and put downward pressure on longer-term yields. That can influence borrowing conditions across markets. It is one possible influence on crypto markets alongside risk appetite and trading [liquidity](../liquidity/en.md).
+
+<ReserveSwap />
 
 ## How the purchases enter the financial system
 
@@ -19,6 +21,10 @@ Investors respond to expectations about the size, timing, and motivation of a pr
 ## How an asset purchase changes balance sheets
 
 Suppose a central bank buys a government bond from a bank. The central bank gains the bond and credits the bank with reserves. Large purchases can affect bond yields and financial conditions, with the overall effect depending on what investors expect and how markets respond.
+
+## Why bond prices matter
+
+Consider a bond paying $100 in a year with no other payments. At $95 its annual yield is about 5.26%. At $98 the yield falls to about 2.04%. Central bank purchases can put upward pressure on bond prices, though changing inflation expectations and new issuance also affect market yields.
 
 ## Further reading
 

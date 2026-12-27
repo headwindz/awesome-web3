@@ -1,12 +1,14 @@
 ---
 term: "Testnet"
 topic: "networks-scaling"
-definition: "A blockchain network operated for testing applications, infrastructure, or protocol changes."
+definition: "A testnet is a separate blockchain for rehearsing transactions and testing applications without spending mainnet assets."
 ---
 
-A testnet lets teams practice deployment and integration with assets intended for testing. Its traffic, validator configuration, and contract addresses can differ from mainnet, so a successful rehearsal establishes only part of the evidence for a release.
+A developer gives a hundred testers practice coins and resets the game. A test network lets the team observe real transaction failures without spending mainnet coins on every rehearsal.
 
 A testnet lets developers try contract deployments and transactions with separate funds and state. It can reveal how an app interacts with a live network, while congestion and usage can look different from [mainnet](../mainnet/en.md).
+
+<Network />
 
 ## What a test network can prove
 
@@ -23,6 +25,10 @@ A team can test contract deployment, wallet network selection, and receipt parsi
 ## Testing the same button against a separate ledger
 
 A developer deploys a contract to a testnet, funds their wallet with faucet tokens and checks a deposit and withdrawal. That test can reveal signing or interface mistakes. A production deployment still needs its own configuration and review because addresses, dependencies and network behavior can differ.
+
+## Testing failure as well as success
+
+A team tests a token checkout with a funded wallet, then repeats it with insufficient allowance and with the wrong network selected. The first failure should leave the invoice unpaid. The second should stop before signing. Record the test deployment addresses so another tester can reproduce each result.
 
 ## Further reading
 

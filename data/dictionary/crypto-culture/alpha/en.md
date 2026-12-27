@@ -1,26 +1,24 @@
 ---
 term: "Alpha"
 topic: "crypto-culture"
-definition: "Informal crypto slang for an early or potentially valuable insight."
+definition: "In crypto chat, alpha means a tip or insight someone thinks gives them an edge. Its value depends on whether it’s accurate and still unfamiliar to others."
 ---
 
-In a community chat, alpha can mean an early lead or an insight others have overlooked. In portfolio analysis the same word can refer to performance relative to a benchmark.
+“Here’s some alpha,” someone writes, linking to a public release note. If everyone can read the announcement, where’s the supposed advantage? The speaker may have noticed a detail others missed.
 
-A project researcher might call an overlooked detail in a public proposal alpha. Ask whether the information is verifiable, whether others already know it, and whether the person sharing it has a stake in the project. The community shorthand for doing that work is [DYOR](../dyor-do-your-own-research/en.md).
+## Separating a fact from a prediction
 
-## Why the meaning changes by context
+Suppose the note confirms a Friday test. The poster predicts a Saturday launch. You can verify the test date from the note. To assess the launch prediction, look for release conditions, outstanding votes and confirmation from the team. That’s one way to put [DYOR](../dyor-do-your-own-research/en.md) into practice.
 
-A researcher may use alpha to refer to a strategy's performance after accounting for a benchmark or model. In a community chat, someone may say they have alpha when they expect information to be useful before it becomes common knowledge. Ask what evidence supports the claim and which meaning the speaker intends.
+## When alpha is a performance measure
 
-## What a claim of early information leaves open
+In investment analysis, alpha can describe returns beyond what a benchmark model explains. That usage requires a way to measure performance against an expectation. A chat message calling a tip alpha only tells you the speaker thinks it offers an edge.
 
-A person can share an original source, a rumor, or promotion using the same word. Trace the information to where it originated and check its date, publicly verifiable details, and the speaker's incentives. Being early and being right are independent properties.
+## Testing a tip after the event
 
-## When a tip is called alpha
-
-A community member shares a public proposal that changes how a protocol distributes rewards. Someone calls it alpha because few people in the chat have read it yet. The word describes a perceived edge. The proposal, its execution status and its likely effect are separate things to verify.
+A newsletter spots a subsidy change and predicts that more developers will deploy contracts. Save the publication time and the predicted outcome. Later, count distinct deploying teams as well as contracts. A single team redeploying its software a hundred times could make the headline number rise without supporting the prediction.
 
 ## Further reading
 
 - [CoinMarketCap crypto slang guide](https://coinmarketcap.com/academy/article/crypto-slang-you-need-to-learn)
-- [Community examples of crypto and NFT slang](https://www.binance.com/en-IN/square/post/1181324)
+- [Ledger on alpha in community discussions](https://www.ledger.com/academy/glossary/alpha)

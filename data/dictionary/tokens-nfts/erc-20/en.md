@@ -1,30 +1,31 @@
 ---
 term: "ERC-20"
 topic: "tokens-nfts"
-definition: "A technical standard for fungible tokens on the Ethereum blockchain. ERC-20 defines a common list of rules for Ethereum tokens, enabling seamless interaction with wallets, exchanges, and smart contracts."
+definition: "ERC-20 gives fungible tokens a common interface so wallets and applications can read balances, transfer units and manage spending permissions."
 ---
 
-Applications use common methods to read balances, move units, or authorize a spender. A token’s decimals tell interfaces how to display integer amounts and are optional under the standard.
+A wallet encounters a token it has never seen. It calls balanceOf with your address and gets 2,500,000. If decimals returns 6, the wallet displays 2.5 tokens. The contract still works in whole base units.
 
-An ERC-20 contract exposes shared operations such as querying a balance and transferring units. It also gives owners a way to authorize another address to spend through an [allowance](../../wallets-transactions/token-approval-allowance/en.md). Applications can call these methods without knowing the token's business logic.
+ERC-20 defines what these calls mean. A wallet can use the same interface across contracts, but the standard makes name, symbol and decimals optional. Two contracts can even advertise the same symbol. The network and contract address tell the wallet which ledger to query.
 
-## The common interface behind a wallet balance
+<SpendingLimit />
 
-An ERC-20 contract records balances and exposes methods for transfers, allowances, and balance queries. Wallets and applications use this shared interface to build requests across many tokens. Each token contract keeps its own ledger and can choose display metadata such as decimals.
+## Paying directly or letting an app collect
 
-## Where integrations still need care
+To send 0.5 tokens to a friend, you call transfer with their address and 500,000 base units. For a standard transfer without fees, your remaining balance is 2,000,000 base units, displayed as 2 tokens.
 
-Contracts may impose fees, have issuer controls, or handle transfer responses differently in practice. A contract's address identifies the asset on its network. A familiar symbol or an ERC-20 interface does not tell an integration what amount a destination ultimately receives.
+A checkout contract needs a different permission to collect payment. You can call approve to give it an [allowance](../../wallets-transactions/token-approval-allowance/en.md). The checkout then calls transferFrom to move the authorized amount. Approving alone leaves the merchant unpaid.
 
-## Example of a wallet transfer
+## What a payment app checks
 
-If a wallet has 12 tokens and sends 4, the token contract updates the sender's and recipient's balances according to its logic. The user can pay the network fee using the chain's native coin. An explorer can therefore display a token transfer even when the transaction sends no native value to the recipient.
+The ERC-20 standard allows a transfer call to return false. An integration that ignores the return value can mark an invoice paid even though no tokens moved. A merchant can reconcile the payment against the expected token contract, recipient and amount received.
 
-## Why wallets can display unfamiliar tokens
+## What if a token returns no value?
 
-A wallet can query an ERC-20 contract for your balance using a shared interface. If a token uses six decimals, one million base units are displayed as one whole token. Common methods make integration easier, while a particular contract can add rules that affect how transfers behave.
+Older tokens sometimes complete a transfer without returning a Boolean. OpenZeppelin’s SafeERC20 wrapper accepts an empty result from a successful token call and rejects an explicit false. That compatibility check still leaves a separate accounting question. A token that deducts a transfer fee can deliver less than the requested amount.
 
 ## Further reading
 
 - [ERC-20 standard](https://eips.ethereum.org/EIPS/eip-20)
 - [OpenZeppelin ERC-20 implementation](https://docs.openzeppelin.com/contracts/5.x/erc20)
+- [OpenZeppelin SafeERC20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20#SafeERC20)
