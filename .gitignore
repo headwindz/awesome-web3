@@ -26,3 +26,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local caches and macOS metadata
+.DS_Store
+/.pnpm-store/
