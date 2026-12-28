@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'web3-safety-mcp',
+    description: {
+      en: 'Zero-API-key open-source Web3 & DeFi safety MCP server in pure Python (token rug checks, wallet risk, DeFi yields, stablecoin pegs, and gas oracle).',
+      'zh-CN': '零 API Key 开源纯 Python Web3/DeFi 安全 MCP 服务器，提供代币风险检测、钱包风险审计、DeFi 收益筛选、稳定币脱锚告警与多链 Gas 查询。',
+    },
+    url: 'https://github.com/R7lab/web3-safety-mcp',
+    category: Category.DeveloperTools,
+  },
 ]
