@@ -2,7 +2,7 @@
 import { Sequence, Sidechain, ExitLab, Work, Coin, Claim } from './chain-labs'
 import { useState, type ComponentType } from 'react'
 import { labTitles, type LabName } from './lab-titles'
-import { Action, type LabProps } from './lab-ui'
+import { DemoFrame, type LabProps } from './lab-ui'
 import { Network, Access, Custody, Signer, Restore } from './ledger-labs'
 import { Verify, Parents, Decode, ProxyLab, Receipt } from './protocol-labs'
 import { Gallery, Inventory, Forest, Resolve, Accounts, Units } from './asset-labs'
@@ -48,19 +48,12 @@ export default function ConceptLab({ name, zh }: { name: LabName; zh: boolean })
   const Lab = labs[name]
   const t: LabProps['t'] = (en, cn) => (zh ? cn : en)
   return (
-    <section
-      aria-labelledby="experiment-title"
-      className="mt-7 grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-border bg-card p-4 text-sm leading-relaxed sm:p-6"
+    <DemoFrame
+      title={labTitles[name][zh ? 1 : 0]}
+      reset={t('Reset', '重置')}
+      onReset={() => set(revision + 1)}
     >
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="experiment-title" className="text-lg font-medium leading-snug">
-          {labTitles[name][zh ? 1 : 0]}
-        </h2>
-        <div className="shrink-0">
-          <Action onClick={() => set(revision + 1)}>{t('Reset', '重置')}</Action>
-        </div>
-      </div>
       <Lab key={revision} t={t} />
-    </section>
+    </DemoFrame>
   )
 }

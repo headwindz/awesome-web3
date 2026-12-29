@@ -42,11 +42,11 @@ function Label({
       textAnchor={center ? 'middle' : 'start'}
       className={
         large
-          ? 'fill-foreground text-[18px] font-medium'
+          ? 'fill-foreground text-[16px] font-medium'
           : 'fill-muted-foreground text-[14px]'
       }
     >
-      {lines(text, maxChars ?? (large ? 23 : 27))
+      {lines(text, maxChars ?? (large ? 29 : 30))
         .slice(0, 3)
         .map((line, i) => (
           <tspan x={x} dy={i ? 21 : 0} key={i}>
@@ -77,7 +77,7 @@ function Panel({
         x={x}
         y={y}
         width={width}
-        height={108}
+        height={62}
         rx={12}
         className={
           active
@@ -85,8 +85,8 @@ function Panel({
             : 'fill-card stroke-border [stroke-width:1]'
         }
       />
-      <Label x={x + 16} y={y + 27} text={label} />
-      <Label x={x + 16} y={y + 58} text={value} large />
+      <Label x={x + 16} y={y + 22} text={label} />
+      <Label x={x + 16} y={y + 46} text={value} large maxChars={width > 300 ? 60 : 36} />
     </g>
   )
 }
@@ -108,12 +108,12 @@ export function MechanismDiagram({
     l = demo.labels
   const path =
     demo.kind === 'bridge'
-      ? 'M150 170 C250 85 350 85 450 170'
+      ? 'M150 75 C250 28 350 28 450 75'
       : demo.kind === 'chain'
-        ? 'M95 165 H505'
+        ? 'M95 80 H505'
         : demo.kind === 'order'
           ? 'M60 85 V295'
-          : 'M150 110 C300 110 300 260 450 260'
+          : 'M150 71 C300 71 300 157 450 157'
   const route = (
     <path
       d={path}
@@ -126,15 +126,15 @@ export function MechanismDiagram({
     case 'chain':
       drawing = (
         <>
-          <Label x={28} y={32} maxChars={72} text={t('diagram.committedHistory')} />
+          <Label x={28} y={24} maxChars={72} text={t('diagram.committedHistory')} />
           {route}
           {[0, 1, 2].map((i) => (
-            <g key={i}>
+            <g key={i} className="[&>text]:text-[14px]">
               <rect
                 x={28 + i * 188}
-                y={72}
+                y={36}
                 width={168}
-                height={160}
+                height={82}
                 rx={12}
                 className={
                   i === Math.min(step, 2)
@@ -142,17 +142,17 @@ export function MechanismDiagram({
                     : 'fill-card stroke-border'
                 }
               />
-              <Label x={44 + i * 188} y={101} text={l[i]} />
-              <Label x={44 + i * 188} y={137} text={v[i]} large />
+              <Label x={38 + i * 188} y={58} text={l[i]} />
+              <Label x={38 + i * 188} y={83} text={v[i]} large />
               <path
-                d={`M${44 + i * 188} 207 h32 m6 0 h16 m6 0 h25`}
+                d={`M${38 + i * 188} 104 h32 m6 0 h16 m6 0 h25`}
                 className="stroke-primary/50 [stroke-width:3]"
               />
             </g>
           ))}
           <Panel
             x={28}
-            y={251}
+            y={128}
             width={544}
             label={l[3]}
             value={v[3]}
@@ -166,20 +166,20 @@ export function MechanismDiagram({
         <>
           <Label
             x={28}
-            y={32}
+            y={22}
             maxChars={72}
             text={t('diagram.independentParticipantsDefinedWeight')}
           />
           {[110, 300, 490].map((x, i) => (
             <g key={x}>
               <path
-                d={`M300 94 L${x} 196`}
+                d={`M300 62 L${x} 102`}
                 className="stroke-border [stroke-width:2]"
               />
               <circle
                 cx={x}
-                cy={196}
-                r={35}
+                cy={102}
+                r={14}
                 className={
                   step > 0 && i < 2
                     ? 'fill-accent stroke-primary'
@@ -187,7 +187,7 @@ export function MechanismDiagram({
                 }
               />
               <path
-                d={`m${x - 11} 195 8 8 15-17`}
+                d={`m${x - 11} 101 8 8 15-17`}
                 className="fill-none stroke-primary [stroke-width:2]"
                 opacity={step > 0 && i < 2 ? 1 : 0.2}
               />
@@ -195,26 +195,26 @@ export function MechanismDiagram({
           ))}
           <rect
             x={184}
-            y={48}
+            y={30}
             width={232}
-            height={80}
+            height={49}
             rx={12}
             className="fill-card stroke-border"
           />
-          <Label x={300} y={77} text={l[0]} center />
-          <Label x={300} y={104} text={v[0]} center large />
-          <Label x={110} y={254} text={v[1]} center />
-          <Label x={490} y={254} text={v[2]} center />
+          <Label x={300} y={48} text={l[0]} center />
+          <Label x={300} y={69} text={v[0]} center large />
+          <Label x={110} y={134} text={v[1]} center />
+          <Label x={490} y={134} text={v[2]} center />
           <rect
             x={28}
-            y={286}
+            y={143}
             width={544}
-            height={65}
+            height={51}
             rx={12}
             className="fill-accent stroke-primary/40"
           />
-          <Label x={300} y={312} text={l[3]} center />
-          <Label x={300} y={339} text={v[3]} large center />
+          <Label x={300} y={162} text={l[3]} center />
+          <Label x={300} y={184} text={v[3]} large center />
         </>
       )
       break
@@ -225,18 +225,18 @@ export function MechanismDiagram({
         py = done ? r.y : 1000
       const curve = Array.from({ length: 70 }, (_, i) => {
         const x = 70 + i * 2
-        return `${i ? 'L' : 'M'}${40 + (x - 70) * 1.4},${310 - (100000 / x - 400) * 0.21}`
+        return `${i ? 'L' : 'M'}${40 + (x - 70) * 1.4},${166 - (100000 / x - 400) * 0.11}`
       }).join(' ')
       drawing = (
         <>
           <Label
             x={28}
-            y={32}
+            y={21}
             maxChars={72}
             text={t('diagram.constantProductXY100')}
           />
           <path
-            d="M40 65 V310 H265"
+            d="M40 48 V166 H265"
             className="fill-none stroke-border [stroke-width:2]"
           />
           <path
@@ -245,16 +245,16 @@ export function MechanismDiagram({
           />
           <circle
             cx={40 + (px - 70) * 1.4}
-            cy={310 - (py - 400) * 0.21}
+            cy={166 - (py - 400) * 0.11}
             r={7}
             className="fill-primary transition-all duration-700 motion-reduce:transition-none"
           />
-          <Label x={45} y={58} text={t('diagram.yReserve')} />
-          <Label x={182} y={340} text={t('diagram.xReserve')} />
-          <Panel x={302} y={52} label={l[0]} value={v[0]} active={done} />
-          <Panel x={302} y={174} label={l[1]} value={v[1]} active={done} />
-          <Label x={310} y={313} text={l[2]} />
-          <Label x={310} y={342} text={v[2]} large />
+          <Label x={45} y={42} text={t('diagram.yReserve')} />
+          <Label x={182} y={188} text={t('diagram.xReserve')} />
+          <Panel x={302} y={30} label={l[0]} value={v[0]} active={done} />
+          <Panel x={302} y={99} label={l[1]} value={v[1]} active={done} />
+          <Label x={310} y={184} text={l[2]} />
+          <Label x={415} y={184} text={v[2]} large />
         </>
       )
       break
@@ -267,48 +267,48 @@ export function MechanismDiagram({
         <>
           <Label
             x={28}
-            y={32}
+            y={23}
             maxChars={72}
             text={t('diagram.collateralBufferFictionalThreshold')}
           />
-          <Label x={38} y={74} text={t('diagram.collateral')} />
+          <Label x={38} y={47} text={t('diagram.collateral')} />
           <rect
             x={38}
-            y={92}
+            y={56}
             width={250}
-            height={40}
+            height={20}
             rx={8}
             className="fill-muted"
           />
           <rect
             x={38}
-            y={92}
+            y={56}
             width={bar}
-            height={40}
+            height={20}
             rx={8}
             className="fill-primary/75 transition-all duration-700 motion-reduce:transition-none"
           />
-          <Label x={38} y={164} text={v[0]} large />
-          <Label x={38} y={215} text={t('diagram.debtRemains')} />
+          <Label x={38} y={96} text={v[0]} large />
+          <Label x={38} y={124} text={t('diagram.debtRemains')} />
           <rect
             x={38}
-            y={235}
+            y={133}
             width={83}
-            height={40}
+            height={20}
             rx={8}
             className="fill-feedback-warning/70"
           />
-          <Label x={38} y={309} text={v[1]} large />
+          <Label x={38} y={175} text={v[1]} large />
           <Panel
             x={315}
-            y={66}
+            y={35}
             label={t('diagram.healthFactor')}
             value={h.toFixed(2)}
             active
           />
-          <path d="M333 218 H543" className="stroke-border [stroke-width:12]" />
+          <path d="M333 116 H543" className="stroke-border [stroke-width:12]" />
           <path
-            d={`M333 218 H${333 + (Math.min(h, 2) / 2) * 210}`}
+            d={`M333 116 H${333 + (Math.min(h, 2) / 2) * 210}`}
             className={
               h < 1
                 ? 'stroke-destructive [stroke-width:12]'
@@ -316,13 +316,13 @@ export function MechanismDiagram({
             }
           />
           <path
-            d="M438 200 V238"
+            d="M438 104 V128"
             className="stroke-foreground [stroke-width:2]"
           />
-          <Label x={438} y={262} text={t('diagram.liquidationThreshold')} center />
+          <Label x={438} y={151} text={t('diagram.liquidationThreshold')} center />
           <Label
             x={333}
-            y={308}
+            y={177}
             text={h < 1 ? t('shared.eligibleLiquidation') : t('diagram.aboveThreshold')}
             large
           />
@@ -335,29 +335,29 @@ export function MechanismDiagram({
         <>
           <rect
             x={18}
-            y={20}
+            y={8}
             width={270}
-            height={334}
+            height={184}
             rx={14}
             className="fill-muted/50 stroke-border"
           />
           <rect
             x={312}
-            y={20}
+            y={8}
             width={270}
-            height={334}
+            height={184}
             rx={14}
             className="fill-muted/50 stroke-border"
           />
-          <Label x={38} y={49} text={t('diagram.sourceFirstRecord')} />
-          <Label x={330} y={49} text={t('diagram.destinationSecondRecord')} />
+          <Label x={38} y={30} text={t('diagram.sourceFirstRecord')} />
+          <Label x={330} y={30} text={t('diagram.destinationSecondRecord')} />
           {route}
-          <Panel x={30} y={70} label={l[0]} value={v[0]} active={step === 0} />
-          <Panel x={30} y={228} label={l[1]} value={v[1]} active={step === 1} />
-          <Panel x={326} y={70} label={l[2]} value={v[2]} active={step === 2} />
+          <Panel x={30} y={40} label={l[0]} value={v[0]} active={step === 0} />
+          <Panel x={30} y={120} label={l[1]} value={v[1]} active={step === 1} />
+          <Panel x={326} y={40} label={l[2]} value={v[2]} active={step === 2} />
           <Panel
             x={326}
-            y={228}
+            y={120}
             label={l[3]}
             value={v[3]}
             active={step === 3}
@@ -370,7 +370,7 @@ export function MechanismDiagram({
         <>
           <Label
             x={28}
-            y={32}
+            y={23}
             maxChars={72}
             text={t('diagram.executionOrderChangesContext')}
           />
@@ -378,16 +378,16 @@ export function MechanismDiagram({
             <g key={i}>
               <circle
                 cx={47}
-                cy={89 + i * 77}
-                r={17}
+                cy={54 + i * 43}
+                r={14}
                 className="fill-accent stroke-primary"
               />
-              <Label x={47} y={95 + i * 77} text={String(i + 1)} center />
+              <Label x={47} y={59 + i * 43} text={String(i + 1)} center />
               <rect
                 x={80}
-                y={57 + i * 77}
+                y={36 + i * 43}
                 width={492}
-                height={65}
+                height={36}
                 rx={10}
                 className={
                   i === 1 && step > 1
@@ -395,12 +395,12 @@ export function MechanismDiagram({
                     : 'fill-card stroke-border'
                 }
               />
-              <Label x={96} y={81 + i * 77} text={l[i]} />
-              <Label x={310} y={95 + i * 77} text={v[i]} large />
+              <Label x={96} y={59 + i * 43} text={l[i]} />
+              <Label x={310} y={59 + i * 43} text={v[i]} large />
             </g>
           ))}
-          <Label x={30} y={322} text={l[3]} />
-          <Label x={250} y={337} text={v[3]} large />
+          <Label x={30} y={185} text={l[3]} />
+          <Label x={250} y={185} text={v[3]} large />
         </>
       )
       break
@@ -408,18 +408,18 @@ export function MechanismDiagram({
       drawing = (
         <>
           <path
-            d="M38 40 H258 L288 70 V330 H38 Z"
+            d="M38 12 H258 L288 42 V185 H38 Z"
             className="fill-card stroke-border"
           />
           <path d="M258 40 V70 H288" className="fill-none stroke-border" />
-          <Label x={57} y={80} text={t('diagram.exactRequestRecord')} />
-          <Label x={57} y={127} text={l[0]} />
-          <Label x={57} y={158} text={v[0]} large />
+          <Label x={57} y={38} text={t('diagram.exactRequestRecord')} />
+          <Label x={57} y={68} text={l[0]} />
+          <Label x={57} y={93} text={v[0]} large />
           <path d="M57 192 H264" className="stroke-border" />
-          <Label x={57} y={224} text={l[1]} />
-          <Label x={57} y={255} text={v[1]} large />
-          <Panel x={326} y={65} label={l[2]} value={v[2]} active={step >= 1} />
-          <Panel x={326} y={218} label={l[3]} value={v[3]} active={step >= 2} />
+          <Label x={57} y={132} text={l[1]} />
+          <Label x={57} y={157} text={v[1]} large />
+          <Panel x={326} y={18} label={l[2]} value={v[2]} active={step >= 1} />
+          <Panel x={326} y={113} label={l[3]} value={v[3]} active={step >= 2} />
         </>
       )
       break
@@ -427,26 +427,26 @@ export function MechanismDiagram({
       drawing = (
         <>
           <path
-            d="M30 46 H245 L267 68 V268 H30Z"
+            d="M30 15 H245 L267 37 V154 H30Z"
             className="fill-card stroke-primary/50"
           />
-          <Label x={48} y={82} text={t('diagram.claimMaterial')} />
-          <Label x={48} y={125} text={l[0]} />
-          <Label x={48} y={159} text={v[0]} large />
+          <Label x={48} y={38} text={t('diagram.claimMaterial')} />
+          <Label x={48} y={69} text={l[0]} />
+          <Label x={48} y={97} text={v[0]} large />
           <circle
             cx={220}
-            cy={230}
+            cy={128}
             r={18}
             className="fill-accent stroke-primary"
           />
           <path
-            d="m210 230 7 7 13-16"
+            d="m210 128 7 7 13-16"
             className="fill-none stroke-primary [stroke-width:2]"
           />
-          <Panel x={320} y={46} label={l[1]} value={v[1]} active={step === 1} />
-          <Panel x={320} y={171} label={l[2]} value={v[2]} active={step >= 2} />
-          <Label x={30} y={312} text={l[3]} />
-          <Label x={250} y={337} text={v[3]} large />
+          <Panel x={320} y={15} label={l[1]} value={v[1]} active={step === 1} />
+          <Panel x={320} y={92} label={l[2]} value={v[2]} active={step >= 2} />
+          <Label x={30} y={184} text={l[3]} />
+          <Label x={250} y={184} text={v[3]} large />
         </>
       )
       break
@@ -455,21 +455,21 @@ export function MechanismDiagram({
         <>
           <Label
             x={28}
-            y={32}
+            y={24}
             maxChars={72}
             text={t('diagram.requestChecksState')}
           />
           <path
-            d="M115 154 H485"
+            d="M115 76 H485"
             className="stroke-primary/50 [stroke-width:2]"
           />
           {[0, 1, 2].map((i) => (
-            <g key={i}>
+            <g key={i} className="[&>text]:text-[14px]">
               <rect
                 x={24 + i * 191}
-                y={74}
+                y={39}
                 width={170}
-                height={151}
+                height={72}
                 rx={12}
                 className={
                   i === Math.min(step, 2)
@@ -477,13 +477,13 @@ export function MechanismDiagram({
                     : 'fill-card stroke-border'
                 }
               />
-              <Label x={39 + i * 191} y={103} text={l[i]} />
-              <Label x={39 + i * 191} y={141} text={v[i]} large />
+              <Label x={34 + i * 191} y={64} text={l[i]} />
+              <Label x={34 + i * 191} y={89} text={v[i]} large />
             </g>
           ))}
           <Panel
             x={28}
-            y={250}
+            y={127}
             width={544}
             label={l[3]}
             value={v[3]}
@@ -497,7 +497,7 @@ export function MechanismDiagram({
         <>
           <Label
             x={28}
-            y={32}
+            y={23}
             maxChars={72}
             text={t('diagram.separateQuantityPriceResult')}
           />
@@ -505,9 +505,9 @@ export function MechanismDiagram({
             <g key={i}>
               <rect
                 x={28}
-                y={52 + i * 75}
+                y={34 + i * 41}
                 width={544}
-                height={63}
+                height={34}
                 rx={10}
                 className={
                   i === step
@@ -515,8 +515,8 @@ export function MechanismDiagram({
                     : 'fill-card stroke-border'
                 }
               />
-              <Label x={44} y={78 + i * 75} text={l[i]} />
-              <Label x={303} y={88 + i * 75} text={v[i]} large />
+              <Label x={44} y={56 + i * 41} text={l[i]} />
+              <Label x={303} y={56 + i * 41} text={v[i]} large />
             </g>
           ))}
         </>
@@ -527,20 +527,20 @@ export function MechanismDiagram({
         <>
           <Label
             x={28}
-            y={32}
+            y={25}
             maxChars={72}
             text={t('diagram.traceDependencyThenFailure')}
           />
           <path
-            d="M150 130 V205 H450 V250 M450 130 V250"
+            d="M150 71 V114 H450 V157 M450 71 V157"
             className="fill-none stroke-primary/50 [stroke-width:2]"
           />
-          <Panel x={28} y={55} label={l[0]} value={v[0]} active={step === 0} />
-          <Panel x={328} y={55} label={l[1]} value={v[1]} active={step === 1} />
-          <Panel x={28} y={245} label={l[2]} value={v[2]} active={step === 2} />
+          <Panel x={28} y={40} label={l[0]} value={v[0]} active={step === 0} />
+          <Panel x={328} y={40} label={l[1]} value={v[1]} active={step === 1} />
+          <Panel x={28} y={126} label={l[2]} value={v[2]} active={step === 2} />
           <Panel
             x={328}
-            y={245}
+            y={126}
             label={l[3]}
             value={v[3]}
             active={step === 3}
@@ -553,17 +553,17 @@ export function MechanismDiagram({
         <>
           <Label
             x={28}
-            y={32}
+            y={25}
             maxChars={72}
             text={t('diagram.relatedRecordsDistinctAuthorities')}
           />
           {route}
-          <Panel x={28} y={58} label={l[0]} value={v[0]} active={step === 0} />
-          <Panel x={328} y={58} label={l[1]} value={v[1]} active={step === 1} />
-          <Panel x={28} y={242} label={l[2]} value={v[2]} active={step === 2} />
+          <Panel x={28} y={40} label={l[0]} value={v[0]} active={step === 0} />
+          <Panel x={328} y={40} label={l[1]} value={v[1]} active={step === 1} />
+          <Panel x={28} y={126} label={l[2]} value={v[2]} active={step === 2} />
           <Panel
             x={328}
-            y={242}
+            y={126}
             label={l[3]}
             value={v[3]}
             active={step === 3}
@@ -575,7 +575,7 @@ export function MechanismDiagram({
     <g data-mechanism={demo.kind}>
       <defs>
         <clipPath id={`clip-${id}`}>
-          <rect width={600} height={370} />
+          <rect width={600} height={200} />
         </clipPath>
       </defs>
       <g clipPath={`url(#clip-${id})`}>

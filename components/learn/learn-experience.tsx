@@ -9,7 +9,7 @@ import { learnMessages } from '@/i18n/learn'
 import type { Locale } from '@/lib/locale'
 import { Hero } from '@/components/hero'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ArrowRight, BookOpen } from 'lucide-react'
+import { Check, ArrowRight, BookOpen, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { lessonHref, parseLessonHash } from '@/data/learn/lesson-routes'
 import type { curriculumByLocale } from '@/data/learn/curriculum'
 import { sourcesForLocale } from '@/data/learn/sources'
@@ -47,6 +47,7 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
   const t = learnText(locale)
   const sources = sourcesForLocale(locale)
   const { courseChapters, courseOrder, lessonById, wallet } = curriculum
+  const [collapsed, setCollapsed] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
   const account = useSiteAccount()
   const accountId = account.user?.id
@@ -110,37 +111,53 @@ function CourseContent({ locale, curriculum }: LearnExperienceProps) {
   return (
     <main className="learn-experience min-h-[calc(100dvh-56px)] bg-background text-foreground selection:bg-primary/15 selection:text-primary">
       {lesson ? (
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-7 pb-28 min-[1000px]:grid-cols-[230px_minmax(0,1fr)] min-[1000px]:gap-12 min-[1000px]:px-8">
+        <div className={`mx-auto grid max-w-7xl gap-8 px-4 py-7 pb-28 min-[1000px]:px-8 ${
+          collapsed
+            ? 'min-[1000px]:grid-cols-[36px_minmax(0,1fr)]'
+            : 'min-[1000px]:grid-cols-[230px_minmax(0,1fr)] min-[1000px]:gap-12'
+        }`}>
           <aside className="hidden self-start min-[1000px]:sticky min-[1000px]:top-24 min-[1000px]:block">
-            <a
-              href="#overview"
-              className="text-sm text-muted-foreground hover:text-primary"
+            <button
+              type="button"
+              className="absolute top-0 right-0 grid size-9 place-items-center rounded-lg border border-border bg-card text-muted-foreground hover:bg-muted hover:text-primary focus-visible:ring-2 focus-visible:ring-ring"
+              aria-expanded={!collapsed}
+              aria-controls="lesson-sidebar"
+              aria-label={t(collapsed ? 'course.expandSidebar' : 'course.collapseSidebar')}
+              onClick={() => setCollapsed(!collapsed)}
             >
-              {copy.overview}
-            </a>
-            <h2 className="mt-8 text-xl font-semibold tracking-tight">
-              {copy.chapters[courseChapters[lesson.chapter].key].title}
-            </h2>
-            <nav aria-label={t('course.chapterLessons')} className="mt-5 grid gap-1">
-              {courseChapters[lesson.chapter].lessons.map((item) => (
-                <a
-                  key={item.id}
-                  href={lessonHref(item.id)}
-                  aria-current={item.id === selected ? 'page' : undefined}
-                  className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm leading-6 text-muted-foreground hover:bg-muted aria-[current=page]:bg-primary/10 aria-[current=page]:font-medium aria-[current=page]:text-primary"
-                >
-                  <span className="min-w-0 flex-1">{item.title}</span>
-                  {progress.quizzes[item.id]?.completed && (
-                    <Check size={16} aria-label={t('course.completed')} />
-                  )}
-                </a>
-              ))}
-            </nav>
-            <p className="mt-7 border-t border-border pt-5 text-xs leading-6 text-muted-foreground">
-              {copy.completedLessons(complete)}
-              <br />
-              {saveStatus}
-            </p>
+              {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+            </button>
+            <div id="lesson-sidebar" hidden={collapsed} className="pt-1.5">
+              <a
+                href="#overview"
+                className="text-sm text-muted-foreground hover:text-primary"
+              >
+                {copy.overview}
+              </a>
+              <h2 className="mt-8 text-xl font-semibold tracking-tight">
+                {copy.chapters[courseChapters[lesson.chapter].key].title}
+              </h2>
+              <nav aria-label={t('course.chapterLessons')} className="mt-5 grid gap-1">
+                {courseChapters[lesson.chapter].lessons.map((item) => (
+                  <a
+                    key={item.id}
+                    href={lessonHref(item.id)}
+                    aria-current={item.id === selected ? 'page' : undefined}
+                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm leading-6 text-muted-foreground hover:bg-muted aria-[current=page]:bg-primary/10 aria-[current=page]:font-medium aria-[current=page]:text-primary"
+                  >
+                    <span className="min-w-0 flex-1">{item.title}</span>
+                    {progress.quizzes[item.id]?.completed && (
+                      <Check size={16} aria-label={t('course.completed')} />
+                    )}
+                  </a>
+                ))}
+              </nav>
+              <p className="mt-7 border-t border-border pt-5 text-xs leading-6 text-muted-foreground">
+                {copy.completedLessons(complete)}
+                <br />
+                {saveStatus}
+              </p>
+            </div>
           </aside>
           <div className="min-w-0">
             <div className="mb-7 grid gap-2 min-[1000px]:hidden">

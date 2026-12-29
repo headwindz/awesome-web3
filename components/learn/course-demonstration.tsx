@@ -72,11 +72,11 @@ export function CourseDemonstration({ demo }: { demo: Demonstration }) {
     frame = adjusted.stages[step]
   return (
     <section
-      className="my-8 rounded-2xl border border-border bg-card p-3 sm:p-5"
+      className="my-8 rounded-2xl border border-border bg-card p-3 sm:p-4"
       aria-label={t('demo.interactiveMechanism')}
     >
       {control && (
-        <label className="mb-5 grid gap-2 text-sm font-medium">
+        <label className="mb-3 grid gap-2 text-sm font-medium">
           <span className="flex justify-between gap-4">
             {t(control.label)}
             <output className="text-primary tabular-nums">
@@ -95,7 +95,7 @@ export function CourseDemonstration({ demo }: { demo: Demonstration }) {
         </label>
       )}
       {demo.control === 'hash' && (
-        <div className="mb-5 grid gap-2 text-sm">
+        <div className="mb-3 grid gap-2 text-sm">
           <label htmlFor="hash-message" className="font-medium">
             {t('demo.exactTextFingerprint')}
           </label>
@@ -118,6 +118,8 @@ export function CourseDemonstration({ demo }: { demo: Demonstration }) {
         </div>
       )}
       <FlowPlayer
+        compactGrid
+        hideCaption
         definition={{
           title: demo.title,
           nodes: demo.labels.map((label) => [label]),

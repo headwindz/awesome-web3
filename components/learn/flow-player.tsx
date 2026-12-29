@@ -17,6 +17,8 @@ export function FlowPlayer({
   labels,
   hud,
   children,
+  hideCaption = false,
+  compactGrid = false,
   blocked = false,
 }: {
   definition: FlowDefinition
@@ -25,6 +27,8 @@ export function FlowPlayer({
   labels?: string[]
   hud: ReactNode
   children: (playback: CanvasPlayback) => ReactNode
+  hideCaption?: boolean
+  compactGrid?: boolean
   blocked?: boolean
 }) {
   const { t } = useLearnLocale()
@@ -93,7 +97,9 @@ export function FlowPlayer({
               {hud}
             </div>
             <div
-              className={learnClass('canvas-viewport')}
+              className={learnClass(
+                `canvas-viewport ${compactGrid ? 'aspect-[600/200] max-h-[190px]' : 'aspect-[600/370] max-h-[240px]'}`
+              )}
               tabIndex={zoom ? 0 : undefined}
               aria-label={
                 zoom
@@ -105,7 +111,7 @@ export function FlowPlayer({
                 key={`${step}-${replay}-${reducedMotion}`}
                 ref={svg}
                 className={learnClass('compact-svg')}
-                viewBox="0 0 600 370"
+                viewBox={compactGrid ? '0 0 600 200' : '0 0 600 370'}
                 role="img"
                 aria-labelledby={`${id}-title ${id}-description`}
               >
@@ -121,13 +127,13 @@ export function FlowPlayer({
                 <i />
                 {t('flow.record')}
               </span>
-              <div>
+              <div className={learnClass('playback-buttons')}>
                 <button
                   type="button"
                   aria-label={t('flow.replayAnimation')}
                   onClick={() => setReplay((v) => v + 1)}
                 >
-                  <RotateCcw size={17} />
+                  <RotateCcw size={15} />
                 </button>
                 <button
                   type="button"
@@ -139,7 +145,7 @@ export function FlowPlayer({
                   aria-pressed={paused}
                   onClick={() => setPaused((v) => !v)}
                 >
-                  {paused ? <Play size={17} /> : <Pause size={17} />}
+                  {paused ? <Play size={15} /> : <Pause size={15} />}
                 </button>
                 <button
                   type="button"
@@ -166,14 +172,41 @@ export function FlowPlayer({
                   aria-expanded={zoom}
                   onClick={() => setZoom((v) => !v)}
                 >
-                  {zoom ? <Minimize size={17} /> : <Expand size={17} />}
+                  {zoom ? <Minimize size={15} /> : <Expand size={15} />}
+                </button>
+              </div>
+              <div
+                className={learnClass(
+                  `flow-controls ${!visible ? 'max-[780px]:hidden' : ''}`
+                )}
+              >
+                <button
+                  className={learnClass('secondary')}
+                  type="button"
+                  disabled={step === 0}
+                  onClick={() => move(step - 1)}
+                >
+                  {t('flow.back')}
+                </button>
+                <button
+                  className={learnClass('primary')}
+                  type="button"
+                  disabled={step === last}
+                  onClick={() => move(step + 1)}
+                >
+                  {step === last
+                    ? t('flow.endFlow')
+                    : t(
+                        'flow.nextNamedStep',
+                        labels?.[step + 1] || t('flow.currentStep', step + 2)
+                      )}
                 </button>
               </div>
             </div>
           </div>
         </div>
         <div className={learnClass('scene-guide')}>
-          <div className={learnClass('scene-active-caption')}>
+          <div className={hideCaption ? 'sr-only' : learnClass('scene-active-caption')}>
             <span>{definition.nodes[frame.active]?.[0]}</span>
             <strong>{frame.payload}</strong>
             <p>{frame.detail}</p>
@@ -185,33 +218,6 @@ export function FlowPlayer({
           >
             <h4>{frame.title}</h4>
             <p>{frame.body}</p>
-          </div>
-          <div
-            className={learnClass(
-              `flow-controls ${!visible ? 'max-[780px]:hidden' : ''}`
-            )}
-          >
-            <button
-              className={learnClass('secondary')}
-              type="button"
-              disabled={step === 0}
-              onClick={() => move(step - 1)}
-            >
-              {t('flow.back')}
-            </button>
-            <button
-              className={learnClass('primary')}
-              type="button"
-              disabled={step === last}
-              onClick={() => move(step + 1)}
-            >
-              {step === last
-                ? t('flow.endFlow')
-                : t(
-                    'flow.nextNamedStep',
-                    labels?.[step + 1] || t('flow.currentStep', step + 2)
-                  )}
-            </button>
           </div>
         </div>
       </div>

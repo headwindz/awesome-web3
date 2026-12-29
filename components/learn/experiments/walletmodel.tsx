@@ -17,7 +17,7 @@ export function WalletModelExperiment({ state, dispatch }: ExperimentProps) {
         className={learnClass('compact-diagram concept-workbench')}
         data-focus={['wallet', 'signer', 'ledger'][state.model]}
       >
-        <div className={learnClass('canvas-viewport')}>
+        <div className={learnClass('canvas-viewport aspect-[600/370] max-h-[240px]')}>
           <svg
             className={learnClass('compact-svg')}
             viewBox="0 0 600 370"
