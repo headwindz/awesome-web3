@@ -1,3 +1,5 @@
+import { demoButton } from './lab-ui'
+import { NativeSelect } from '@/components/ui/native-select'
 import { scenarios } from './scenarios'
 import { useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react'
@@ -12,8 +14,7 @@ export type Controls = {
   select: (i: number) => void
 }
 
-const button =
-  'inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-border px-2 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary'
+const button = demoButton + ' inline-flex items-center justify-center gap-1'
 const format = (n: number) => Number(n.toFixed(6)).toLocaleString('en-US', { maximumFractionDigits: 6 })
 
 function Totals({ row }: { row: Reading }) {
@@ -22,7 +23,7 @@ function Totals({ row }: { row: Reading }) {
       {row.bars.map(([label, n], i) => (
         <div key={label} className="min-w-0">
           <dt className="text-sm text-muted-foreground">{label}</dt>
-          <dd className={'text-xl font-semibold tabular-nums ' + (i ? '' : 'text-primary')}>{format(n)}</dd>
+          <dd className={'text-base font-semibold tabular-nums ' + (i ? '' : 'text-primary')}>{format(n)}</dd>
         </div>
       ))}
     </dl>
@@ -35,7 +36,7 @@ export function Curve({ readings, index, select, label }: Controls) {
   const y = (i: number, k: number) => 112 - (102 * readings[i].bars[k][1]) / max
   return (
     <>
-      <div className="relative rounded-lg bg-muted/50 p-2">
+      <div className="mx-auto max-w-[480px] rounded-lg bg-muted/50 p-2">
         <svg viewBox="0 0 320 120" className="w-full" aria-hidden>
           {[10, 61, 112].map((v) => (
             <path key={v} d={`M8 ${v}h304`} className="stroke-border" />
@@ -65,7 +66,7 @@ export function Curve({ readings, index, select, label }: Controls) {
       </div>
       <input
         id="experiment-input"
-        className="block h-11 w-full cursor-pointer accent-primary"
+        className="block h-8 max-[780px]:h-10 w-full cursor-pointer accent-primary"
         type="range"
         min={0}
         max={readings.length - 1}
@@ -105,18 +106,20 @@ export function GasReceipt({ readings, index, select, label, zh }: Controls) {
     <>
       <div className="flex items-center justify-between gap-2">
         <label htmlFor="budget">{label}</label>
-        <select
-          id="budget"
-          className="min-h-11 rounded-lg border border-border bg-background px-3 font-mono"
-          value={index}
-          onChange={(e) => update(Number(e.target.value))}
-        >
-          {readings.map((r, i) => (
-            <option key={i} value={i}>
-              {format(Number(r.input))}
-            </option>
-          ))}
-        </select>
+        <div className="w-32">
+          <NativeSelect
+            id="budget"
+            className="min-h-8 py-1 font-mono text-xs max-[780px]:min-h-10"
+            value={index}
+            onChange={(e) => update(Number(e.target.value))}
+          >
+            {readings.map((r, i) => (
+              <option key={i} value={i}>
+                {format(Number(r.input))}
+              </option>
+            ))}
+          </NativeSelect>
+        </div>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {[51000, 52000, 80000].map((n) => (
@@ -131,7 +134,7 @@ export function GasReceipt({ readings, index, select, label, zh }: Controls) {
         ))}
       </div>
       <button
-        className="min-h-11 w-full rounded-lg bg-primary px-3 font-medium text-primary-foreground disabled:opacity-60"
+        className="min-h-8 max-[780px]:min-h-10 w-full rounded-lg text-xs bg-primary px-3 font-medium text-primary-foreground disabled:opacity-60"
         disabled={ran}
         onClick={() => run(true)}
       >
@@ -139,7 +142,7 @@ export function GasReceipt({ readings, index, select, label, zh }: Controls) {
       </button>
       <div
         aria-live="polite"
-        className="rounded-lg border border-dashed border-border bg-muted/40 p-4 text-sm"
+        className="rounded-lg border border-dashed border-border bg-muted/40 p-3 text-sm"
       >
         {ran ? (
           <>
@@ -176,7 +179,7 @@ export function ToggleSet({ name, index, select, readings, zh, label }: Controls
           return (
             <button
               key={i}
-              className={button + ' flex-col py-3'}
+              className={button + ' flex-col py-1.5'}
               aria-pressed={active}
               onClick={() => {
                 const next = active ? [...off, i] : off.filter((n) => n !== i)
@@ -184,7 +187,7 @@ export function ToggleSet({ name, index, select, readings, zh, label }: Controls
                 select(next.length)
               }}
             >
-              <span className="font-mono text-lg">{sign ? 'ABC'[i] : i + 1}</span>
+              <span className="font-mono text-base">{sign ? 'ABC'[i] : i + 1}</span>
               {active ? <Check size={18} /> : <Minus size={18} />}
               {sign
                 ? active
@@ -228,11 +231,11 @@ export function Order({ name, index, select, zh }: Controls) {
         {titles.map((title, i) => (
           <button
             key={title}
-            className={button + ' flex-col py-4'}
+            className={button + ' flex-col py-2'}
             aria-pressed={i === index}
             onClick={() => select(i)}
           >
-            <span className="text-lg">{title}</span>
+            <span className="text-base">{title}</span>
             {zh ? '优先处理' : 'Process first'}
           </button>
         ))}
@@ -241,7 +244,7 @@ export function Order({ name, index, select, zh }: Controls) {
         {[index, 1 - index].map((i, j) => (
           <li
             key={i}
-            className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm first:border-b first:border-border"
+            className="flex flex-wrap items-center justify-between gap-2 py-1.5 text-sm first:border-b first:border-border"
           >
             <span>
               {j + 1}. {titles[i]}
@@ -366,7 +369,7 @@ function Counter({ index, readings, select, label, zh }: Controls) {
   return (
     <div className="flex items-center justify-between gap-2">
       <button
-        className={button + ' w-11 shrink-0'}
+        className={button + ' w-8 shrink-0 max-[780px]:w-10'}
         aria-label={zh ? '减少' : 'Decrease'}
         disabled={index === 0}
         onClick={() => select(index - 1)}
@@ -375,10 +378,10 @@ function Counter({ index, readings, select, label, zh }: Controls) {
       </button>
       <span className="text-center text-sm">
         {label}
-        <strong className="block text-lg tabular-nums">{readings[index].input}</strong>
+        <strong className="block text-base tabular-nums">{readings[index].input}</strong>
       </span>
       <button
-        className={button + ' w-11 shrink-0'}
+        className={button + ' w-8 shrink-0 max-[780px]:w-10'}
         aria-label={zh ? '增加' : 'Increase'}
         disabled={index === readings.length - 1}
         onClick={() => select(index + 1)}
@@ -460,7 +463,7 @@ export function Allocation(props: Controls) {
   return (
     <>
       <div className="flex items-center justify-center gap-3">
-        <svg width="136" height="136" viewBox="0 0 100 100" className="shrink-0" aria-hidden>
+        <svg width="104" height="104" viewBox="0 0 100 100" className="shrink-0" aria-hidden>
           <circle cx="50" cy="50" r="40" fill="none" className="stroke-foreground/40" strokeWidth="12" />
           <circle
             cx="50"
@@ -481,7 +484,7 @@ export function Allocation(props: Controls) {
           {row.bars.map(([key, n], i) => (
             <div key={key} className={i ? '' : 'text-primary'}>
               <dt>{key}</dt>
-              <dd className="font-mono text-lg">{format(n)}</dd>
+              <dd className="font-mono text-base">{format(n)}</dd>
             </div>
           ))}
         </dl>
@@ -489,8 +492,8 @@ export function Allocation(props: Controls) {
       <label htmlFor="allocation" className="block text-sm">
         {label}
       </label>
-      <select
-        className="min-h-11 w-full rounded-lg border border-border bg-background px-3"
+      <NativeSelect
+        className="min-h-8 py-1 text-xs tabular-nums max-[780px]:min-h-10"
         id="allocation"
         value={index}
         onChange={(e) => select(Number(e.target.value))}
@@ -500,7 +503,7 @@ export function Allocation(props: Controls) {
             {r.input}
           </option>
         ))}
-      </select>
+      </NativeSelect>
     </>
   )
 }

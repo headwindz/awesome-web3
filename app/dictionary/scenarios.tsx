@@ -1,8 +1,8 @@
+import { demoButton } from './lab-ui'
 import { useState } from 'react'
 import type { Controls } from './experiment-controls'
 
-const choice =
-  'min-h-11 rounded-lg border border-border px-2 text-sm tabular-nums hover:bg-muted aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40'
+const choice = demoButton + ' tabular-nums'
 const panel = 'rounded-lg bg-muted/50 p-3 text-sm'
 const numbers = (length: number) => Array.from({ length }, (_, i) => i)
 
@@ -30,7 +30,7 @@ function Adjust({ label, readings, select, index, zh }: Controls) {
   return (
     <div className="flex items-center justify-between gap-2">
       <button
-        className={choice + ' w-11 shrink-0'}
+        className={choice + ' w-8 shrink-0 max-[780px]:w-10'}
         disabled={!index}
         aria-label={zh ? '减少' : 'Decrease'}
         onClick={() => select(index - 1)}
@@ -39,10 +39,10 @@ function Adjust({ label, readings, select, index, zh }: Controls) {
       </button>
       <div className="text-center text-sm">
         {label}
-        <strong className="block text-xl tabular-nums">{readings[index].input}</strong>
+        <strong className="block text-base tabular-nums">{readings[index].input}</strong>
       </div>
       <button
-        className={choice + ' w-11 shrink-0'}
+        className={choice + ' w-8 shrink-0 max-[780px]:w-10'}
         disabled={index === readings.length - 1}
         aria-label={zh ? '增加' : 'Increase'}
         onClick={() => select(index + 1)}
@@ -57,7 +57,7 @@ function Facts({ rows }: { rows: [string, string | number][] }) {
   return (
     <dl aria-live="polite" className={panel + ' divide-y divide-border'}>
       {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-wrap justify-between gap-2 py-2">
+        <div key={label} className="flex flex-wrap justify-between gap-2 py-1.5">
           <dt>{label}</dt>
           <dd className="text-right font-medium tabular-nums text-primary">{value}</dd>
         </div>
@@ -348,7 +348,7 @@ function Blocks(p: Controls) {
             return (
               <button
                 key={i}
-                className={choice + ' py-2'}
+                className={choice + ' py-1.5'}
                 onClick={() => p.select(i)}
                 aria-pressed={p.index === i}
               >
@@ -401,7 +401,7 @@ function ProofPath({ depth, zh }: { depth: number; zh: boolean }) {
       </div>
       <svg
         viewBox={`0 0 260 ${height}`}
-        className="mx-auto mt-2 w-full max-w-xs"
+        className="mx-auto mt-2 w-full max-w-64"
         role="img"
         aria-label={
           zh
@@ -470,7 +470,7 @@ function Network(p: Controls) {
       ) : (
         <div className={panel}>
           {p.readings.slice(0, p.index + 1).map(({ bars }, i) => (
-            <div key={i} className="flex items-center gap-3 py-2">
+            <div key={i} className="flex items-center gap-3 py-1.5">
               <span className="w-10 shrink-0 font-mono">×{bars[0][1]}</span>
               <div className="flex flex-wrap gap-1" aria-hidden>
                 {numbers(bars[0][1]).map((j) => (
@@ -616,12 +616,12 @@ function Accounting(p: Controls) {
           {[t('Sell', '卖出'), t('Redeem', '赎回')].map((s, i) => (
             <button
               key={i}
-              className={choice + ' py-3'}
+              className={choice + ' py-1.5'}
               aria-pressed={redeem === !!i}
               onClick={() => setRedeem(!!i)}
             >
               {s}
-              <strong className="block text-lg">${i ? b : a}</strong>
+              <strong className="block text-base">${i ? b : a}</strong>
             </button>
           ))}
         </div>

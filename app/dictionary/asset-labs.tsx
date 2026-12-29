@@ -18,11 +18,11 @@ export function Gallery({ t }: LabProps) {
         <Row label={t('Contract · owner', '合约 · 所有者')}>Lin</Row>
         <Row label="↳ tokenURI">{meta ? '404' : '8.json'}</Row>
         <Row label={t('↳ Image reference', '↳ 图片引用')}>{meta ? '—' : 'ipfs://bafy…8'}</Row>
-        <div className="grid h-24 place-items-center rounded-md bg-background">
+        <div className="grid h-20 place-items-center rounded-md bg-background">
           {visible ? (
             <svg
               viewBox="0 0 120 80"
-              className="h-20 text-primary"
+              className="h-16 text-primary"
               aria-label={t('Mountain print', '山景画')}
               role="img"
             >
@@ -119,7 +119,7 @@ export function Forest({ t }: LabProps) {
         )}
       </p>
       <svg
-        className="w-full rounded-lg bg-sky-200"
+        className="mx-auto w-full max-w-[460px] rounded-lg bg-sky-200"
         viewBox="0 0 360 145"
         role="img"
         aria-label={t('Generated forest', '程序生成的森林') + ' ' + seed}
@@ -238,7 +238,7 @@ export function Units({ t }: LabProps) {
       <label>
         {t('Enter a whole number of satoshis.', '输入整数个聪。')}
         <input
-          className="mt-2 block min-h-11 w-full rounded-md border border-border bg-background px-3"
+          className="mt-2 block min-h-8 max-[780px]:min-h-10 w-full rounded-md border border-border bg-background px-3"
           inputMode="numeric"
           value={sats}
           onChange={(e) => {

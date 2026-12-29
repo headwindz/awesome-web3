@@ -117,6 +117,14 @@ const messages = {
     en: "All simulations are fictional. No wallet, funds, or personal information are needed.",
     'zh-CN': "所有互动均为模拟。无需钱包、资金或个人信息。",
   },
+  'course.collapseSidebar': {
+    en: "Collapse lesson sidebar",
+    'zh-CN': "收起课程侧栏",
+  },
+  'course.expandSidebar': {
+    en: "Expand lesson sidebar",
+    'zh-CN': "展开课程侧栏",
+  },
   'course.chapterLessons': {
     en: "Chapter lessons",
     'zh-CN': "本章课程",

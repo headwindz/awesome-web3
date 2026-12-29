@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { presentations } from './experiment-controls'
-import { RotateCcw } from 'lucide-react'
+import { DemoFrame } from './lab-ui'
 
 export type Reading = {
   input: string
@@ -35,29 +35,17 @@ export default function Experiment({
   const { input, bars, note } = readings[index]
   const scale = Math.max(...readings.flatMap((row) => row.bars.map(([, value]) => value)))
   return (
-    <section
-      aria-labelledby="experiment-title"
-      className="mt-7 rounded-xl border border-border bg-card p-4 sm:p-6"
+    <DemoFrame
+      title={title}
+      reset={reset}
+      onReset={() => {
+        select(initial)
+        resetView((v) => v + 1)
+      }}
     >
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="experiment-title" className="text-lg font-medium leading-snug">
-          {title}
-        </h2>
-        <button
-          type="button"
-          onClick={() => {
-            select(initial)
-            resetView((v) => v + 1)
-          }}
-          className="flex min-h-11 shrink-0 items-center gap-1 rounded-md px-2 text-sm text-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
-        >
-          <RotateCcw size={14} aria-hidden />
-          {reset}
-        </button>
-      </div>
-      <p className="mt-1 text-sm leading-relaxed text-foreground/85">{prompt}</p>
+      <p className="text-foreground/85">{prompt}</p>
       {View ? (
-        <div className="mt-5 space-y-4">
+        <div className="space-y-3">
           <View key={revision} {...{ name, zh, label, readings, index, select }} />
           {![
             'FuelBudget',
@@ -68,14 +56,14 @@ export default function Experiment({
             'EscrowDeadline',
             'PermitClock',
           ].includes(name) && (
-            <p aria-live="polite" className="border-t border-border pt-3 text-sm leading-relaxed">
+            <p aria-live="polite" className="border-t border-border pt-2 text-sm leading-relaxed">
               {note}
             </p>
           )}
         </div>
       ) : (
         <>
-          <div className="mt-5 flex justify-between gap-2 font-medium">
+          <div className="flex justify-between gap-2 font-medium">
             <label htmlFor="experiment-input">{label}</label>
             <span className="tabular-nums text-primary">{input}</span>
           </div>
@@ -87,9 +75,9 @@ export default function Experiment({
             value={index}
             aria-valuetext={input}
             onChange={(event) => select(event.target.valueAsNumber)}
-            className="block h-11 w-full cursor-pointer rounded accent-primary focus-visible:outline-2 focus-visible:outline-primary"
+            className="block h-8 max-[780px]:h-10 w-full cursor-pointer rounded accent-primary focus-visible:outline-2 focus-visible:outline-primary"
           />
-          <div aria-live="polite" aria-atomic="true" className="space-y-3">
+          <div aria-live="polite" aria-atomic="true" className="space-y-2">
             {bars.map(([name, value], i) => (
               <div key={name}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm">
@@ -104,10 +92,10 @@ export default function Experiment({
                 </div>
               </div>
             ))}
-            <p className="border-t border-border pt-3 text-sm leading-relaxed">{note}</p>
+            <p className="border-t border-border pt-2 text-sm leading-relaxed">{note}</p>
           </div>
         </>
       )}
-    </section>
+    </DemoFrame>
   )
 }

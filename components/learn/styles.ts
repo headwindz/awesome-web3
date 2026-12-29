@@ -43,30 +43,30 @@ const recipe: Record<string, string> = {
   explorer:
     'my-7 rounded-2xl border border-border bg-card p-5 max-[780px]:my-4 max-[780px]:border-0 max-[780px]:bg-transparent max-[780px]:p-0',
   'explorer-body': 'min-w-0',
-  choices: 'mb-5 flex flex-wrap gap-2',
+  choices: 'my-3 flex flex-wrap gap-1.5',
   choice:
-    'min-h-11 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground hover:border-primary aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-primary',
+    'min-h-8 rounded-full px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground aria-pressed:bg-primary/10 aria-pressed:text-primary max-[780px]:min-h-10',
   explanation:
-    'mt-5 border-t border-border pt-4 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:text-sm [&_p]:leading-7 [&_p]:text-muted-foreground',
+    'mt-3 border-t border-border pt-3 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:text-sm [&_p]:leading-7 [&_p]:text-muted-foreground',
   'field-row': 'mb-5 flex items-end gap-3',
   field:
     'grid min-w-0 flex-1 gap-1.5 text-xs leading-5 text-muted-foreground',
-  'flow-demo': `my-4 min-w-0 max-[780px]:flex max-[780px]:flex-col`,
+  'flow-demo': `my-0 min-w-0 max-[780px]:flex max-[780px]:flex-col`,
   'flow-top':
-    'mb-4 flex items-start justify-between gap-4 text-sm [&>strong]:font-medium [&>span]:shrink-0 [&>span]:text-xs [&>span]:text-muted-foreground max-[780px]:[&>strong]:sr-only',
+    'mb-2 flex items-start justify-between gap-4 text-sm [&>strong]:font-medium [&>span]:shrink-0 [&>span]:text-xs [&>span]:text-muted-foreground max-[780px]:[&>strong]:sr-only',
   'scene-workspace':
     'grid min-w-0 max-[780px]:contents max-[780px]:[&>.scene-visual]:order-1 max-[780px]:[&>.scene-guide]:contents',
   'scene-visual': 'min-w-0',
   'scene-guide':
-    'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 pt-5 max-[1000px]:grid-cols-1',
+    'grid min-w-0 grid-cols-1 gap-y-3 pt-3',
   'scene-active-caption':
-    'col-span-full mb-4 flex flex-wrap gap-x-3 gap-y-2 border-b border-border pb-4 text-xs text-muted-foreground [&>strong]:font-medium [&>strong]:text-primary [&>p]:basis-full max-[780px]:hidden',
+    'flex flex-wrap gap-x-3 gap-y-1 border-b border-border pb-3 text-xs text-muted-foreground [&>strong]:font-medium [&>strong]:text-primary [&>p]:basis-full max-[780px]:hidden',
   'flow-narration':
-    'pt-2 [&_h4]:mb-2 [&_h4]:text-2xl [&_h4]:font-semibold [&_h4]:tracking-tight [&_p]:max-w-[67ch] [&_p]:text-sm [&_p]:leading-7 [&_p]:text-muted-foreground max-[780px]:order-3 max-[780px]:pt-4 max-[780px]:[&_h4]:text-xl',
+    '[&_h4]:mb-1 [&_h4]:text-xl [&_h4]:font-semibold [&_h4]:tracking-tight [&_p]:max-w-[67ch] [&_p]:text-sm [&_p]:leading-7 [&_p]:text-muted-foreground max-[780px]:order-3 max-[780px]:pt-4 max-[780px]:[&_h4]:text-xl',
   'flow-controls':
-    'flex items-center gap-2 max-[1000px]:mt-3 max-[1000px]:justify-between max-[780px]:fixed max-[780px]:inset-x-0 max-[780px]:bottom-0 max-[780px]:z-40 max-[780px]:m-0 max-[780px]:grid max-[780px]:grid-cols-[90px_minmax(0,1fr)] max-[780px]:border-t max-[780px]:border-border max-[780px]:bg-card max-[780px]:px-3.5 max-[780px]:pt-2.5 max-[780px]:pb-[max(10px,env(safe-area-inset-bottom))] [&>.primary]:whitespace-nowrap max-[780px]:[&>.primary]:w-full',
+    'flex items-center justify-between gap-2 min-[781px]:[&>button]:min-h-8 min-[781px]:[&>button]:rounded-md min-[781px]:[&>button]:px-3 min-[781px]:[&>button]:py-1 min-[781px]:[&>button]:text-xs max-[780px]:fixed max-[780px]:inset-x-0 max-[780px]:bottom-0 max-[780px]:z-40 max-[780px]:m-0 max-[780px]:grid max-[780px]:grid-cols-[90px_minmax(0,1fr)] max-[780px]:border-t max-[780px]:border-border max-[780px]:bg-card max-[780px]:px-3.5 max-[780px]:pt-2.5 max-[780px]:pb-[max(10px,env(safe-area-inset-bottom))] [&>.primary]:whitespace-nowrap max-[780px]:[&>.primary]:w-full',
   'scene-storyboard':
-    'mt-3 flex min-w-0 max-w-full items-stretch overflow-x-auto overscroll-x-contain border-b border-border p-0 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] max-[780px]:order-2 [&_button]:inline-flex [&_button]:min-h-11 [&_button]:shrink-0 [&_button]:items-center [&_button]:justify-center [&_button]:gap-2 [&_button]:border-b-2 [&_button]:border-transparent [&_button]:px-3.5 [&_button]:py-1.5 [&_button]:text-xs [&_button]:whitespace-nowrap [&_button]:text-muted-foreground [&_button:hover]:bg-muted [&_button[aria-current=step]]:border-primary [&_button[aria-current=step]]:bg-accent [&_button[aria-current=step]]:text-primary [&_b]:font-medium',
+    'mt-3 flex min-w-0 max-w-full gap-1 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] max-[780px]:order-2',
   'flow-note':
     'max-[780px]:order-4 mt-4 text-xs leading-6 text-muted-foreground',
   'model-context': 'mt-4 text-xs leading-6 text-muted-foreground',
@@ -111,12 +111,12 @@ const recipe: Record<string, string> = {
     'mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground',
   'compact-diagram': `motion-reduce:[&_*]:animate-none overflow-hidden rounded-xl border border-border bg-background text-foreground`,
   'compact-hud':
-    'flex min-h-[58px] px-4 pt-3 [&>div]:min-w-0 [&>div]:flex-1 [&>div]:border-l [&>div]:border-border [&>div]:px-3 [&>div:first-child]:border-0 [&>div:first-child]:pl-0 [&_span]:block [&_span]:text-[11px] [&_span]:leading-5 [&_span]:text-muted-foreground [&_strong]:block [&_strong]:text-xs [&_strong]:font-medium [&_strong]:leading-6 [&_strong]:tabular-nums',
+    'flex px-3 py-1.5 min-[780px]:[&>div]:flex min-[780px]:[&>div]:flex-wrap min-[780px]:[&>div]:items-center min-[780px]:[&>div]:gap-x-2 [&>div]:min-w-0 [&>div]:flex-1 [&>div]:border-l [&>div]:border-border [&>div]:px-3 [&>div:first-child]:border-0 [&>div:first-child]:pl-0 [&_span]:block [&_span]:text-[11px] [&_span]:leading-5 [&_span]:text-muted-foreground [&_strong]:block [&_strong]:text-xs [&_strong]:font-medium [&_strong]:leading-6 [&_strong]:tabular-nums',
   'hud-stage': 'max-[780px]:hidden',
   'hud-change':
     'grid [&>span]:col-start-1 [&>span]:row-start-1 [&>span]:text-inherit [&>span]:font-[inherit]',
   'canvas-viewport':
-    'relative w-full aspect-[600/370] max-h-[430px] overflow-hidden focus-visible:outline-2 focus-visible:outline-ring',
+    'relative w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-ring',
   'compact-svg':
     'block h-full w-full font-sans [&_rect]:[vector-effect:non-scaling-stroke] [&_circle]:[vector-effect:non-scaling-stroke] [&_path]:[vector-effect:non-scaling-stroke] [&_text]:fill-foreground',
   'diagram-zone':
@@ -189,7 +189,9 @@ const recipe: Record<string, string> = {
   'service-area':
     'fill-warning! stroke-diagram-amber!',
   'compact-toolbar':
-    'flex flex-wrap items-center justify-between gap-2 px-3 pb-3 pt-1 [&>div]:ml-auto [&>span]:flex [&>span]:items-center [&>span]:gap-1 [&>span]:text-[11px] [&>span]:text-muted-foreground [&_i]:inline-block [&_i]:size-1.5 [&_i]:rounded-full [&_i]:bg-primary [&_i:nth-of-type(2)]:bg-diagram-green [&>div]:flex [&>div]:gap-1 [&_button]:grid [&_button]:size-9 [&_button]:place-items-center [&_button]:rounded-lg [&_button]:border [&_button]:border-border [&_button]:bg-card [&_button]:text-foreground [&_button:hover]:bg-accent',
+    'flex flex-wrap items-center justify-between gap-2 px-2 py-2 [&>div]:ml-auto [&>span]:flex [&>span]:items-center [&>span]:gap-1 [&>span]:text-[11px] [&>span]:text-muted-foreground [&_i]:inline-block [&_i]:size-1.5 [&_i]:rounded-full [&_i]:bg-primary [&_i:nth-of-type(2)]:bg-diagram-green',
+  'playback-buttons':
+    'flex gap-1 min-[781px]:[&_button]:size-8 [&_button]:grid [&_button]:size-9 [&_button]:place-items-center [&_button]:rounded-lg [&_button]:border [&_button]:border-border [&_button]:bg-card [&_button]:text-foreground [&_button:hover]:bg-accent',
   'auto-label': 'text-[10px] font-semibold',
   'diagram-zoomed':
     '[&_.canvas-viewport]:h-[430px] [&_.canvas-viewport]:aspect-auto [&_.canvas-viewport]:overflow-auto [&_.compact-svg]:min-h-[490px] [&_.compact-svg]:min-w-[800px]',
