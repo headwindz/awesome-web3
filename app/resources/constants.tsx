@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'OursMeme',
+    description: {
+      en: 'BNB Smart Chain (chainId 56) 50x Pyth perpetual markets (BTC, ETH, BNB, SOL, 24/7 XAU Gold) with 0.02% balanced fees, DefiLlama TVL/Volume indexing, and a free 10M Test USDC market-maker sandbox.',
+      'zh-CN': 'BNB Smart Chain 主网（chainId 56）50x Pyth 永续合约市场（BTC/ETH/BNB/SOL/24/7 黄金 XAU），0.02% 平衡费率、DefiLlama 已收录，并提供免费 10M Test USDC 庄家沙盒。',
+    },
+    url: 'https://ours.meme/markets',
+    category: Category.DeveloperTools,
+  },
 ]
