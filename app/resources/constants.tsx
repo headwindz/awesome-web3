@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'Holosol SuperRPC & FTL',
+    description: {
+      en: 'Zero-API-key Solana and 13-EVM JSON-RPC plus 78-endpoint Solana DeFi composer paid per call via x402 USDC with Streamable HTTP MCP servers.',
+      'zh-CN': '无需 API Key 的多链 JSON-RPC（Solana 与 13 条 EVM 链）与 78 个 Solana DeFi 组合端点，支持 x402 USDC 按次微支付与 Streamable HTTP MCP 服务。',
+    },
+    url: 'https://holosol.xyz',
+    category: Category.DeveloperTools,
+  },
 ]
