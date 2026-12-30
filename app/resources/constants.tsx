@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'Bitpont Earn',
+    description: {
+      en: 'Calculate net DeFi yield after fees with a 90-day USDC example',
+      'zh-CN': '以持有 USDC 90 天为例，计算扣除费用后的 DeFi 净收益。',
+    },
+    url: 'https://www.bitpont.com/help/ai-agents/compare-earn-yield-and-costs/',
+    category: Category.LearningResources,
+  },
 ]
