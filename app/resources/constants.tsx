@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'TxGuard',
+    description: {
+      en: 'Open-source pre-sign transaction simulation, EIP-712 signature firewall, and token security API/MCP server across 6 EVM chains and Solana',
+      'zh-CN': '开源的链上交易签名前模拟、EIP-712 签名防火墙与代币安全检测 API/MCP 服务，支持 6 条 EVM 链与 Solana。',
+    },
+    url: 'https://github.com/idioma/txguard',
+    category: Category.DeveloperTools,
+  },
 ]
