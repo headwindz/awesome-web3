@@ -511,4 +511,13 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.hackquest.io/learning-track',
     category: Category.LearningResources,
   },
+  {
+    title: 'SwapRail',
+    description: {
+      en: 'Open-source non-custodial DEX swap aggregator for AI agents across 10 EVM chains: best-route quotes and unsigned swap transactions via MCP, A2A, REST and x402',
+      'zh-CN': '面向 AI 代理的开源非托管 DEX 兑换聚合器，支持 10 条 EVM 链：提供最优路径报价和未签名兑换交易，支持 MCP、A2A、REST 与 x402。',
+    },
+    url: 'https://github.com/idioma/swaprail',
+    category: Category.DeveloperTools,
+  },
 ]
