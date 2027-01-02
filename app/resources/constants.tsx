@@ -431,6 +431,15 @@ export const RESOURCES: Resource[] = [
     category: Category.NewsAndUpdates,
   },
   {
+    title: 'Mooncatcher Wire',
+    description: {
+      en: 'Free live crypto news ranked by market impact, with a daily AI digest',
+      'zh-CN': '按市场影响排序的免费实时加密货币新闻，附每日 AI 摘要。',
+    },
+    url: 'https://www.mooncatcherwire.com',
+    category: Category.NewsAndUpdates,
+  },
+  {
     title: 'Anders Brownworth Blog',
     description: {
       en: 'Technical insights on blockchain',
